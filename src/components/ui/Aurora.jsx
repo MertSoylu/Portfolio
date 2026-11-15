@@ -171,16 +171,20 @@ export default function Aurora({
     const mesh = new Mesh(gl, { geometry, program });
     ctn.appendChild(gl.canvas);
 
-    let visible = true;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let visible = !document.hidden;
+    let animateId = 0;
     const onVisibility = () => {
       visible = !document.hidden;
+      if (!visible) {
+        cancelAnimationFrame(animateId);
+      } else {
+        animateId = requestAnimationFrame(update);
+      }
     };
     document.addEventListener('visibilitychange', onVisibility);
 
-    let animateId = 0;
-
     const update = (t) => {
-      animateId = requestAnimationFrame(update);
       if (!visible) return;
 
       const {
@@ -200,8 +204,9 @@ export default function Aurora({
         });
         renderer.render({ scene: mesh });
       }
+      if (!reduceMotion) animateId = requestAnimationFrame(update);
     };
-    animateId = requestAnimationFrame(update);
+    if (visible) animateId = requestAnimationFrame(update);
 
     resize();
     ro.observe(ctn);

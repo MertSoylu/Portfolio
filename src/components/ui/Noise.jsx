@@ -16,8 +16,9 @@ export default function Noise({
     const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return;
 
-    let frame = 0;
     let animationId;
+    let timeoutId;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const canvasSize = 1024;
 
@@ -43,17 +44,34 @@ export default function Noise({
     };
 
     const loop = () => {
-      if (frame % patternRefreshInterval === 0) drawGrain();
-      frame++;
+      drawGrain();
+      if (!reduceMotion && !document.hidden) {
+        timeoutId = window.setTimeout(
+          () => {
+            animationId = window.requestAnimationFrame(loop);
+          },
+          Math.max(100, patternRefreshInterval * 50),
+        );
+      }
+    };
+
+    const onVisibilityChange = () => {
+      window.clearTimeout(timeoutId);
+      window.cancelAnimationFrame(animationId);
+      if (document.hidden) return;
+      if (reduceMotion) return;
       animationId = window.requestAnimationFrame(loop);
     };
 
     window.addEventListener('resize', resize);
+    document.addEventListener('visibilitychange', onVisibilityChange);
     resize();
     loop();
 
     return () => {
       window.removeEventListener('resize', resize);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.clearTimeout(timeoutId);
       window.cancelAnimationFrame(animationId);
     };
   }, [patternSize, patternScaleX, patternScaleY, patternRefreshInterval, patternAlpha]);
