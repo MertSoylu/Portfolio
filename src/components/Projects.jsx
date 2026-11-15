@@ -144,8 +144,8 @@ const ProjectModal = ({ project, onClose, isTurkish }) => {
 };
 
 const CardLinks = ({ project, isTurkish }) => (
-  <div className="relative z-10 mt-auto flex items-center gap-4 pt-4 text-xs font-semibold">
-    <span className="inline-flex items-center gap-1.5 text-accent">
+  <div className="relative z-10 mt-auto flex flex-wrap items-center gap-2 pt-4">
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/25 bg-accent/5 px-3 py-1.5 text-xs font-semibold text-accent">
       <HiBookOpen className="h-3.5 w-3.5" />
       {pick(UI_COPY.caseStudy, isTurkish)}
     </span>
@@ -154,7 +154,7 @@ const CardLinks = ({ project, isTurkish }) => (
         href={project.liveUrl || project.githubUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-1.5 text-muted transition-colors hover:text-fg"
+        className="inline-flex items-center gap-1.5 rounded-full border border-line/15 bg-surface2 px-3 py-1.5 text-xs font-semibold text-muted transition-colors hover:border-line/30 hover:text-fg"
       >
         {project.liveUrl ? <HiExternalLink className="h-3.5 w-3.5" /> : <FiGithub className="h-3.5 w-3.5" />}
         {project.liveUrl ? pick(project.liveLabel, isTurkish) || (isTurkish ? 'Canlı' : 'Live') : 'GitHub'}
@@ -217,7 +217,7 @@ const ProjectCard = ({ project, isTurkish, index }) => (
             {pick(project.summary, isTurkish)}
           </p>
           <div className="mt-4 flex flex-wrap gap-1.5">
-            {project.tags.slice(0, 4).map((tag) => (
+            {project.tags.slice(0, 3).map((tag) => (
               <span
                 key={pick(tag, isTurkish)}
                 className="rounded-full border border-line/12 bg-surface2 px-2 py-0.5 text-[10px] text-muted"
@@ -235,8 +235,8 @@ const ProjectCard = ({ project, isTurkish, index }) => (
 
 const FeaturedProject = ({ project, isTurkish }) => (
   <Reveal className="mb-5 sm:mb-6">
-    <article className="card-prominent group relative grid overflow-hidden lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-      <div className="relative flex items-center overflow-hidden border-b border-line/10 bg-[#0c0a07] lg:border-b-0 lg:border-r">
+    <article className="card-prominent group relative grid overflow-hidden lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+      <div className="relative aspect-[16/10] overflow-hidden border-b border-line/10 bg-[#0c0a07] lg:aspect-auto lg:max-h-[420px] lg:border-b-0 lg:border-r">
         <img
           src={project.preview.src}
           alt={`${project.title} ${isTurkish ? 'ana ekranı' : 'home screen'}`}
@@ -244,12 +244,12 @@ const FeaturedProject = ({ project, isTurkish }) => (
           decoding="async"
           width={1200}
           height={748}
-          className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.02]"
+          className="h-full w-full object-cover object-left-top transition-transform duration-700 group-hover:scale-[1.02]"
         />
       </div>
 
-      <div className="flex flex-col p-6 sm:p-8">
-        <div className="mb-4 flex flex-wrap items-center gap-2">
+      <div className="flex flex-col p-5 sm:p-7 lg:p-8">
+        <div className="mb-3 flex flex-wrap items-center gap-2 sm:mb-4">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-accent">
             <HiSparkles className="h-3 w-3" />
             {isTurkish ? 'Öne çıkan' : 'Featured'}
@@ -259,19 +259,21 @@ const FeaturedProject = ({ project, isTurkish }) => (
           </span>
         </div>
 
-        <h3 className="font-display text-3xl font-semibold tracking-tight text-fg sm:text-4xl">
+        <h3 className="font-display text-2xl font-semibold tracking-tight text-fg sm:text-3xl lg:text-4xl">
           {project.title}
         </h3>
-        <p className="mt-3 text-body text-muted">{pick(project.summary, isTurkish)}</p>
+        <p className="mt-2 line-clamp-3 text-body text-muted sm:mt-3 sm:line-clamp-none">
+          {pick(project.summary, isTurkish)}
+        </p>
 
         {project.highlights && (
-          <dl className="mt-6 grid grid-cols-3 gap-3 border-y border-line/10 py-4">
+          <dl className="mt-4 grid grid-cols-3 gap-3 border-y border-line/10 py-3 sm:mt-5 sm:py-4">
             {project.highlights.map((item) => (
               <div key={item.value} className="flex flex-col">
                 <dt className="order-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
                   {pick(item.label, isTurkish)}
                 </dt>
-                <dd className="order-1 font-display text-xl font-semibold text-fg sm:text-2xl">
+                <dd className="order-1 font-display text-lg font-semibold text-fg sm:text-xl lg:text-2xl">
                   {item.value}
                 </dd>
               </div>
@@ -279,15 +281,15 @@ const FeaturedProject = ({ project, isTurkish }) => (
           </dl>
         )}
 
-        <div className="mt-5 flex flex-wrap gap-1.5">
-          {project.tags.map((tag) => (
+        <div className="mt-4 flex flex-wrap gap-1.5 sm:mt-5">
+          {project.tags.slice(0, 4).map((tag) => (
             <span key={tag} className={chipClass}>
               {tag}
             </span>
           ))}
         </div>
 
-        <div className="mt-auto flex flex-wrap gap-3 pt-6">
+        <div className="mt-auto flex flex-wrap gap-2.5 pt-5 sm:gap-3 sm:pt-6">
           <Link to={caseStudyPath(project.id)} className="btn-primary px-4 py-2 text-sm">
             <HiBookOpen className="h-4 w-4" />
             {pick(UI_COPY.caseStudy, isTurkish)}
@@ -382,8 +384,8 @@ const Projects = () => {
             title={isTurkish ? 'Projeler' : 'Projects'}
             lead={
               isTurkish
-                ? 'Canlı ürünler, yayınladığım mobil uygulamalar ve açık kaynak araçlar.'
-                : 'Live products, published mobile apps, and open-source tools.'
+                ? 'Kenarda tozlanmaya bırakmadığım; yayına aldığım, günlük hayatta kullandığım ve açık kaynak paylaştığım işler.'
+                : 'Things I ship and use daily — live products, mobile apps, and open-source tools.'
             }
           />
         </div>

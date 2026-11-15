@@ -36,7 +36,7 @@ export const PROJECTS = [
       en: 'A Rust terminal workspace where real shells, git projects, system sensors and AI quotas share one screen.',
     },
     focus: {
-      tr: 'Odak: AI ajanlarıyla çalışırken araçlar arasında bağlam değiştirmeyi bitirmek.',
+      tr: 'Odak: AI ajanlarıyla çalışırken farklı terminaller ve sekmeler arasında kaybolma derdini çözmek.',
       en: 'Focus: end the context switching of AI agent work by keeping project state, quotas and shells together.',
     },
     highlights: [
@@ -58,7 +58,7 @@ export const PROJECTS = [
       en: 'A WPM typing test that measures speed together with accuracy, using multilingual word pools.',
     },
     focus: {
-      tr: 'Odak: yanlış girişte akışı durdurarak skoru daha dürüst hâle getirmek.',
+      tr: 'Odak: Yanlış girişte akışı durdurarak skoru daha dürüst ve gerçekçi kılmak.',
       en: 'Focus: stop progress on wrong input so the score reflects real typing.',
     },
     tags: ['JavaScript', 'WPM', { tr: 'Çok dilli', en: 'Multilingual' }, 'Leaderboard'],
@@ -75,7 +75,7 @@ export const PROJECTS = [
       en: 'A Supabase-backed community platform that maps issue reports from all 81 provinces.',
     },
     focus: {
-      tr: 'Odak: haritayı kütüphanesiz SVG ile çizerek hafif ve hızlı bir veri yüzeyi kurmak.',
+      tr: 'Odak: Şişkin harita kütüphanelerine boğulmadan, saf SVG ile anında açılan hafif bir harita deneyimi sunmak.',
       en: 'Focus: draw the map as library-free SVG for a light, fast data surface.',
     },
     tags: ['Next.js 16', 'Supabase', 'd3-geo', 'PostgreSQL'],
@@ -92,7 +92,7 @@ export const PROJECTS = [
       en: 'A community site that carries its event, report and announcement archive in MDX, statically generated at build time.',
     },
     focus: {
-      tr: 'Odak: veritabanısız mimariyle içerik ağırlıklı arşivi hızlı ve düşük maliyetli tutmak.',
+      tr: 'Odak: Veritabanı maliyetine girmeden, içerik arşivini statik üretimle yıldırım hızında tutmak.',
       en: 'Focus: keep a content-heavy archive fast and low-cost with a database-free architecture.',
     },
     tags: ['Next.js', 'MDX', 'Tailwind v4', { tr: 'Statik üretim', en: 'Static generation' }],
@@ -111,7 +111,7 @@ export const PROJECTS = [
       en: 'A Google Play Android app that pairs step and water tracking with pixel-pet care.',
     },
     focus: {
-      tr: 'Odak: sağlık takibini sayaç ve grafiklerin ötesine taşıyıp günlük alışkanlığa bağlamak.',
+      tr: 'Odak: Sadece sıkıcı grafikler göstermek yerine, adım attıkça büyüyen bir piksel kediyle yürüyüşü keyifli bir oyuna çevirmek.',
       en: 'Focus: move health tracking beyond counters and charts, tying it to a daily habit.',
     },
     tags: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Google Play'],
@@ -141,7 +141,7 @@ export const PROJECTS = [
       en: 'A Python CLI scanner that runs XSS, SQLi, CSRF, SSRF, header and subdomain checks as async modules.',
     },
     focus: {
-      tr: 'Odak: tarama modüllerini ayrı tutarak yeni kontrol eklemeyi kolaylaştırmak ve bulguları HTML raporla okunur kılmak.',
+      tr: 'Odak: Güvenlik kontrollerini tek komutla otomatikleştirmek ve bulguları temiz bir HTML raporla okunur kılmak.',
       en: 'Focus: keep scan modules separate so new checks are easy to add, and turn findings into a readable HTML report.',
     },
     tags: ['Python', 'CLI', 'Async', { tr: 'HTML rapor', en: 'HTML reports' }],

@@ -56,6 +56,7 @@ const Navbar = () => {
   const links = [
     { label: isTurkish ? 'Hakkımda' : 'About', id: 'about' },
     { label: isTurkish ? 'Projeler' : 'Projects', id: 'projects' },
+    { label: isTurkish ? 'Sertifikalar' : 'Certificates', id: 'certificates' },
     { label: isTurkish ? 'İletişim' : 'Contact', id: 'contact' },
   ];
 
@@ -103,7 +104,9 @@ const Navbar = () => {
         {/* Kapsül arka planı: sayfa tepesinde aurora parlakken linklerin okunur kalması için. */}
         <div
           className={`hidden items-center gap-0.5 rounded-full border px-1.5 py-1 transition-colors duration-300 md:flex ${
-            scrolled || open ? 'border-transparent' : 'border-line/10 bg-canvas/55 backdrop-blur-md'
+            scrolled || open
+              ? 'border-line/8 bg-canvas/40 backdrop-blur-md'
+              : 'border-line/10 bg-canvas/55 backdrop-blur-md'
           }`}
         >
           {links.map((link) => (
@@ -111,7 +114,7 @@ const Navbar = () => {
               <button
                 type="button"
                 onClick={() => goToSection(link.id)}
-                className="rounded-full px-3.5 py-1.5 text-sm font-medium text-fg/70 transition-colors hover:bg-surface2 hover:text-fg"
+                className="rounded-full px-2.5 py-1.5 text-sm font-medium text-fg/70 transition-colors hover:bg-surface2 hover:text-fg lg:px-3.5"
               >
                 {link.label}
               </button>

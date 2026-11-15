@@ -19,9 +19,9 @@ const SCAN_CHECKS = [
 const FOCUS_AREAS = [
   {
     icon: HiShieldExclamation,
-    title: { tr: 'Web açıklıkları', en: 'Web vulnerabilities' },
+    title: { tr: 'Web açıkları', en: 'Web vulnerabilities' },
     desc: {
-      tr: 'XSS, SQLi, CSRF, SSRF ve açık yönlendirme gibi sık görülen açıklıkları tanımak ve tespit etmek.',
+      tr: 'XSS, SQLi, CSRF gibi sık rastlanan açıkları ezberden değil, pratikte tespit edip anlamak.',
       en: 'Recognizing and detecting common flaws such as XSS, SQLi, CSRF, SSRF and open redirects.',
     },
   },
@@ -29,7 +29,7 @@ const FOCUS_AREAS = [
     icon: HiTerminal,
     title: { tr: 'CLI otomasyonu', en: 'CLI automation' },
     desc: {
-      tr: 'Güvenlik kontrollerini terminalden, her seferinde aynı adımlarla çalıştırmak.',
+      tr: 'Tekrarlayan güvenlik kontrollerini elle yapmak yerine komut satırından otomatikleştirmek.',
       en: 'Running security checks from the terminal, the same way every time.',
     },
   },
@@ -37,7 +37,7 @@ const FOCUS_AREAS = [
     icon: HiFingerPrint,
     title: { tr: 'Güvenli kodlama', en: 'Secure coding' },
     desc: {
-      tr: 'Saldırgan bakış açısını günlük ürün ve tasarım kararlarının içine taşımak.',
+      tr: 'Bir özelliği kodlarken "bunu dışarıdan biri nasıl suiistimal edebilir?" gözüyle bakabilmek.',
       en: "Bringing an attacker's perspective into everyday product and design decisions.",
     },
   },
@@ -55,7 +55,7 @@ const CyberSecurityPage = () => {
       eyebrowIcon={<HiShieldCheck className="h-4 w-4" aria-hidden="true" />}
       title={t({ tr: 'Siber Güvenlik', en: 'Cyber Security' })}
       subtitle={t({
-        tr: 'Öğrendiğim güvenlik kavramlarını küçük, çalışan ve tekrarlanabilir araçlara dönüştürüyorum.',
+        tr: 'Öğrendiğim güvenlik açıklarını ve savunma yöntemlerini kendi yazdığım pratik araçlarla test ediyorum.',
         en: 'I turn the security concepts I learn into small, working and repeatable tools.',
       })}
     >

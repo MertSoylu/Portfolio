@@ -69,16 +69,18 @@ const Hero = () => {
           animate="visible"
           className="mx-auto max-w-3xl text-center"
         >
-          <motion.div variants={item} className="mb-6 flex justify-center sm:mb-8">
+          <motion.div variants={item} className="mb-5 flex justify-center sm:mb-7">
             <Link
               to="/case-study/noble"
-              className="group inline-flex items-center gap-2 rounded-full border border-line/15 bg-surface/70 py-1 pl-1 pr-3 text-xs font-medium text-muted backdrop-blur-sm transition-colors hover:border-accent/40 hover:text-fg"
+              className="group inline-flex max-w-full items-center gap-2 rounded-full border border-line/12 bg-surface/60 py-1 pl-1 pr-3 text-[11px] font-medium text-muted backdrop-blur-sm transition-colors hover:border-accent/35 hover:text-fg sm:text-xs"
             >
-              <span className="rounded-full bg-accent px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
+              <span className="shrink-0 rounded-full bg-accent/90 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
                 {isTurkish ? 'Yeni' : 'New'}
               </span>
-              {isTurkish ? 'NOBLE: Rust ile terminal çalışma alanı' : 'NOBLE: a terminal workspace in Rust'}
-              <HiArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+              <span className="truncate">
+                {isTurkish ? 'NOBLE: Rust ile terminal çalışma alanı' : 'NOBLE: a terminal workspace in Rust'}
+              </span>
+              <HiArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" />
             </Link>
           </motion.div>
 
@@ -103,16 +105,19 @@ const Hero = () => {
             variants={item}
             className="mt-3 font-display text-xl font-medium sm:mt-4 sm:text-2xl lg:text-3xl"
           >
-            <span aria-hidden="true">
+            <span aria-hidden="true" className="inline-flex justify-center overflow-hidden">
               <RotatingText
                 texts={roles}
-                rotationInterval={3000}
+                rotationInterval={3200}
                 mainClassName="justify-center text-accent"
-                splitLevelClassName="overflow-hidden pb-1"
-                splitBy="characters"
-                staggerDuration={0.02}
-                staggerFrom="last"
-                transition={{ type: 'spring', damping: 25, stiffness: 260 }}
+                splitLevelClassName="overflow-hidden py-0.5"
+                splitBy="words"
+                staggerDuration={0.04}
+                staggerFrom="first"
+                initial={{ y: '100%', opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: '-100%', opacity: 0 }}
+                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               />
             </span>
             <span className="sr-only">{roles[0]}</span>
@@ -120,8 +125,8 @@ const Hero = () => {
 
           <motion.p variants={item} className="mt-4 mx-auto max-w-xl text-body-lg text-muted sm:mt-6">
             {isTurkish
-              ? 'Web, Android, güvenlik ve yapay zeka alanlarında çalışıyorum; fikirleri hızlı, okunur ve gerçekten çalışan arayüzlere dönüştürüyorum.'
-              : 'I work across web, Android, security, and AI — turning ideas into fast, readable interfaces that actually ship.'}
+              ? 'Kafamdaki fikirleri hızlı, sade ve gerçekten çalışan projelere dönüştürmeyi seviyorum. Modern web ve Android geliştiriyor, güvenlik ve yapay zekayı kurcalıyorum.'
+              : 'I love turning ideas into fast, clean, and truly working products. Focused on modern web and Android, while exploring security and AI.'}
           </motion.p>
 
           <motion.div variants={item} className="mt-8 flex flex-wrap justify-center gap-3 sm:mt-10 sm:gap-4">
@@ -161,7 +166,7 @@ const Hero = () => {
             )}
             <span className="inline-flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
-              {isTurkish ? 'Remote / hibrit çalışmaya açık' : 'Open to remote / hybrid'}
+              {isTurkish ? 'Yeni projelere & iş birliklerine açığım' : 'Open to projects & collaborations'}
             </span>
           </motion.div>
         </motion.div>

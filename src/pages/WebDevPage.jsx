@@ -24,7 +24,7 @@ const WebDevPage = () => {
       title={isTurkish ? 'Yayında çalışan web projeleri' : 'Web projects running live'}
       subtitle={
         isTurkish
-          ? 'JavaScript ve Next.js ile geliştirdiğim projeler. Her birinin kararları ve teknik tercihleri vaka incelemesinde anlatılıyor.'
+          ? 'Modern JavaScript ve Next.js ile geliştirdiğim projeler. Neyi neden seçtiğimi ve teknik kararlarımı vaka incelemelerinde paylaştım.'
           : 'Projects built with JavaScript and Next.js. The decisions and technical trade-offs of each one are laid out in its case study.'
       }
     >

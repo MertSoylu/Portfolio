@@ -80,7 +80,7 @@ const AndroidPage = () => {
       icon: <HiTrendingUp className="h-5 w-5" aria-hidden="true" />,
       title: { tr: 'Adım takibi', en: 'Step tracking' },
       desc: {
-        tr: 'Günlük yürüyüşünü uygulama içinde görünür bir ilerlemeye çevirir.',
+        tr: 'Günlük yürüyüşünü ve attığın adımları oyun içinde canlı bir ilerlemeye dönüştürür.',
         en: 'Turns your daily walking into visible progress inside the app.',
       },
     },
@@ -88,7 +88,7 @@ const AndroidPage = () => {
       icon: <HiBeaker className="h-5 w-5" aria-hidden="true" />,
       title: { tr: 'Su takibi', en: 'Water tracking' },
       desc: {
-        tr: 'Su tüketimi, pet bakım döngüsünün bir parçası olarak günlük rutine girer.',
+        tr: 'Su içme alışkanlığını sevimli evcil hayvanının bakım döngüsüyle birleştirir.',
         en: 'Water intake becomes part of the pet care loop, inside the same daily routine.',
       },
     },
@@ -96,7 +96,7 @@ const AndroidPage = () => {
       icon: <HiHeart className="h-5 w-5" aria-hidden="true" />,
       title: { tr: 'Piksel pet', en: 'Pixel pet' },
       desc: {
-        tr: 'Verilen sprite’tan türetilen animasyonlu pet; hareket ettikçe oyun döngüsü ilerler.',
+        tr: 'Sen hareket ettikçe neşelenen, adımlarınla beslenen ve büyüyen piksel evcil hayvan.',
         en: 'An animated pet built from the supplied sprite; the game loop moves forward as you move.',
       },
     },

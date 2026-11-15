@@ -55,19 +55,19 @@ const LEARNING_AREAS = [
 
 const NEXT_OUTPUTS = [
   {
-    tr: 'Açık bir veri seti üzerinde EDA notu',
+    tr: 'Açık bir veri seti üzerinde keşifsel veri analizi (EDA)',
     en: 'An EDA note on an open dataset',
   },
   {
-    tr: 'Scikit-learn ile baseline sınıflandırma modeli',
+    tr: 'Scikit-learn ile temel bir makine öğrenmesi sınıflandırma modeli',
     en: 'A baseline classification model with Scikit-learn',
   },
   {
-    tr: 'Küçük bir CNN ile görüntü sınıflandırma denemesi',
+    tr: 'Küçük bir CNN mimarisiyle görüntü sınıflandırma denemesi',
     en: 'A small CNN image-classification experiment',
   },
   {
-    tr: 'Model sonuçlarını okunabilir bir rapora dönüştürmek',
+    tr: 'Model çıktılarından herkesin anlayabileceği görsel ve anlamlı sonuçlar çıkarmak',
     en: 'Turning model results into a readable report',
   },
 ];

@@ -15,7 +15,7 @@ export const HERO_ROLES = {
     'React Geliştiricisi',
     'Junior Full-Stack Geliştirici',
     'Android Geliştiricisi',
-    'Yapay Zekâya Meraklı',
+    'AI & Veri Meraklısı',
   ],
   en: ['React Developer', 'Junior Full-Stack Developer', 'Android Developer', 'AI Enthusiast'],
 };
@@ -32,7 +32,7 @@ export const SKILLS_DESCRIPTIONS = {
     icon: 'HiCode',
     title: { tr: 'Web Geliştirme', en: 'Web Development' },
     description: {
-      tr: 'React ve Tailwind ile ürün hissi olan, hızlı ve okunur web arayüzleri geliştiriyorum.',
+      tr: 'React ve Tailwind ile hızlı, gözü yormayan ve bakımı kolay web arayüzleri geliştiriyorum.',
       en: 'Building fast, readable web interfaces with a product feel using React and Tailwind.',
     },
     technologies: ['React', 'JavaScript', 'Tailwind CSS', 'HTML/CSS'],
@@ -43,7 +43,7 @@ export const SKILLS_DESCRIPTIONS = {
     icon: 'HiAcademicCap',
     title: { tr: 'Android Geliştirme', en: 'Android Development' },
     description: {
-      tr: 'Native Android, Compose ve günlük kullanım akışlarına odaklanan mobil işler geliştiriyorum.',
+      tr: 'Cepte akıcı hissettiren, Jetpack Compose ile yazılmış native mobil uygulamalar geliştiriyorum.',
       en: 'Building mobile work around native Android, Compose, and daily-use flows.',
     },
     technologies: ['Kotlin', 'Jetpack Compose', 'Android Studio', 'Material 3'],
@@ -54,7 +54,7 @@ export const SKILLS_DESCRIPTIONS = {
     icon: 'HiShieldCheck',
     title: { tr: 'Siber Güvenlik', en: 'Cybersecurity' },
     description: {
-      tr: 'Web güvenliği, güvenli kodlama ve otomasyon araçlarını pratik projelerle çalışıyorum.',
+      tr: 'Web güvenliği, güvenli kodlama ve güvenlik otomasyonunu kendi geliştirdiğim araçlarla pratik ediyorum.',
       en: 'Practicing web security, secure coding, and automation tools through practical projects.',
     },
     technologies: ['Python', 'Network Security', 'Encryption', 'Secure Coding'],
@@ -65,7 +65,7 @@ export const SKILLS_DESCRIPTIONS = {
     icon: 'HiChip',
     title: { tr: 'Veri Bilimi ve Derin Öğrenme', en: 'Data Science & Deep Learning' },
     description: {
-      tr: 'Veri bilimi ve derin öğrenme temellerini küçük deneylerle güçlendiriyorum.',
+      tr: 'Veri bilimi ve derin öğrenme temellerini kendi hazırladığım küçük deneylerle adım adım keşfediyorum.',
       en: 'Building data science and deep learning fundamentals through small experiments.',
     },
     technologies: ['Python', 'NumPy', 'Pandas', 'Deep Learning'],

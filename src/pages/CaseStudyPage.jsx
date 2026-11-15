@@ -177,6 +177,19 @@ const CaseStudyPage = () => {
     ? t({ tr: `${category} projelerine dön`, en: `Back to ${category} projects` })
     : t(UI_COPY.backToProjects);
 
+  const heroActions = (
+    <>
+      <ProjectActions project={project} showCaseStudy={false} size="lg" />
+      {(study.extraLinks || []).map((link) => (
+        <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className={HERO_BUTTON}>
+          {t(link.label)}
+          <HiExternalLink className="h-4 w-4" aria-hidden="true" />
+          <span className="sr-only">{t(COPY.newTab)}</span>
+        </a>
+      ))}
+    </>
+  );
+
   // Görünen bölümler sırayla numaralanır; eksik bölümler (video, özellik, galeri) listeye girmez.
   const sectionList = [
     { id: 'problem', title: t(COPY.problem) },
@@ -198,7 +211,7 @@ const CaseStudyPage = () => {
         <PageBackButton to={backTo} label={backLabel} className="mb-8" />
 
         <header
-          className={`mb-12 grid items-center gap-8 sm:mb-14 lg:gap-12 ${
+          className={`mb-12 grid items-center gap-6 sm:mb-14 sm:gap-8 lg:gap-12 ${
             isPhone ? 'lg:grid-cols-[minmax(0,1fr)_280px]' : 'lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)]'
           }`}
         >
@@ -213,26 +226,18 @@ const CaseStudyPage = () => {
             <Reveal as="p" delay={0.1} className="mt-5 max-w-2xl text-body-lg text-fg/80">
               {t(study.subtitle)}
             </Reveal>
-            <Reveal delay={0.15} className="mt-7 flex flex-wrap items-center gap-2.5">
-              <ProjectActions project={project} showCaseStudy={false} size="lg" />
-              {(study.extraLinks || []).map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={HERO_BUTTON}
-                >
-                  {t(link.label)}
-                  <HiExternalLink className="h-4 w-4" aria-hidden="true" />
-                  <span className="sr-only">{t(COPY.newTab)}</span>
-                </a>
-              ))}
+            {/* Desktop: aksiyonlar metnin hemen altında. Mobilde ürün görseli önce gelir. */}
+            <Reveal delay={0.15} className="mt-7 hidden flex-wrap items-center gap-2.5 lg:flex">
+              {heroActions}
             </Reveal>
           </div>
 
           <Reveal delay={0.1} className="min-w-0 w-full">
             <ProjectPreview project={project} alt={`${project.title} ${t(UI_COPY.preview)}`} eager />
+          </Reveal>
+
+          <Reveal delay={0.15} className="flex flex-wrap items-center gap-2.5 lg:hidden">
+            {heroActions}
           </Reveal>
         </header>
 

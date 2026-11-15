@@ -26,8 +26,8 @@ const Footer = () => {
             <h3 className="mb-3 font-display text-2xl font-semibold text-fg">Mert Soylu</h3>
             <p className="max-w-sm text-sm leading-relaxed text-muted">
               {isTurkish
-                ? 'Web, Android, güvenlik ve yapay zeka alanlarında ürüne dönüşen projeler geliştiriyorum.'
-                : 'Building product-minded projects across web, Android, security, and AI.'}
+                ? 'Modern web, Android, güvenlik ve yapay zeka alanlarında yaşayan ürünler geliştiriyorum.'
+                : 'Building thoughtful, living products across web, Android, security, and AI.'}
             </p>
           </div>
 

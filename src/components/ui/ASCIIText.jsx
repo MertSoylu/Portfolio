@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 
-const CHARSET = ' .,:;i1tfLX#MW&8%B@$';
+/* $/@ kaldırıldı: light modda en parlak örnekler gürültülü “$$$” dokusu üretiyordu. */
+const CHARSET = ' .,:;i1tfLX#MW&8%B';
 
 const ASCIIText = ({ text = 'Mert Soylu', asciiFontSize = 11, enableWaves = true, className = '' }) => {
   const containerRef = useRef(null);
@@ -94,17 +95,16 @@ const ASCIIText = ({ text = 'Mert Soylu', asciiFontSize = 11, enableWaves = true
       <canvas ref={canvasRef} className="absolute inset-0 opacity-0 pointer-events-none" />
       <pre
         ref={preRef}
-        className="m-0 p-0 text-center select-none leading-[1em] font-bold"
+        className="m-0 p-0 text-center select-none leading-[1em] font-bold text-accent"
         style={{
           fontSize: `${asciiFontSize}px`,
           fontFamily: "'Courier New', monospace",
-          color: '#C2562F',
           position: 'absolute',
           inset: 0,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          textShadow: '0 0 4px rgba(194,86,47,0.25)',
+          textShadow: '0 0 6px rgb(var(--accent) / 0.28)',
         }}
       />
     </div>

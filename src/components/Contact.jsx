@@ -18,21 +18,22 @@ const validateField = (name, value, isTurkish) => {
   const trimmed = (value ?? '').trim();
   switch (name) {
     case 'from_name':
-      if (!trimmed) return isTurkish ? 'İsim zorunlu.' : 'Name is required.';
+      if (!trimmed) return isTurkish ? 'Lütfen adını yaz.' : 'Name is required.';
       if (trimmed.length < MIN_NAME_LENGTH)
         return isTurkish ? 'En az 2 karakter olmalı.' : 'Must be at least 2 characters.';
       return '';
     case 'from_email':
-      if (!trimmed) return isTurkish ? 'E-posta zorunlu.' : 'Email is required.';
-      if (!EMAIL_REGEX.test(trimmed)) return isTurkish ? 'Geçerli e-posta gir.' : 'Enter a valid email.';
+      if (!trimmed) return isTurkish ? 'E-posta adresini yazmalısın.' : 'Email is required.';
+      if (!EMAIL_REGEX.test(trimmed))
+        return isTurkish ? 'Geçerli bir e-posta adresi yazmalısın.' : 'Enter a valid email.';
       return '';
     case 'subject':
-      if (!trimmed) return isTurkish ? 'Konu zorunlu.' : 'Subject is required.';
+      if (!trimmed) return isTurkish ? 'Lütfen bir konu belirt.' : 'Subject is required.';
       if (trimmed.length < MIN_SUBJECT_LENGTH)
         return isTurkish ? 'En az 3 karakter olmalı.' : 'Must be at least 3 characters.';
       return '';
     case 'message':
-      if (!trimmed) return isTurkish ? 'Mesaj zorunlu.' : 'Message is required.';
+      if (!trimmed) return isTurkish ? 'Mesajını yazmayı unuttun :)' : 'Message is required.';
       if (trimmed.length < MIN_MESSAGE_LENGTH)
         return isTurkish ? 'En az 10 karakter olmalı.' : 'Must be at least 10 characters.';
       return '';
@@ -92,13 +93,13 @@ const ContactForm = ({ isTurkish }) => {
         { publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY },
       );
       setStatus('success');
-      toast.success(isTurkish ? 'Mesaj iletildi.' : 'Message sent.');
+      toast.success(isTurkish ? 'Mesajın ulaştı!' : 'Message sent!');
       formRef.current?.reset();
       setErrors({});
       setTouched({});
     } catch {
       setStatus('error');
-      toast.error(isTurkish ? 'Mesaj gönderilemedi.' : 'Could not send message.');
+      toast.error(isTurkish ? 'Mesaj gönderilemedi, e-posta ile ulaşabilirsin.' : 'Could not send message.');
     }
   };
 
@@ -128,7 +129,7 @@ const ContactForm = ({ isTurkish }) => {
           className="absolute -left-[9999px] top-auto h-0 w-0 overflow-hidden border-0 p-0 opacity-0"
         />
         <div>
-          <h3 className="text-h3 text-fg">{isTurkish ? 'Birlikte konuşalım' : 'Let’s talk'}</h3>
+          <h3 className="text-h3 text-fg">{isTurkish ? 'Birlikte üretelim' : 'Let’s build together'}</h3>
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2">
@@ -177,7 +178,7 @@ const ContactForm = ({ isTurkish }) => {
             type="text"
             name="subject"
             required
-            placeholder={isTurkish ? 'Ne hakkında?' : 'What is this about?'}
+            placeholder={isTurkish ? 'Ne hakkında konuşmak istersin?' : 'What would you like to talk about?'}
             className={inputClass('subject')}
             onBlur={handleBlur}
             onChange={handleChange}
@@ -208,16 +209,16 @@ const ContactForm = ({ isTurkish }) => {
           <div className="flex items-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-500/10 px-4 py-3 text-sm font-medium text-emerald-700 dark:text-emerald-300">
             <HiCheckCircle className="h-5 w-5" />
             {isTurkish
-              ? 'Mesajın iletildi. En kısa sürede döneceğim.'
-              : 'Message sent. I will get back to you soon.'}
+              ? 'Mesajın ulaştı! En kısa sürede sana döneceğim.'
+              : 'Message received! I will get back to you soon.'}
           </div>
         )}
         {status === 'error' && (
           <div className="flex items-center gap-2 rounded-xl border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm font-medium text-red-600 dark:text-red-300">
             <HiXCircle className="h-5 w-5" />
             {isTurkish
-              ? 'Bir hata oluştu. E-posta ile ulaşabilirsin.'
-              : 'Something went wrong. You can email me directly.'}
+              ? 'Ufak bir aksilik oldu. Dilersen doğrudan e-posta atabilirsin.'
+              : 'Something went wrong. Feel free to email me directly.'}
           </div>
         )}
 
@@ -322,11 +323,11 @@ const Contact = () => {
         <SectionHeader
           kicker={isTurkish ? 'İletişim' : 'Contact'}
           kickerIcon={<HiMail className="h-4 w-4" />}
-          title={isTurkish ? 'İletişim' : 'Get in touch'}
+          title={isTurkish ? 'Birlikte konuşalım' : "Let's talk"}
           lead={
             isTurkish
-              ? 'Full-stack, Android veya AI odaklı işler için kısa bir mesaj yeterli.'
-              : 'A short message is enough for full-stack, Android, or AI-focused opportunities.'
+              ? 'Aklındaki bir proje, iş birliği ya da sadece tanışıp sohbet etmek için bir "selam" yazman yeterli.'
+              : 'Whether it’s a project idea, collaboration, or just saying hi — feel free to drop a message.'
           }
           aside={
             <div className="inline-flex items-center gap-2.5 rounded-full border border-emerald-400/40 bg-emerald-500/10 px-4 py-2">
@@ -337,25 +338,30 @@ const Contact = () => {
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
               </span>
               <span className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-300">
-                {isTurkish ? 'Remote / hibrit açık' : 'Open to remote / hybrid'}
+                {isTurkish ? 'Yeni projelere açık' : 'Open to new projects'}
               </span>
             </div>
           }
         />
 
+        {/* Mobilde form önce: birincil aksiyon fold içinde kalsın. lg'de kanallar solda. */}
         <div className="grid gap-4 sm:gap-6 lg:grid-cols-[0.85fr_1.15fr]">
-          <Reveal className="card h-full p-5 sm:p-6 lg:p-8">
-            <h3 className="mb-4 text-h3 text-fg">
-              {isTurkish ? 'Ulaşılabilir kanallar' : 'Available channels'}
-            </h3>
-            <div className="-my-1">
-              {contactInfo.map((item) => (
-                <ChannelRow key={item.label} item={item} />
-              ))}
-            </div>
-          </Reveal>
+          <div className="order-2 lg:order-1">
+            <Reveal className="card h-full p-5 sm:p-6 lg:p-8">
+              <h3 className="mb-4 text-h3 text-fg">
+                {isTurkish ? 'Bana buralardan ulaşabilirsin' : 'Where to find me'}
+              </h3>
+              <div className="-my-1">
+                {contactInfo.map((item) => (
+                  <ChannelRow key={item.label} item={item} />
+                ))}
+              </div>
+            </Reveal>
+          </div>
 
-          <ContactForm isTurkish={isTurkish} />
+          <div className="order-1 lg:order-2">
+            <ContactForm isTurkish={isTurkish} />
+          </div>
         </div>
       </div>
     </section>

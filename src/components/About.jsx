@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { fetchGitHubRepos } from '../utils/githubApi';
 import { useLanguage } from '../context/LanguageContext';
 import { SKILLS_DESCRIPTIONS } from '../utils/constants';
+import SectionHeader from './home/SectionHeader';
 import MagicBento from './ui/MagicBento';
 
 const CountStat = ({ end, suffix = '', label }) => {
@@ -58,8 +59,8 @@ const About = () => {
       icon: <HiCode className="h-5 w-5" />,
       title: isTurkish ? SKILLS_DESCRIPTIONS.web.title.tr : SKILLS_DESCRIPTIONS.web.title.en,
       description: isTurkish
-        ? 'React ve Tailwind ile hızlı, bakımı kolay arayüzler.'
-        : 'Fast, maintainable interfaces built with React and Tailwind.',
+        ? 'React ve Tailwind ile hızlı, gözü yormayan ve temiz arayüzler.'
+        : 'Fast, clean, and maintainable interfaces built with React and Tailwind.',
       technologies: SKILLS_DESCRIPTIONS.web.technologies,
       link: SKILLS_DESCRIPTIONS.web.link,
     },
@@ -67,8 +68,8 @@ const About = () => {
       icon: <HiAcademicCap className="h-5 w-5" />,
       title: isTurkish ? SKILLS_DESCRIPTIONS.android.title.tr : SKILLS_DESCRIPTIONS.android.title.en,
       description: isTurkish
-        ? 'Native Android ve Compose ile yayınlanabilir mobil ürünler.'
-        : 'Shippable mobile products with native Android and Compose.',
+        ? 'Cepte akıcı hissettiren, Jetpack Compose ile native mobil deneyimler.'
+        : 'Smooth mobile experiences built natively with Jetpack Compose.',
       technologies: SKILLS_DESCRIPTIONS.android.technologies,
       link: SKILLS_DESCRIPTIONS.android.link,
     },
@@ -76,8 +77,8 @@ const About = () => {
       icon: <HiShieldCheck className="h-5 w-5" />,
       title: isTurkish ? SKILLS_DESCRIPTIONS.security.title.tr : SKILLS_DESCRIPTIONS.security.title.en,
       description: isTurkish
-        ? 'Güvenli kodlama, web açıkları ve güvenlik otomasyonu araçları.'
-        : 'Secure coding, web vulnerabilities, and security automation tools.',
+        ? 'Web açıkları, güvenli kodlama ve kendi geliştirdiğim otomasyon araçları.'
+        : 'Web vulnerabilities, secure coding, and custom automation tools.',
       technologies: SKILLS_DESCRIPTIONS.security.technologies,
       link: SKILLS_DESCRIPTIONS.security.link,
     },
@@ -85,8 +86,8 @@ const About = () => {
       icon: <HiChip className="h-5 w-5" />,
       title: isTurkish ? SKILLS_DESCRIPTIONS.datascience.title.tr : SKILLS_DESCRIPTIONS.datascience.title.en,
       description: isTurkish
-        ? 'Küçük deneylerle veri bilimi ve derin öğrenme temelleri.'
-        : 'Data science and deep learning fundamentals through small experiments.',
+        ? 'Kendi hazırladığım küçük deneylerle veri bilimi ve derin öğrenme temelleri.'
+        : 'Data science and deep learning fundamentals through hands-on experiments.',
       technologies: SKILLS_DESCRIPTIONS.datascience.technologies,
       link: SKILLS_DESCRIPTIONS.datascience.link,
     },
@@ -96,15 +97,12 @@ const About = () => {
     {
       className: 'bento-profile',
       content: (
-        <div className="p-6">
+        <div className="flex h-full flex-col justify-center p-6">
           <HiSparkles className="mb-3 h-5 w-5 text-accent" />
-          <h2 className="font-display text-2xl font-semibold text-fg">
-            {isTurkish ? 'Hakkımda' : 'About me'}
-          </h2>
-          <p className="mt-2 text-sm text-muted">
+          <p className="font-display text-lg font-semibold leading-snug text-fg sm:text-xl">
             {isTurkish
-              ? 'Öğrendiğim her yeni konuyu bekletmeden çalışan bir ürün parçasına dönüştürüyorum.'
-              : 'I turn what I learn into a working piece of product, instead of letting it sit on a shelf.'}
+              ? 'Bir şeyi sadece teoride bırakmayı sevmiyorum; yeni bir şey öğrendiğim an çalışan bir koda veya küçük bir projeye döküyorum.'
+              : 'I don’t like leaving things in theory; whenever I learn something new, I turn it into working code or a small project.'}
           </p>
         </div>
       ),
@@ -114,12 +112,12 @@ const About = () => {
       content: (
         <div className="p-6 h-full flex flex-col justify-center">
           <h3 className="font-display text-xl font-semibold text-fg">
-            {isTurkish ? 'Fikirden kullanılabilir arayüze.' : 'From idea to usable interface.'}
+            {isTurkish ? 'Fikirden yaşayan arayüze.' : 'From idea to a living interface.'}
           </h3>
           <p className="mt-3 text-sm text-muted border-l-2 border-accent/60 pl-4">
             {isTurkish
-              ? 'Web, Android, güvenlik ve yapay zeka tarafında yaklaşımım aynı: problemi anla, küçük ama eksiksiz bir çözüm kur, sonra arayüzü okunur ve hızlı hale getir.'
-              : 'Across web, Android, security, and AI, my approach stays the same: understand the problem, build a small but complete solution, then make the interface readable and fast.'}
+              ? 'Gereksiz karmaşayı sevmiyorum. İster bir web arayüzü olsun ister bir CLI aracı: Önce ortadaki asıl problemi çözüp, sonra onu gözü yormayan ve hızlı çalışan bir deneyimle sunmaya odaklanıyorum.'
+              : 'I keep things simple. Whether it’s a web UI or a CLI tool: first solve the actual problem cleanly, then shape it into a fast, intuitive experience.'}
           </p>
         </div>
       ),
@@ -158,16 +156,14 @@ const About = () => {
     ...skills.map((skill) => ({
       className: 'bento-skill',
       content: (
-        <div className="flex h-full flex-col p-4 sm:p-5">
+        <div className="flex h-full flex-col p-5 sm:p-5">
           <div className="mb-2.5 inline-flex h-9 w-9 items-center justify-center rounded-xl bg-surface2 text-accent sm:h-10 sm:w-10">
             {skill.icon}
           </div>
           <h4 className="mb-1.5 font-display text-base font-semibold leading-snug text-fg sm:text-lg">
             {skill.title}
           </h4>
-          <p className="mb-3 line-clamp-3 flex-1 text-xs leading-relaxed text-muted sm:text-sm">
-            {skill.description}
-          </p>
+          <p className="mb-3 line-clamp-3 flex-1 text-sm leading-relaxed text-muted">{skill.description}</p>
           <div className="mb-3 flex flex-wrap gap-1.5">
             {skill.technologies.slice(0, 3).map((tech) => (
               <span
@@ -237,19 +233,25 @@ const About = () => {
             .bento-skill { grid-column: span 1; }
           }
           @media (max-width: 640px) {
-            .bento-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-            .bento-profile { grid-column: 1 / 3; }
-            .bento-philosophy { grid-column: 1 / 3; grid-row: auto; }
-            .bento-github { grid-column: 1 / 3; grid-row: auto; }
-            .bento-stats { grid-column: 1 / 3; grid-row: auto; }
-            .bento-skill { grid-column: span 1; }
+            .bento-grid { grid-template-columns: 1fr; gap: 10px; }
+            .bento-profile,
+            .bento-philosophy,
+            .bento-github,
+            .bento-stats,
+            .bento-skill { grid-column: 1; grid-row: auto; }
           }
         `}</style>
 
-        <div className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-          <HiSparkles className="mr-1 inline h-4 w-4" />
-          {isTurkish ? 'Profil' : 'Profile'}
-        </div>
+        <SectionHeader
+          kicker={isTurkish ? 'Profil' : 'Profile'}
+          kickerIcon={<HiSparkles className="h-4 w-4" />}
+          title={isTurkish ? 'Hakkımda' : 'About me'}
+          lead={
+            isTurkish
+              ? 'Web, Android, güvenlik ve yapay zeka — aynı yaklaşım: küçük ama eksiksiz çözümler.'
+              : 'Web, Android, security, and AI — same approach: small but complete solutions.'
+          }
+        />
 
         <MagicBento items={bentoItems} glowColor="194, 86, 47" />
       </div>
