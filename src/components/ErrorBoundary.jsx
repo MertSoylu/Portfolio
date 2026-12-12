@@ -48,15 +48,15 @@ class ErrorBoundary extends React.Component {
     const isTurkish = readLanguage() === 'tr';
 
     return (
-      <div className="min-h-screen flex items-center justify-center px-4 bg-gradient-to-br from-white to-cyan-50 text-ink-900 dark:from-ink-900 dark:to-ink-800 dark:text-white">
-        <div className="card-prominent max-w-md p-8 text-center">
+      <div className="min-h-screen flex items-center justify-center px-4 detail-shell bg-canvas text-fg">
+        <div className="card-prominent feature-panel max-w-md p-8 text-center">
           <div className="mb-6">
-            <span className="gradient-text inline-block text-7xl font-bold">!</span>
+            <span className="inline-block text-7xl text-accent font-bold">!</span>
           </div>
           <h1 className="text-2xl font-bold mb-3">
             {isTurkish ? 'Bir Şey Ters Gitti' : 'Something Went Wrong'}
           </h1>
-          <p className="text-ink-600 dark:text-ink-200 mb-6">
+          <p className="text-muted mb-6">
             {isTurkish
               ? 'Beklenmedik bir hata oluştu. Sayfayı yenilemeyi dene veya ana sayfaya dön.'
               : 'An unexpected error occurred. Try refreshing the page or returning home.'}

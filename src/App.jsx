@@ -9,12 +9,7 @@ import Footer from './components/Footer';
 import LoadingSpinner from './components/LoadingSpinner';
 import ErrorBoundary from './components/ErrorBoundary';
 import PageMeta from './components/PageMeta';
-import { DiReact, DiNodejsSmall, DiPython, DiAndroid, DiGit, DiDocker } from 'react-icons/di';
-import { SiTypescript, SiTailwindcss, SiKotlin, SiPostgresql, SiFigma, SiFirebase } from 'react-icons/si';
-import Aurora from './components/ui/Aurora';
-import ClickSpark from './components/ui/ClickSpark';
-import Noise from './components/ui/Noise';
-import LogoLoop from './components/ui/LogoLoop';
+import './portfolio.css';
 import { Toaster } from 'react-hot-toast';
 
 const lazyWithRetry = (importer, cacheKey) =>
@@ -65,21 +60,6 @@ const SectionDivider = ({ className = '' }) => (
   </div>
 );
 
-const techLogos = [
-  <DiReact key="react" className="text-[#61DAFB]" />,
-  <DiNodejsSmall key="node" className="text-[#339933]" />,
-  <SiTypescript key="ts" className="text-[#3178C6]" />,
-  <SiTailwindcss key="tw" className="text-[#06B6D4]" />,
-  <DiPython key="py" className="text-[#3776AB]" />,
-  <DiAndroid key="android" className="text-[#3DDC84]" />,
-  <SiKotlin key="kotlin" className="text-[#7F52FF]" />,
-  <DiGit key="git" className="text-[#F05032]" />,
-  <DiDocker key="docker" className="text-[#2496ED]" />,
-  <SiPostgresql key="pg" className="text-[#4169E1]" />,
-  <SiFigma key="figma" className="text-[#F24E1E]" />,
-  <SiFirebase key="firebase" className="text-[#FFCA28]" />,
-];
-
 const HomePage = () => (
   <>
     <PageMeta route="/" />
@@ -88,20 +68,7 @@ const HomePage = () => (
       <About />
       <SectionDivider />
       <Projects />
-      <SectionDivider className="max-w-screen-2xl" />
-      <section className="py-9 sm:py-10">
-        <LogoLoop
-          logos={techLogos}
-          speed={70}
-          direction="right"
-          logoHeight={30}
-          gap={36}
-          hoverSpeed={18}
-          fadeOut
-          scaleOnHover
-        />
-      </section>
-      <SectionDivider className="max-w-screen-2xl" />
+      <SectionDivider />
       <Certificates />
       <SectionDivider />
       <Contact />
@@ -178,7 +145,7 @@ const scrollToHashTarget = (hash, behavior = 'smooth', attempts = 10) => {
 };
 
 const ScrollToTop = () => {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key: locationKey } = useLocation();
   const isInitialMount = React.useRef(true);
 
   useEffect(() => {
@@ -194,8 +161,8 @@ const ScrollToTop = () => {
       return;
     }
 
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [pathname, hash]);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname, hash, locationKey]);
   return null;
 };
 
@@ -204,52 +171,43 @@ const AppContent = () => {
   const location = useLocation();
 
   return (
-    <div className={`relative overflow-x-hidden ${isDark ? 'dark' : ''}`}>
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div className="absolute inset-0 max-h-[65vh]">
-          <Aurora />
-        </div>
-        <div className="absolute inset-x-0 top-[50vh] h-[40vh] bg-gradient-to-b from-transparent to-canvas pointer-events-none" />
-      </div>
-      <Noise />
-      <ClickSpark>
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[9999] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-white focus:shadow-lift"
-        >
-          Skip to main content
-        </a>
-        <Navbar />
-        <ScrollToTop />
-        <main id="main">
-          <AnimatePresence mode="wait">
-            <Routes location={location} key={location.pathname}>
+    <div className={`portfolio-shell relative overflow-x-clip ${isDark ? 'dark' : ''}`}>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[9999] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-white focus:shadow-lift"
+      >
+        Skip to main content
+      </a>
+      <Navbar />
+      <ScrollToTop />
+      <main id="main">
+        <AnimatePresence mode="wait">
+          <Routes location={location} key={location.pathname}>
+            <Route
+              path="/"
+              element={
+                <PageTransition>
+                  <HomePage />
+                </PageTransition>
+              }
+            />
+            {LAZY_ROUTES.map(({ path, Component }) => (
               <Route
-                path="/"
+                key={path}
+                path={path}
                 element={
-                  <PageTransition>
-                    <HomePage />
-                  </PageTransition>
+                  <Suspense fallback={<LoadingSpinner />}>
+                    <PageTransition>
+                      <Component />
+                    </PageTransition>
+                  </Suspense>
                 }
               />
-              {LAZY_ROUTES.map(({ path, Component }) => (
-                <Route
-                  key={path}
-                  path={path}
-                  element={
-                    <Suspense fallback={<LoadingSpinner />}>
-                      <PageTransition>
-                        <Component />
-                      </PageTransition>
-                    </Suspense>
-                  }
-                />
-              ))}
-            </Routes>
-          </AnimatePresence>
-        </main>
-        <Footer />
-      </ClickSpark>
+            ))}
+          </Routes>
+        </AnimatePresence>
+      </main>
+      <Footer />
     </div>
   );
 };

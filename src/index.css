@@ -1,3 +1,16 @@
+@font-face {
+  font-family: Inter;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: Inter;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-024F, U+1E00-1EFF;
+}
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -10,21 +23,21 @@
   --fg: 28 24 21;
   --muted: 111 102 92;
   --line: 28 24 21;
-  --accent: 194 86 47;
+  --accent: 183 65 7;
   --accent-strong: 162 68 31;
   --accent-soft: 246 221 208;
 }
 
 html.dark {
   color-scheme: dark;
-  --canvas: 19 17 15;
-  --surface: 27 24 21;
-  --surface-2: 34 30 26;
-  --fg: 243 238 231;
-  --muted: 163 154 142;
-  --line: 243 238 231;
-  --accent: 224 118 79;
-  --accent-strong: 239 144 105;
+  --canvas: 9 9 10;
+  --surface: 18 18 20;
+  --surface-2: 27 27 29;
+  --fg: 248 248 248;
+  --muted: 165 165 172;
+  --line: 248 248 248;
+  --accent: 255 103 28;
+  --accent-strong: 255 144 74;
   --accent-soft: 58 36 26;
 }
 
@@ -77,7 +90,7 @@ html.dark {
   h4,
   h5,
   h6 {
-    font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+    font-family: 'Inter', system-ui, sans-serif;
     font-weight: 600;
     line-height: 1.1;
     letter-spacing: -0.012em;
@@ -136,11 +149,11 @@ html.dark {
 @layer components {
   .container-x,
   .container-custom {
-    @apply mx-auto w-full max-w-5xl px-5 sm:px-7 lg:px-8;
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-7 lg:px-8;
   }
 
   .container-wide {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-7 lg:px-8;
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-7 lg:px-8;
   }
 
   /* Small uppercase label (replaces the old mono lab/studio kickers) */
@@ -162,7 +175,7 @@ html.dark {
     background-color: rgb(var(--line) / 0.15);
   }
 
-  /* Type scale — serif display, neutral foreground (no neon gradients) */
+  /* Type scale — sans display, neutral foreground (no neon gradients) */
   .text-display {
     @apply font-display font-semibold;
     font-size: clamp(2.6rem, 7vw, 5rem);
@@ -180,13 +193,15 @@ html.dark {
   .text-h1 {
     font-size: clamp(2rem, 4.5vw, 3.25rem);
     line-height: 1.08;
-    letter-spacing: -0.018em;
+    font-weight: 750;
+    letter-spacing: -0.05em;
   }
 
   .section-title {
     font-size: clamp(1.9rem, 4vw, 3rem);
     line-height: 1.08;
-    letter-spacing: -0.018em;
+    font-weight: 750;
+    letter-spacing: -0.05em;
   }
 
   .text-h2 {
@@ -224,11 +239,11 @@ html.dark {
   .btn-secondary,
   .btn-outline,
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-200;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200;
   }
 
   .btn-primary {
-    @apply bg-accent text-white hover:bg-accent-strong hover:-translate-y-0.5;
+    @apply bg-accent text-white dark:text-black hover:bg-accent-strong hover:-translate-y-0.5;
   }
 
   .btn-secondary {
@@ -288,7 +303,7 @@ html.dark {
   }
 
   .responsive-container {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-7 lg:px-8;
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-7 lg:px-8;
   }
 
   .no-scrollbar {

@@ -1,6 +1,6 @@
 import { HiMail } from 'react-icons/hi';
 import { Link } from 'react-router-dom';
-import { FiGithub, FiLinkedin } from 'react-icons/fi';
+import { FiGithub, FiLinkedin, FiArrowUp } from 'react-icons/fi';
 import { useLanguage } from '../context/LanguageContext';
 import { PERSONAL_INFO } from '../utils/constants';
 
@@ -19,15 +19,17 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="mt-12 border-t border-line/10 px-5 py-14">
+    <footer className="border-t border-line/10 bg-surface/60 py-12">
       <div className="container-wide">
         <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div>
-            <h3 className="mb-3 font-display text-2xl font-semibold text-fg">Mert Soylu</h3>
+            <Link to="/" className="mb-4 flex items-center gap-3 text-2xl font-bold tracking-tight">
+              <img alt="" src="/favicon.svg" width="38" height="32" /> Mert Soylu
+            </Link>
             <p className="max-w-sm text-sm leading-relaxed text-muted">
               {isTurkish
-                ? 'Modern web, Android, güvenlik ve yapay zeka alanlarında yaşayan ürünler geliştiriyorum.'
-                : 'Building thoughtful, living products across web, Android, security, and AI.'}
+                ? 'İzmir, Türkiye · Full-Stack Geliştirici'
+                : 'İzmir, Türkiye · Full-Stack Developer'}
             </p>
           </div>
 
@@ -39,12 +41,13 @@ const Footer = () => {
               {[
                 { name: isTurkish ? 'Hakkımda' : 'About', href: '/#about' },
                 { name: isTurkish ? 'Projeler' : 'Projects', href: '/#projects' },
+                { name: isTurkish ? 'Sertifikalar' : 'Certificates', href: '/#certificates' },
                 { name: isTurkish ? 'İletişim' : 'Contact', href: '/#contact' },
               ].map((link) => (
                 <li key={link.name}>
                   <Link
                     to={link.href}
-                    className="text-sm font-medium text-muted transition-colors hover:text-fg"
+                    className="text-sm font-medium text-muted transition-colors hover:text-accent"
                   >
                     {link.name}
                   </Link>
@@ -67,7 +70,7 @@ const Footer = () => {
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="text-sm font-medium text-muted transition-colors hover:text-fg"
+                    className="text-sm font-medium text-muted transition-colors hover:text-accent"
                   >
                     {link.name}
                   </Link>
@@ -86,7 +89,7 @@ const Footer = () => {
                   key={link.name}
                   href={link.href}
                   {...(link.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line/12 bg-surface text-fg transition-colors hover:border-line/25 hover:bg-surface2"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-line/12 bg-surface text-fg transition-colors hover:border-line/25 hover:bg-surface2"
                   title={link.name}
                   aria-label={link.name}
                 >
@@ -103,9 +106,20 @@ const Footer = () => {
               ? `© ${currentYear} Mert Soylu. Tüm hakları saklıdır.`
               : `© ${currentYear} Mert Soylu. All rights reserved.`}
           </p>
-          <p>
-            {isTurkish ? 'React ve Tailwind CSS ile geliştirildi.' : 'Built with React and Tailwind CSS.'}
-          </p>
+          <button
+            type="button"
+            className="inline-flex items-center gap-2 text-fg hover:text-accent"
+            onClick={() =>
+              window.scrollTo({
+                top: 0,
+                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                  ? 'instant'
+                  : 'smooth',
+              })
+            }
+          >
+            {isTurkish ? 'Başa dön' : 'Back to top'} <FiArrowUp className="text-accent" />
+          </button>
         </div>
       </div>
     </footer>

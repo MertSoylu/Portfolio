@@ -18,10 +18,7 @@ export const TagList = ({ tags = [] }) => {
       {tags.map((tag) => {
         const label = pick(tag, isTurkish);
         return (
-          <li
-            key={label}
-            className="rounded-full border border-line/12 bg-surface2 px-2.5 py-1 text-xs font-medium text-muted"
-          >
+          <li key={label} className="tech-tag">
             {label}
           </li>
         );
@@ -84,7 +81,10 @@ const ProjectShowcase = ({ project, index = 0, flip = false, headingLevel = 'h2'
   const number = String(index + 1).padStart(2, '0');
 
   return (
-    <article className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12 xl:gap-16">
+    <article
+      id={project.id}
+      className="card showcase grid scroll-mt-28 items-center gap-7 p-4 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-10"
+    >
       <Reveal className={`min-w-0 ${flip ? 'lg:order-2' : 'lg:order-1'}`}>
         <ProjectPreview
           project={project}
@@ -107,7 +107,9 @@ const ProjectShowcase = ({ project, index = 0, flip = false, headingLevel = 'h2'
         <p className="mt-3 text-body-lg text-muted">{t(project.summary)}</p>
 
         {project.focus && (
-          <p className="mt-5 border-l-2 border-accent pl-4 text-body text-fg/80">{t(project.focus)}</p>
+          <p className="mt-5 rounded-r-lg border-l-2 border-accent bg-accent/5 p-4 text-sm leading-relaxed text-fg/80">
+            {t(project.focus)}
+          </p>
         )}
 
         {project.highlights && (
@@ -115,7 +117,7 @@ const ProjectShowcase = ({ project, index = 0, flip = false, headingLevel = 'h2'
             {project.highlights.map((item) => (
               <div key={item.value} className="flex flex-col-reverse">
                 <dt className="text-xs text-muted">{t(item.label)}</dt>
-                <dd className="font-display text-2xl font-semibold text-fg">{item.value}</dd>
+                <dd className="font-display text-2xl font-bold tracking-tight text-accent">{item.value}</dd>
               </div>
             ))}
           </dl>

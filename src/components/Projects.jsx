@@ -9,12 +9,11 @@ import { FALLBACK_PROJECTS, FOREST_SITE_URL } from '../utils/constants';
 import { useLanguage } from '../context/LanguageContext';
 import { CATEGORY_LABELS, PROJECTS, UI_COPY, caseStudyPath, pick } from '../data/projects';
 import SectionHeader from './home/SectionHeader';
-import CardMarquee from './ui/CardMarquee';
 import Reveal from './ui/Reveal';
-import SpotlightCard from './ui/SpotlightCard';
 import { TerminalPreview } from './ui/DevicePreview';
 
-const chipClass = 'rounded-full border border-line/12 bg-surface2 px-2.5 py-1 text-xs font-medium text-muted';
+const chipClass = 'tech-tag';
+const categories = [...new Set(PROJECTS.map((project) => project.category))];
 
 const ProjectModal = ({ project, onClose, isTurkish }) => {
   const dialogRef = useRef(null);
@@ -144,8 +143,8 @@ const ProjectModal = ({ project, onClose, isTurkish }) => {
 };
 
 const CardLinks = ({ project, isTurkish }) => (
-  <div className="relative z-10 mt-auto flex flex-wrap items-center gap-2 pt-4">
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/25 bg-accent/5 px-3 py-1.5 text-xs font-semibold text-accent">
+  <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-line/10 pt-4">
+    <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
       <HiBookOpen className="h-3.5 w-3.5" />
       {pick(UI_COPY.caseStudy, isTurkish)}
     </span>
@@ -154,7 +153,7 @@ const CardLinks = ({ project, isTurkish }) => (
         href={project.liveUrl || project.githubUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-1.5 rounded-full border border-line/15 bg-surface2 px-3 py-1.5 text-xs font-semibold text-muted transition-colors hover:border-line/30 hover:text-fg"
+        className="inline-flex items-center gap-1.5 relative z-10 rounded-lg border border-line/15 bg-surface2 px-3 py-1.5 text-xs font-semibold text-muted transition-colors hover:border-line/30 hover:text-fg"
       >
         {project.liveUrl ? <HiExternalLink className="h-3.5 w-3.5" /> : <FiGithub className="h-3.5 w-3.5" />}
         {project.liveUrl ? pick(project.liveLabel, isTurkish) || (isTurkish ? 'Canlı' : 'Live') : 'GitHub'}
@@ -190,53 +189,46 @@ const CardThumb = ({ project, isTurkish }) => {
 // harici link z-10 ile bunun üstünde kalır.
 const ProjectCard = ({ project, isTurkish, index }) => (
   <Reveal delay={(index % 3) * 0.06} className="h-full">
-    <SpotlightCard spotlightColor="rgba(194, 86, 47, 0.10)" className="h-full">
-      <article className="card card-hover group relative flex h-full flex-col overflow-hidden">
-        <div className="relative aspect-[16/10] overflow-hidden border-b border-line/10 bg-surface2">
-          <CardThumb project={project} isTurkish={isTurkish} />
-          <span className="absolute bottom-3 left-3 rounded-full bg-canvas/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-fg backdrop-blur-sm">
-            {pick(CATEGORY_LABELS[project.category], isTurkish)}
+    <article className="card card-hover group relative flex h-full flex-col overflow-hidden">
+      <div className="relative m-3 mb-0 aspect-[16/10] overflow-hidden rounded-xl bg-surface2">
+        <CardThumb project={project} isTurkish={isTurkish} />
+        <span className="absolute bottom-3 left-3 rounded-md bg-canvas/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-fg backdrop-blur-sm">
+          {pick(CATEGORY_LABELS[project.category], isTurkish)}
+        </span>
+      </div>
+
+      <div className="flex flex-1 flex-col p-5">
+        <div className="mb-2 flex items-baseline justify-between gap-3">
+          <h3 className="text-xl font-bold tracking-tight text-fg group-hover:text-accent">
+            <Link
+              to={caseStudyPath(project.id)}
+              className="after:absolute after:inset-0 after:content-[''] focus:outline-none focus-visible:after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-accent"
+            >
+              {project.title}
+            </Link>
+          </h3>
+          <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.12em] text-accent">
+            {pick(project.status, isTurkish)}
           </span>
         </div>
-
-        <div className="flex flex-1 flex-col p-5">
-          <div className="mb-2 flex items-baseline justify-between gap-3">
-            <h3 className="font-display text-lg font-semibold text-fg">
-              <Link
-                to={caseStudyPath(project.id)}
-                className="after:absolute after:inset-0 after:content-[''] focus:outline-none focus-visible:after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-accent"
-              >
-                {project.title}
-              </Link>
-            </h3>
-            <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.12em] text-accent">
-              {pick(project.status, isTurkish)}
+        <p className="line-clamp-3 text-sm leading-relaxed text-muted">{pick(project.summary, isTurkish)}</p>
+        <div className="my-5 flex flex-wrap gap-1.5">
+          {project.tags.slice(0, 3).map((tag) => (
+            <span key={pick(tag, isTurkish)} className={chipClass}>
+              {pick(tag, isTurkish)}
             </span>
-          </div>
-          <p className="line-clamp-3 text-sm leading-relaxed text-muted">
-            {pick(project.summary, isTurkish)}
-          </p>
-          <div className="mt-4 flex flex-wrap gap-1.5">
-            {project.tags.slice(0, 3).map((tag) => (
-              <span
-                key={pick(tag, isTurkish)}
-                className="rounded-full border border-line/12 bg-surface2 px-2 py-0.5 text-[10px] text-muted"
-              >
-                {pick(tag, isTurkish)}
-              </span>
-            ))}
-          </div>
-          <CardLinks project={project} isTurkish={isTurkish} />
+          ))}
         </div>
-      </article>
-    </SpotlightCard>
+        <CardLinks project={project} isTurkish={isTurkish} />
+      </div>
+    </article>
   </Reveal>
 );
 
 const FeaturedProject = ({ project, isTurkish }) => (
   <Reveal className="mb-5 sm:mb-6">
-    <article className="card-prominent group relative grid overflow-hidden lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-      <div className="relative aspect-[16/10] overflow-hidden border-b border-line/10 bg-[#0c0a07] lg:aspect-auto lg:max-h-[420px] lg:border-b-0 lg:border-r">
+    <article className="card-prominent feature-panel group relative grid overflow-hidden lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+      <div className="relative m-4 mb-0 aspect-[16/10] overflow-hidden rounded-xl border border-line/10 bg-[#0c0a07] lg:m-6 lg:mr-0 lg:self-center">
         <img
           src={project.preview.src}
           alt={`${project.title} ${isTurkish ? 'ana ekranı' : 'home screen'}`}
@@ -259,9 +251,7 @@ const FeaturedProject = ({ project, isTurkish }) => (
           </span>
         </div>
 
-        <h3 className="font-display text-2xl font-semibold tracking-tight text-fg sm:text-3xl lg:text-4xl">
-          {project.title}
-        </h3>
+        <h3 className="text-4xl font-bold tracking-tighter text-fg sm:text-5xl">{project.title}</h3>
         <p className="mt-2 line-clamp-3 text-body text-muted sm:mt-3 sm:line-clamp-none">
           {pick(project.summary, isTurkish)}
         </p>
@@ -323,30 +313,28 @@ const FeaturedProject = ({ project, isTurkish }) => (
 );
 
 const RepoCard = ({ repo, onOpen, isTurkish }) => (
-  <SpotlightCard spotlightColor="rgba(194, 86, 47, 0.10)" className="h-full">
-    <button
-      type="button"
-      onClick={() => onOpen(repo)}
-      className="card card-hover flex h-full w-full flex-col p-4 sm:p-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-    >
-      <div className="mb-2 flex items-start justify-between gap-3">
-        <h4 className="min-w-0 break-words text-h4 text-fg">{repo.name}</h4>
-        {repo.language && <span className={`shrink-0 ${chipClass}`}>{repo.language}</span>}
-      </div>
-      <p className="mb-3 line-clamp-2 text-body-sm text-muted flex-1">
-        {repo.description || (isTurkish ? 'Açıklama eklenmemiş.' : 'No description available.')}
-      </p>
-      <div className="flex items-center justify-between text-xs font-medium text-muted">
-        <span className="inline-flex items-center gap-1">
-          <HiStar className="text-accent" />
-          {repo.stargazers_count ?? 0}
-        </span>
-        <span>
-          {repo.updated_at ? new Date(repo.updated_at).toLocaleDateString(isTurkish ? 'tr-TR' : 'en-US') : ''}
-        </span>
-      </div>
-    </button>
-  </SpotlightCard>
+  <button
+    type="button"
+    onClick={() => onOpen(repo)}
+    className="card card-hover flex h-full w-full flex-col p-4 sm:p-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+  >
+    <div className="mb-2 flex items-start justify-between gap-3">
+      <h4 className="min-w-0 break-words text-h4 text-fg">{repo.name}</h4>
+      {repo.language && <span className={`shrink-0 ${chipClass}`}>{repo.language}</span>}
+    </div>
+    <p className="mb-3 line-clamp-2 text-body-sm text-muted flex-1">
+      {repo.description || (isTurkish ? 'Açıklama eklenmemiş.' : 'No description available.')}
+    </p>
+    <div className="flex items-center justify-between text-xs font-medium text-muted">
+      <span className="inline-flex items-center gap-1">
+        <HiStar className="text-accent" />
+        {repo.stargazers_count ?? 0}
+      </span>
+      <span>
+        {repo.updated_at ? new Date(repo.updated_at).toLocaleDateString(isTurkish ? 'tr-TR' : 'en-US') : ''}
+      </span>
+    </div>
+  </button>
 );
 
 const Projects = () => {
@@ -355,8 +343,11 @@ const Projects = () => {
   const [status, setStatus] = useState('loading');
   const [errorMessage, setErrorMessage] = useState('');
   const [activeProject, setActiveProject] = useState(null);
-  const featured = PROJECTS.find((project) => project.featured);
-  const others = PROJECTS.filter((project) => project !== featured);
+  const [category, setCategory] = useState('all');
+  const [expanded, setExpanded] = useState(false);
+  const visible = PROJECTS.filter((project) => category === 'all' || project.category === category);
+  const featured = visible.find((project) => project.featured);
+  const others = visible.filter((project) => project !== featured);
 
   useEffect(() => {
     const load = async () => {
@@ -375,22 +366,38 @@ const Projects = () => {
   }, []);
 
   return (
-    <section id="projects" className="relative px-5 py-12 sm:py-20 md:py-24">
-      <div className="container-wide max-w-screen-2xl">
-        <div className="mx-auto w-full max-w-6xl">
+    <section id="projects" className="home-section">
+      <div className="container-wide">
+        <div className="w-full">
           <SectionHeader
             kicker={isTurkish ? 'Çalışmalar' : 'Work'}
             kickerIcon={<HiCollection className="h-4 w-4" />}
             title={isTurkish ? 'Projeler' : 'Projects'}
-            lead={
-              isTurkish
-                ? 'Kenarda tozlanmaya bırakmadığım; yayına aldığım, günlük hayatta kullandığım ve açık kaynak paylaştığım işler.'
-                : 'Things I ship and use daily — live products, mobile apps, and open-source tools.'
+            aside={
+              <div
+                className="filter-row"
+                role="group"
+                aria-label={isTurkish ? 'Projeleri filtrele' : 'Filter projects'}
+              >
+                {['all', ...categories].map((key) => (
+                  <button
+                    key={key}
+                    type="button"
+                    aria-pressed={category === key}
+                    onClick={() => setCategory(key)}
+                  >
+                    {key === 'all' ? (isTurkish ? 'Tümü' : 'All') : pick(CATEGORY_LABELS[key], isTurkish)}
+                  </button>
+                ))}
+              </div>
             }
           />
+          <span role="status" className="sr-only">
+            {visible.length} {isTurkish ? 'proje' : 'projects'}
+          </span>
         </div>
 
-        <div className="mx-auto w-full max-w-6xl">
+        <div className="w-full">
           {featured && <FeaturedProject project={featured} isTurkish={isTurkish} />}
           <div className="grid gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
             {others.map((project, index) => (
@@ -400,7 +407,7 @@ const Projects = () => {
         </div>
 
         <div className="mt-16">
-          <div className="mx-auto w-full max-w-6xl border-t border-line/10 pt-10">
+          <div className="w-full border-t border-line/10 pt-10">
             <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
@@ -468,7 +475,7 @@ const Projects = () => {
           </div>
 
           {status === 'loading' ? (
-            <div className="mx-auto w-full max-w-6xl grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            <div className="w-full grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               {Array.from({ length: 3 }).map((_, index) => (
                 <div key={index} className="card h-36 animate-pulse p-5">
                   <div className="mb-4 h-5 w-2/3 rounded-lg bg-surface2" />
@@ -478,22 +485,37 @@ const Projects = () => {
               ))}
             </div>
           ) : (
-            <CardMarquee
-              ariaLabel={isTurkish ? 'GitHub repoları' : 'GitHub repositories'}
-              direction="left"
-              speed={30}
-              gapClassName="gap-3 sm:gap-4"
-              itemClassName="w-[260px] sm:w-[300px]"
-            >
-              {repos.slice(0, 8).map((repo) => (
-                <RepoCard
-                  key={repo.id || repo.name}
-                  repo={repo}
-                  onOpen={setActiveProject}
-                  isTurkish={isTurkish}
-                />
-              ))}
-            </CardMarquee>
+            <>
+              <ul
+                id="repo-list"
+                aria-label={isTurkish ? 'GitHub repoları' : 'GitHub repositories'}
+                className="grid gap-4 md:grid-cols-2 lg:grid-cols-3"
+              >
+                {repos.slice(0, expanded ? repos.length : 3).map((repo) => (
+                  <li className="min-w-0" key={repo.id || repo.name}>
+                    <RepoCard repo={repo} onOpen={setActiveProject} isTurkish={isTurkish} />
+                  </li>
+                ))}
+              </ul>
+              {repos.length > 3 && (
+                <button
+                  type="button"
+                  className="btn-secondary mx-auto mt-6 flex w-fit"
+                  aria-controls="repo-list"
+                  aria-expanded={expanded}
+                  onClick={() => setExpanded((value) => !value)}
+                >
+                  {expanded
+                    ? isTurkish
+                      ? 'Daha az göster'
+                      : 'Show less'
+                    : (isTurkish ? 'Tüm repoları göster' : 'Show all repositories') +
+                      ' (' +
+                      repos.length +
+                      ')'}
+                </button>
+              )}
+            </>
           )}
         </div>
       </div>

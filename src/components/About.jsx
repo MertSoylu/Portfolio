@@ -1,262 +1,95 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { useInView } from 'framer-motion';
-import { HiArrowRight, HiCode, HiShieldCheck, HiChip, HiSparkles, HiAcademicCap } from 'react-icons/hi';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { fetchGitHubRepos } from '../utils/githubApi';
+import { FiArrowUpRight, FiCode, FiSmartphone, FiShield, FiCpu, FiMapPin, FiGithub } from 'react-icons/fi';
 import { useLanguage } from '../context/LanguageContext';
-import { SKILLS_DESCRIPTIONS } from '../utils/constants';
+import { PERSONAL_INFO, SKILLS_DESCRIPTIONS } from '../utils/constants';
+import { pick } from '../data/projects';
 import SectionHeader from './home/SectionHeader';
-import MagicBento from './ui/MagicBento';
+import Reveal from './ui/Reveal';
 
-const CountStat = ({ end, suffix = '', label }) => {
-  const [count, setCount] = useState(0);
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-50px' });
+const icons = { web: FiCode, android: FiSmartphone, security: FiShield, datascience: FiCpu };
 
-  useEffect(() => {
-    if (!inView) return;
-    let startTime = null;
-    let frameId = null;
-    const duration = 1300;
-    const step = (timestamp) => {
-      if (!startTime) startTime = timestamp;
-      const progress = Math.min((timestamp - startTime) / duration, 1);
-      setCount(Math.floor(progress * end));
-      if (progress < 1) frameId = requestAnimationFrame(step);
-    };
-    frameId = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(frameId);
-  }, [inView, end]);
-
+export default function About() {
+  const { isTurkish: tr } = useLanguage();
+  const [chartFailed, setChartFailed] = useState(false);
   return (
-    <div ref={ref}>
-      <div className="font-display text-3xl font-semibold leading-none text-fg md:text-4xl">
-        {count}
-        {suffix}
-      </div>
-      <div className="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">{label}</div>
-    </div>
-  );
-};
-
-const About = () => {
-  const { isTurkish } = useLanguage();
-  const [repoCount, setRepoCount] = useState(0);
-
-  const githubChartUrl = useMemo(() => {
-    const date = new Date().toISOString().split('T')[0];
-    return `https://ghchart.rshah.org/c2562f/MertSoylu?t=${date}`;
-  }, []);
-
-  useEffect(() => {
-    fetchGitHubRepos()
-      .then((repos) => setRepoCount(repos.length))
-      .catch(() => setRepoCount(0));
-  }, []);
-
-  const skills = [
-    {
-      icon: <HiCode className="h-5 w-5" />,
-      title: isTurkish ? SKILLS_DESCRIPTIONS.web.title.tr : SKILLS_DESCRIPTIONS.web.title.en,
-      description: isTurkish
-        ? 'React ve Tailwind ile hızlı, gözü yormayan ve temiz arayüzler.'
-        : 'Fast, clean, and maintainable interfaces built with React and Tailwind.',
-      technologies: SKILLS_DESCRIPTIONS.web.technologies,
-      link: SKILLS_DESCRIPTIONS.web.link,
-    },
-    {
-      icon: <HiAcademicCap className="h-5 w-5" />,
-      title: isTurkish ? SKILLS_DESCRIPTIONS.android.title.tr : SKILLS_DESCRIPTIONS.android.title.en,
-      description: isTurkish
-        ? 'Cepte akıcı hissettiren, Jetpack Compose ile native mobil deneyimler.'
-        : 'Smooth mobile experiences built natively with Jetpack Compose.',
-      technologies: SKILLS_DESCRIPTIONS.android.technologies,
-      link: SKILLS_DESCRIPTIONS.android.link,
-    },
-    {
-      icon: <HiShieldCheck className="h-5 w-5" />,
-      title: isTurkish ? SKILLS_DESCRIPTIONS.security.title.tr : SKILLS_DESCRIPTIONS.security.title.en,
-      description: isTurkish
-        ? 'Web açıkları, güvenli kodlama ve kendi geliştirdiğim otomasyon araçları.'
-        : 'Web vulnerabilities, secure coding, and custom automation tools.',
-      technologies: SKILLS_DESCRIPTIONS.security.technologies,
-      link: SKILLS_DESCRIPTIONS.security.link,
-    },
-    {
-      icon: <HiChip className="h-5 w-5" />,
-      title: isTurkish ? SKILLS_DESCRIPTIONS.datascience.title.tr : SKILLS_DESCRIPTIONS.datascience.title.en,
-      description: isTurkish
-        ? 'Kendi hazırladığım küçük deneylerle veri bilimi ve derin öğrenme temelleri.'
-        : 'Data science and deep learning fundamentals through hands-on experiments.',
-      technologies: SKILLS_DESCRIPTIONS.datascience.technologies,
-      link: SKILLS_DESCRIPTIONS.datascience.link,
-    },
-  ];
-
-  const bentoItems = [
-    {
-      className: 'bento-profile',
-      content: (
-        <div className="flex h-full flex-col justify-center p-6">
-          <HiSparkles className="mb-3 h-5 w-5 text-accent" />
-          <p className="font-display text-lg font-semibold leading-snug text-fg sm:text-xl">
-            {isTurkish
-              ? 'Bir şeyi sadece teoride bırakmayı sevmiyorum; yeni bir şey öğrendiğim an çalışan bir koda veya küçük bir projeye döküyorum.'
-              : 'I don’t like leaving things in theory; whenever I learn something new, I turn it into working code or a small project.'}
+    <section id="about" className="home-section container-wide">
+      <SectionHeader kicker={tr ? 'Profil' : 'Profile'} title={tr ? 'Hakkımda' : 'About me'} />
+      <div className="mb-5 grid gap-5 lg:grid-cols-2">
+        <Reveal className="card feature-panel p-6 sm:p-9">
+          <p className="mb-5 flex items-center gap-2 text-sm font-semibold text-accent">
+            <FiMapPin /> {tr ? 'İzmir, Türkiye' : PERSONAL_INFO.location}
           </p>
-        </div>
-      ),
-    },
-    {
-      className: 'bento-philosophy',
-      content: (
-        <div className="p-6 h-full flex flex-col justify-center">
-          <h3 className="font-display text-xl font-semibold text-fg">
-            {isTurkish ? 'Fikirden yaşayan arayüze.' : 'From idea to a living interface.'}
-          </h3>
-          <p className="mt-3 text-sm text-muted border-l-2 border-accent/60 pl-4">
-            {isTurkish
-              ? 'Gereksiz karmaşayı sevmiyorum. İster bir web arayüzü olsun ister bir CLI aracı: Önce ortadaki asıl problemi çözüp, sonra onu gözü yormayan ve hızlı çalışan bir deneyimle sunmaya odaklanıyorum.'
-              : 'I keep things simple. Whether it’s a web UI or a CLI tool: first solve the actual problem cleanly, then shape it into a fast, intuitive experience.'}
+          <p className="text-2xl font-semibold leading-snug tracking-tight sm:text-3xl">
+            {tr
+              ? 'Yeni bir şey öğrendiğimde ilk işim onu küçük bir projede denemek.'
+              : 'When I learn something new, I try it out in a small project.'}
           </p>
-        </div>
-      ),
-    },
-    {
-      className: 'bento-github',
-      content: (
-        <div className="p-5 h-full flex flex-col">
-          <div className="mb-3 flex items-center justify-between">
-            <span className="font-display text-base font-semibold text-fg">GitHub</span>
-            <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
-              @MertSoylu
-            </span>
+          <p className="mt-4 leading-relaxed text-muted">
+            {tr
+              ? 'Bazen bir terminal aracı, bazen de telefonda her gün kullanabileceğim bir uygulama yazıyorum. Arayüzü sade tutup en sık yapılan işlemleri hızlandırmayı seviyorum.'
+              : 'Sometimes that’s a terminal tool, sometimes an app I use on my phone every day. I like simplifying interfaces and making everyday tasks faster.'}
+          </p>
+        </Reveal>
+        <Reveal className="card flex min-w-0 flex-col justify-between gap-6 p-6 sm:p-9">
+          <div className="flex items-center justify-between gap-3">
+            <h3 className="flex items-center gap-3 text-xl font-bold">
+              <FiGithub /> GitHub
+            </h3>
+            <a
+              className="flex items-center gap-1 text-sm text-accent"
+              href={PERSONAL_INFO.github}
+              target="_blank"
+              rel="noreferrer"
+            >
+              @MertSoylu <FiArrowUpRight />
+            </a>
           </div>
-          <div className="flex-1 flex items-center overflow-hidden">
+          {!chartFailed && (
             <img
-              src={githubChartUrl}
-              alt={isTurkish ? 'GitHub katkı grafiği' : 'GitHub contribution chart'}
+              className="w-full"
               loading="lazy"
               decoding="async"
-              className="w-full object-contain"
+              width="722"
+              height="112"
+              src="https://ghchart.rshah.org/ff671c/MertSoylu"
+              alt={tr ? 'GitHub katkı takvimi' : 'GitHub contributions'}
+              onError={() => setChartFailed(true)}
             />
-          </div>
-        </div>
-      ),
-    },
-    {
-      className: 'bento-stats',
-      content: (
-        <div className="p-6 flex items-center gap-8">
-          <CountStat end={repoCount} label={isTurkish ? 'Public repo' : 'Public repos'} />
-          <CountStat end={4} label={isTurkish ? 'Odak alanı' : 'Focus areas'} />
-        </div>
-      ),
-    },
-    ...skills.map((skill) => ({
-      className: 'bento-skill',
-      content: (
-        <div className="flex h-full flex-col p-5 sm:p-5">
-          <div className="mb-2.5 inline-flex h-9 w-9 items-center justify-center rounded-xl bg-surface2 text-accent sm:h-10 sm:w-10">
-            {skill.icon}
-          </div>
-          <h4 className="mb-1.5 font-display text-base font-semibold leading-snug text-fg sm:text-lg">
-            {skill.title}
-          </h4>
-          <p className="mb-3 line-clamp-3 flex-1 text-sm leading-relaxed text-muted">{skill.description}</p>
-          <div className="mb-3 flex flex-wrap gap-1.5">
-            {skill.technologies.slice(0, 3).map((tech) => (
-              <span
-                key={tech}
-                className="rounded-full border border-line/12 bg-surface2 px-2 py-0.5 text-[10px] font-medium text-muted"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-          {skill.link && (
-            <Link
-              to={skill.link}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-accent hover:text-accent-strong"
-            >
-              {isTurkish ? 'Detaylar' : 'Details'}
-              <HiArrowRight className="h-3 w-3" />
-            </Link>
           )}
-        </div>
-      ),
-    })),
-  ];
-
-  return (
-    <section id="about" className="relative px-5 py-12 sm:py-20 md:py-24">
-      <div className="container-wide">
-        <style>{`
-          .bento-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-          }
-          .bento-card {
-            position: relative;
-            border-radius: 1rem;
-            border: 1px solid rgb(var(--line) / 0.12);
-            background: rgb(var(--surface));
-            overflow: hidden;
-            transition: all 0.3s ease;
-            --glow-x: 50%;
-            --glow-y: 50%;
-            --glow-intensity: 0;
-          }
-          .bento-card::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(400px circle at var(--glow-x) var(--glow-y),
-              rgba(194, 86, 47, calc(var(--glow-intensity) * 0.15)) 0%,
-              transparent 60%);
-            pointer-events: none;
-            z-index: 0;
-          }
-          .bento-card > * { position: relative; z-index: 1; }
-          .bento-profile { grid-column: 1 / 3; }
-          .bento-philosophy { grid-column: 3 / 5; grid-row: 1; }
-          .bento-github { grid-column: 1 / 3; grid-row: 2; }
-          .bento-stats { grid-column: 3 / 5; grid-row: 2; }
-          .bento-skill { grid-column: span 1; }
-          @media (max-width: 1024px) {
-            .bento-grid { grid-template-columns: repeat(2, 1fr); }
-            .bento-profile { grid-column: 1 / 3; }
-            .bento-philosophy { grid-column: 1 / 3; grid-row: auto; }
-            .bento-github { grid-column: 1 / 3; grid-row: auto; }
-            .bento-stats { grid-column: 1 / 3; grid-row: auto; }
-            .bento-skill { grid-column: span 1; }
-          }
-          @media (max-width: 640px) {
-            .bento-grid { grid-template-columns: 1fr; gap: 10px; }
-            .bento-profile,
-            .bento-philosophy,
-            .bento-github,
-            .bento-stats,
-            .bento-skill { grid-column: 1; grid-row: auto; }
-          }
-        `}</style>
-
-        <SectionHeader
-          kicker={isTurkish ? 'Profil' : 'Profile'}
-          kickerIcon={<HiSparkles className="h-4 w-4" />}
-          title={isTurkish ? 'Hakkımda' : 'About me'}
-          lead={
-            isTurkish
-              ? 'Web, Android, güvenlik ve yapay zeka — aynı yaklaşım: küçük ama eksiksiz çözümler.'
-              : 'Web, Android, security, and AI — same approach: small but complete solutions.'
-          }
-        />
-
-        <MagicBento items={bentoItems} glowColor="194, 86, 47" />
+          <a
+            className="link-underline flex w-fit items-center gap-2 text-sm font-medium"
+            href={PERSONAL_INFO.github + '?tab=repositories'}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {tr ? 'Açık kaynak projelerim' : 'My open source projects'}{' '}
+            <FiArrowUpRight className="text-accent" />
+          </a>
+        </Reveal>
+      </div>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {Object.entries(SKILLS_DESCRIPTIONS).map(([key, skill]) => {
+          const Icon = icons[key] || FiCode;
+          return (
+            <Link to={skill.link} key={key} className="card card-hover group flex flex-col p-6">
+              <div className="mb-6 flex items-center justify-between">
+                <Icon className="h-11 w-11 rounded-xl bg-accent/10 p-2.5 text-accent" />
+                <FiArrowUpRight className="text-xl text-muted transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent" />
+              </div>
+              <h3 className="mb-3 text-xl font-bold tracking-tight">{pick(skill.title, tr)}</h3>
+              <p className="mb-6 flex-1 text-sm leading-relaxed text-muted">{pick(skill.description, tr)}</p>
+              <div className="flex flex-wrap gap-2">
+                {skill.technologies.map((tech) => (
+                  <span className="tech-tag" key={tech}>
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </Link>
+          );
+        })}
       </div>
     </section>
   );
-};
-
-export default About;
+}

@@ -1,6 +1,5 @@
 import { useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
-import { useReducedMotion } from 'framer-motion';
 import toast from 'react-hot-toast';
 import { HiArrowRight, HiCheckCircle, HiDownload, HiMail, HiXCircle } from 'react-icons/hi';
 import { FiGithub, FiLinkedin, FiMapPin } from 'react-icons/fi';
@@ -104,7 +103,7 @@ const ContactForm = ({ isTurkish }) => {
   };
 
   const baseInput =
-    'w-full rounded-xl border bg-surface2 px-4 py-3 text-sm text-fg placeholder-muted outline-none transition-colors';
+    'w-full rounded-xl border bg-canvas px-4 py-3 text-sm text-fg placeholder-muted outline-none transition-colors';
   const inputClass = (field) => {
     const showError = touched[field] && errors[field];
     return `${baseInput} ${showError ? 'border-red-400 focus:border-red-500' : 'border-line/12 focus:border-accent'}`;
@@ -119,7 +118,11 @@ const ContactForm = ({ isTurkish }) => {
 
   return (
     <Reveal delay={0.05}>
-      <form ref={formRef} onSubmit={handleSubmit} className="card space-y-3 sm:space-y-4 p-5 sm:p-6 lg:p-8">
+      <form
+        ref={formRef}
+        onSubmit={handleSubmit}
+        className="card message-form space-y-3 sm:space-y-4 p-5 sm:p-6 lg:p-8"
+      >
         <input
           type="text"
           name="website"
@@ -129,7 +132,7 @@ const ContactForm = ({ isTurkish }) => {
           className="absolute -left-[9999px] top-auto h-0 w-0 overflow-hidden border-0 p-0 opacity-0"
         />
         <div>
-          <h3 className="text-h3 text-fg">{isTurkish ? 'Birlikte üretelim' : 'Let’s build together'}</h3>
+          <h3 className="text-h3 text-fg">{isTurkish ? 'Mesaj gönder' : 'Send a message'}</h3>
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2">
@@ -197,7 +200,7 @@ const ContactForm = ({ isTurkish }) => {
             required
             rows={5}
             placeholder={isTurkish ? 'Mesajını yaz...' : 'Write your message...'}
-            className={`${inputClass('message')} resize-none`}
+            className={`${inputClass('message')} resize-y min-h-32`}
             onBlur={handleBlur}
             onChange={handleChange}
             aria-invalid={Boolean(touched.message && errors.message)}
@@ -248,7 +251,7 @@ const ContactForm = ({ isTurkish }) => {
 const ChannelRow = ({ item }) => {
   const body = (
     <div className="flex items-center gap-4 py-4">
-      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface2 text-accent">
+      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
         {item.icon}
       </span>
       <div className="min-w-0 flex-1">
@@ -256,13 +259,12 @@ const ChannelRow = ({ item }) => {
         <p className="break-all text-sm font-semibold text-fg">{item.value}</p>
       </div>
       {item.href && (
-        <HiArrowRight className="h-4 w-4 shrink-0 -translate-x-1 text-muted opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:text-accent group-hover:opacity-100" />
+        <HiArrowRight className="h-4 w-4 shrink-0 -translate-x-1 text-muted transition-all duration-300 group-hover:translate-x-0 group-hover:text-accent group-hover:opacity-100" />
       )}
     </div>
   );
 
-  const wrapperClass =
-    'group block border-b border-line/10 transition-colors last:border-0 hover:bg-surface2';
+  const wrapperClass = 'group block rounded-xl px-3 transition-colors hover:bg-surface2';
 
   if (!item.href) return <div className={wrapperClass}>{body}</div>;
 
@@ -281,7 +283,6 @@ const ChannelRow = ({ item }) => {
 
 const Contact = () => {
   const { isTurkish } = useLanguage();
-  const reduce = useReducedMotion();
 
   const contactInfo = [
     {
@@ -293,7 +294,7 @@ const Contact = () => {
     {
       icon: <FiLinkedin className="h-5 w-5" />,
       label: 'LinkedIn',
-      value: 'mert-soylu',
+      value: 'mertsoylu',
       href: 'https://www.linkedin.com/in/mertsoylu/',
     },
     {
@@ -305,7 +306,7 @@ const Contact = () => {
     {
       icon: <FiMapPin className="h-5 w-5" />,
       label: isTurkish ? 'Konum' : 'Location',
-      value: 'İzmir, Turkey',
+      value: isTurkish ? 'İzmir, Türkiye' : PERSONAL_INFO.location,
       href: null,
     },
     {
@@ -318,50 +319,27 @@ const Contact = () => {
   ];
 
   return (
-    <section id="contact" className="relative px-5 py-12 sm:py-20 md:py-24">
-      <div className="container-wide">
-        <SectionHeader
-          kicker={isTurkish ? 'İletişim' : 'Contact'}
-          kickerIcon={<HiMail className="h-4 w-4" />}
-          title={isTurkish ? 'Birlikte konuşalım' : "Let's talk"}
-          lead={
-            isTurkish
-              ? 'Aklındaki bir proje, iş birliği ya da sadece tanışıp sohbet etmek için bir "selam" yazman yeterli.'
-              : 'Whether it’s a project idea, collaboration, or just saying hi — feel free to drop a message.'
-          }
-          aside={
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-emerald-400/40 bg-emerald-500/10 px-4 py-2">
-              <span className="relative flex h-2.5 w-2.5">
-                {!reduce && (
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/70" />
-                )}
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
-              </span>
-              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-300">
-                {isTurkish ? 'Yeni projelere açık' : 'Open to new projects'}
-              </span>
-            </div>
-          }
-        />
-
-        {/* Mobilde form önce: birincil aksiyon fold içinde kalsın. lg'de kanallar solda. */}
-        <div className="grid gap-4 sm:gap-6 lg:grid-cols-[0.85fr_1.15fr]">
-          <div className="order-2 lg:order-1">
-            <Reveal className="card h-full p-5 sm:p-6 lg:p-8">
-              <h3 className="mb-4 text-h3 text-fg">
-                {isTurkish ? 'Bana buralardan ulaşabilirsin' : 'Where to find me'}
-              </h3>
-              <div className="-my-1">
-                {contactInfo.map((item) => (
-                  <ChannelRow key={item.label} item={item} />
-                ))}
-              </div>
-            </Reveal>
-          </div>
-
-          <div className="order-1 lg:order-2">
-            <ContactForm isTurkish={isTurkish} />
-          </div>
+    <section id="contact" className="home-section container-wide">
+      <div className="grid items-start gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-x-16 lg:gap-y-0">
+        <div className="lg:col-start-1">
+          <SectionHeader
+            className="!mb-0"
+            kicker={isTurkish ? 'İletişim' : 'Contact'}
+            title={isTurkish ? 'Birlikte ne yapalım?' : 'What should we build?'}
+            lead={
+              isTurkish
+                ? 'Bir proje fikrin veya sorunun varsa bana yazabilirsin.'
+                : 'Have a project in mind or a question about my work? Send me a note.'
+            }
+          />
+        </div>
+        <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <ContactForm isTurkish={isTurkish} />
+        </div>
+        <div className="-mx-3 lg:col-start-1 lg:row-start-2">
+          {contactInfo.map((item) => (
+            <ChannelRow key={item.label} item={item} />
+          ))}
         </div>
       </div>
     </section>

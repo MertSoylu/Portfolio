@@ -3,12 +3,9 @@ import { test, expect } from '@playwright/test';
 const visibleProjectOverflow = () => {
   const viewportWidth = window.innerWidth;
   const ignoredTags = new Set(['svg', 'path']);
-  // GitHub repo şeridi (marquee) bilerek taşar; kenarları maske ile gizlenir.
-  const marquee = document.querySelector('#projects ul[aria-label*="GitHub"]');
 
   return Array.from(document.querySelectorAll('#projects *'))
     .map((element) => {
-      if (marquee && marquee.contains(element)) return null;
       const rect = element.getBoundingClientRect();
       const style = window.getComputedStyle(element);
       const isVisible =
@@ -65,11 +62,31 @@ test.describe('Homepage projects', () => {
     await expect(page).toHaveURL(/\/case-study\/typesprint$/);
   });
 
-  test('marquee duplicates are not keyboard focusable', async ({ page }) => {
+  test('filtering projects hides unrelated cards and resets', async ({ page }) => {
     await page.goto('/');
-    await page.locator('#projects').scrollIntoViewIfNeeded();
-    const hiddenItems = page.locator('#projects li[aria-hidden="true"]');
-    if ((await hiddenItems.count()) === 0) return;
-    await expect(hiddenItems.first()).toHaveAttribute('inert', '');
+    const filters = page.locator('#projects [role="group"]');
+    const android = filters.getByRole('button', { name: 'Android' });
+    await android.click();
+    await expect(android).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#projects article h3')).toHaveText(['WalkKittie']);
+    await filters.getByRole('button', { name: /^(All|Tümü)$/ }).click();
+    await expect(page.locator('#projects article h3', { hasText: 'NOBLE' })).toBeVisible();
+  });
+
+  test('repository list expands and collapses from the keyboard', async ({ page }) => {
+    await page.route('https://api.github.com/users/*/repos*', (route) =>
+      route.fulfill({
+        json: Array.from({ length: 5 }, (_, i) => ({ id: i + 1, name: 'demo-' + i, fork: false })),
+      }),
+    );
+    await page.goto('/');
+    const items = page.locator('#repo-list > li');
+    const toggle = page.locator('[aria-controls="repo-list"]');
+    await expect(items).toHaveCount(3);
+    await toggle.press('Enter');
+    await expect(items).toHaveCount(5);
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await toggle.press('Space');
+    await expect(items).toHaveCount(3);
   });
 });

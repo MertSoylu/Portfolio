@@ -51,7 +51,7 @@ const CyberSecurityPage = () => {
   return (
     <SpecialtyPageLayout
       routePath="/cybersecurity"
-      eyebrow={t({ tr: 'Siber güvenlik', en: 'Cybersecurity' })}
+      eyebrow={t({ tr: 'Uygulama güvenliği', en: 'Application security' })}
       eyebrowIcon={<HiShieldCheck className="h-4 w-4" aria-hidden="true" />}
       title={t({ tr: 'Siber Güvenlik', en: 'Cyber Security' })}
       subtitle={t({
@@ -79,10 +79,7 @@ const CyberSecurityPage = () => {
         <Reveal delay={0.05}>
           <ul className="flex flex-wrap gap-2">
             {SCAN_CHECKS.map((check) => (
-              <li
-                key={check.en}
-                className="rounded-full border border-line/12 bg-surface2 px-3.5 py-1.5 text-sm font-medium text-fg"
-              >
+              <li key={check.en} className="check-item">
                 {t(check)}
               </li>
             ))}
@@ -99,8 +96,8 @@ const CyberSecurityPage = () => {
             const Icon = area.icon;
             return (
               <Reveal key={area.title.en} delay={index * 0.08} className="h-full">
-                <div className="card card-hover h-full p-6">
-                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-surface2 text-accent">
+                <div className="card feature-tile h-full p-6">
+                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent/10 text-accent">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <h3 className="mb-2 text-h4 text-fg">{t(area.title)}</h3>

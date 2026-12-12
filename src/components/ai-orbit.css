@@ -1,0 +1,137 @@
+.ai-orbit {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  margin: auto;
+  aspect-ratio: 5 / 4;
+  container-type: inline-size;
+  background: radial-gradient(ellipse closest-side, #ff570022, transparent);
+}
+
+.star-field,
+.orbit-space,
+.orbit-toggle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.star-field {
+  color: rgb(var(--accent));
+}
+
+.orbit-space {
+  perspective: 1000px;
+  perspective: 160cqw;
+  transform-style: preserve-3d;
+}
+
+.orbital-track {
+  position: absolute;
+  width: 80%;
+  aspect-ratio: 1;
+  left: 10%;
+  top: 0;
+  border-radius: 50%;
+  border: 2px solid #ff873c99;
+  transform: rotateZ(-23deg) rotateX(69deg);
+  box-shadow:
+    0 0 10px #ff611a55,
+    inset 0 0 12px #ff611a44;
+}
+
+.orbital-track::before,
+.orbital-track::after {
+  content: '';
+  position: absolute;
+  inset: -5%;
+  border: 1px solid #ff893c40;
+  border-radius: inherit;
+}
+
+.orbital-track::after {
+  inset: 6%;
+  border: 2px dashed #ff893c50;
+}
+
+.planet {
+  position: absolute;
+  width: 46%;
+  aspect-ratio: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-23deg);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 66% 65%, #080504 8%, #120905ed 34%, #37100199 52%, transparent 72%),
+    repeating-radial-gradient(
+      ellipse 120% 55% at 45% -12%,
+      #ffc87722 0%,
+      transparent 2%,
+      #5814003b 4%,
+      transparent 8%
+    ),
+    radial-gradient(circle at 62% 65%, #2a0c01 24%, #ac2f00 57%, #ff7321 72%, #ffdaa2 84%);
+  box-shadow:
+    inset 2px 3px 4px #fff1c3,
+    inset 5px 8px 18px #ff9e32,
+    inset -2px -1px 3px #ff6200,
+    0 0 2px #ff8c37,
+    -6px -8px 32px #ff550077,
+    -12px -15px 85px #ff520032;
+}
+
+/* Orbit in a tilted plane. Reverse both rotations to keep the emblems facing the viewer. */
+.satellite {
+  position: absolute;
+  width: 19%;
+  height: 23.75%;
+  left: 40.5%;
+  top: 38.125%;
+  animation: revolve 24s linear infinite paused;
+}
+
+.satellite:nth-child(even) .orbit-mark {
+  transform: rotate(-10deg);
+}
+
+.orbit-mark {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(1px 5px 4px #23090088) drop-shadow(0 0 6px #ff650033);
+}
+
+@keyframes revolve {
+  from {
+    transform: rotateZ(-23deg) rotateX(69deg) rotateZ(0deg) translateX(210.526%) rotateZ(0deg) rotateX(-69deg)
+      rotateZ(23deg);
+  }
+  to {
+    transform: rotateZ(-23deg) rotateX(69deg) rotateZ(360deg) translateX(210.526%) rotateZ(-360deg)
+      rotateX(-69deg) rotateZ(23deg);
+  }
+}
+
+.orbit-toggle {
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ai-orbit.in-view[data-paused='false'] .satellite {
+    animation-play-state: running;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-toggle {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .ai-orbit {
+    max-width: 450px;
+  }
+}

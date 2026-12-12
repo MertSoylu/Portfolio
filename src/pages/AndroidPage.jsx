@@ -1,5 +1,3 @@
-import { useEffect, useRef, useState } from 'react';
-import { animate, useInView, useReducedMotion } from 'framer-motion';
 import { HiBeaker, HiDeviceMobile, HiHeart, HiTrendingUp } from 'react-icons/hi';
 import { useLanguage } from '../context/LanguageContext';
 import SpecialtyPageLayout from '../components/SpecialtyPageLayout';
@@ -7,39 +5,7 @@ import Reveal from '../components/ui/Reveal';
 import ProjectShowcase from '../components/project/ProjectShowcase';
 import { pick, projectsByCategory } from '../data/projects';
 
-// Sayı, görünür olunca 0'dan hedef değere sayar. Azaltılmış hareket tercihinde animasyon yok.
-// Sayı olmayan değerler (ör. "Kotlin") olduğu gibi gösterilir.
-const StatNumber = ({ value, suffix = '', inView }) => {
-  const reduce = useReducedMotion();
-  const isNumber = typeof value === 'number';
-  const [display, setDisplay] = useState(reduce || !isNumber ? value : 0);
-
-  useEffect(() => {
-    if (!isNumber) return undefined;
-    if (!inView || reduce) {
-      if (reduce) setDisplay(value);
-      return undefined;
-    }
-    const controls = animate(0, value, {
-      duration: 1.3,
-      ease: [0.22, 1, 0.36, 1],
-      onUpdate: (latest) => setDisplay(Math.round(latest)),
-    });
-    return () => controls.stop();
-  }, [inView, value, reduce, isNumber]);
-
-  return (
-    <span className="font-display text-3xl font-semibold text-fg sm:text-4xl">
-      {display}
-      {suffix}
-    </span>
-  );
-};
-
 const StatsStrip = ({ isTurkish }) => {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-60px' });
-
   const stats = isTurkish
     ? [
         { value: 1, label: 'piksel pet', sub: 'adımlarınla beslenen animasyonlu pet' },
@@ -55,11 +21,11 @@ const StatsStrip = ({ isTurkish }) => {
       ];
 
   return (
-    <div ref={ref} className="card grid grid-cols-2 gap-x-4 gap-y-8 p-6 sm:p-8 lg:grid-cols-4">
+    <div className="card feature-panel grid grid-cols-2 gap-x-4 gap-y-8 p-6 sm:p-8 lg:grid-cols-4">
       {stats.map((stat) => (
         <div key={stat.label} className="text-center">
           <p className="mb-1">
-            <StatNumber value={stat.value} suffix={stat.suffix} inView={inView} />
+            <span className="text-4xl font-bold tracking-tight text-accent">{stat.value}</span>
           </p>
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-fg">{stat.label}</p>
           <p className="mt-1 text-xs text-muted">{stat.sub}</p>
@@ -107,11 +73,7 @@ const AndroidPage = () => {
       routePath="/android"
       eyebrow={isTurkish ? 'Android geliştirme' : 'Android development'}
       eyebrowIcon={<HiDeviceMobile className="h-4 w-4" />}
-      title={
-        isTurkish
-          ? 'Google Play’de yayında bir Android ürünü'
-          : 'A native Android product live on Google Play'
-      }
+      title={isTurkish ? 'WalkKittie ile günlük takip' : 'Daily tracking with WalkKittie'}
       subtitle={
         isTurkish
           ? 'Kotlin ve Jetpack Compose ile native olarak geliştirdiğim WalkKittie, adım ve su takibini piksel pet bakımıyla birleştiriyor.'
@@ -140,8 +102,8 @@ const AndroidPage = () => {
         <div className="grid gap-4 sm:grid-cols-3">
           {features.map((feature, index) => (
             <Reveal key={feature.title.en} delay={index * 0.06} className="h-full">
-              <div className="card h-full p-6">
-                <span className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-surface2 text-accent">
+              <div className="card feature-tile h-full p-6">
+                <span className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent/10 text-accent">
                   {feature.icon}
                 </span>
                 <h3 className="mb-2 text-h4 text-fg">{t(feature.title)}</h3>

@@ -37,7 +37,7 @@ const COPY = {
 
 const STATUS_CHIP =
   'rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-accent';
-const TAG_CHIP = 'rounded-full border border-line/12 bg-surface2 px-2.5 py-1 text-xs font-medium text-muted';
+const TAG_CHIP = 'tech-tag';
 const HERO_BUTTON = 'btn-secondary px-6 py-3 text-base';
 const SIDE_HEADING = 'mb-4 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-muted';
 
@@ -70,9 +70,9 @@ const Section = ({
     aria-labelledby={`${id}-title`}
     className={`${variant} scroll-mt-28 overflow-hidden`}
   >
-    <div className="px-6 pt-6 sm:px-8 sm:pt-8">
-      <span className="eyebrow mb-3 block text-accent">{number}</span>
-      <h2 id={`${id}-title`} className="mb-5 text-h3 text-fg">
+    <div className="flex items-baseline gap-4 px-6 pt-6 sm:px-8 sm:pt-8">
+      <span className="font-mono text-sm font-bold text-accent">{number}</span>
+      <h2 id={`${id}-title`} className="mb-5 text-2xl font-bold tracking-tight text-fg">
         {title}
       </h2>
     </div>
@@ -82,7 +82,7 @@ const Section = ({
 
 // Sayfa içi bölüm bağlantıları. Yalnızca lg'de görünür; mobilde sayfa zaten kısa bir akıştır.
 const PageToc = ({ sections, t }) => (
-  <nav className="card hidden p-5 lg:block" aria-label={t(COPY.onThisPage)}>
+  <nav className="card p-5" aria-label={t(COPY.onThisPage)}>
     <h2 className={SIDE_HEADING}>{t(COPY.onThisPage)}</h2>
     <ul className="space-y-1">
       {sections.map((section) => (
@@ -205,13 +205,13 @@ const CaseStudyPage = () => {
   const sectionMeta = Object.fromEntries(sectionList.map((section) => [section.id, section]));
 
   return (
-    <div className="relative min-h-screen px-5 pb-20 pt-28 sm:pt-32">
+    <div className="detail-shell study-page min-h-screen pb-20 pt-28 sm:pt-32">
       <PageMeta route={caseStudyPath(project.id)} />
       <div className="container-wide">
         <PageBackButton to={backTo} label={backLabel} className="mb-8" />
 
         <header
-          className={`mb-12 grid items-center gap-6 sm:mb-14 sm:gap-8 lg:gap-12 ${
+          className={`detail-heading mb-10 grid items-center gap-6 sm:mb-12 sm:gap-8 lg:gap-12 ${
             isPhone ? 'lg:grid-cols-[minmax(0,1fr)_280px]' : 'lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)]'
           }`}
         >
@@ -241,25 +241,32 @@ const CaseStudyPage = () => {
           </Reveal>
         </header>
 
-        <dl className="card mb-12 grid divide-y divide-line/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <dl className="card feature-panel mb-8 grid divide-y divide-line/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {study.facts.map((fact) => (
             <div key={t(fact.label)} className="p-5">
               <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
                 {t(fact.label)}
               </dt>
-              <dd className="mt-2 text-sm font-semibold text-fg">{t(fact.value)}</dd>
+              <dd className="mt-2 text-base font-semibold text-fg">{t(fact.value)}</dd>
             </div>
           ))}
         </dl>
 
+        <details className="mb-6 lg:hidden">
+          <summary className="cursor-pointer rounded-lg border border-line/10 bg-surface p-4 font-semibold text-accent">
+            {t(COPY.onThisPage)}
+          </summary>
+          <PageToc sections={sectionList} t={t} />
+        </details>
+
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-12">
           <div className="min-w-0 space-y-6">
             <Section {...sectionMeta.problem}>
-              <p className="text-body text-muted">{t(study.problem)}</p>
+              <p className="text-base leading-8 text-fg/80">{t(study.problem)}</p>
             </Section>
 
             <Section {...sectionMeta.solution}>
-              <p className="text-body text-muted">{t(study.solution)}</p>
+              <p className="text-base leading-8 text-fg/80">{t(study.solution)}</p>
             </Section>
 
             {study.video && (
@@ -303,9 +310,9 @@ const CaseStudyPage = () => {
                 {decisions.map((item, index) => (
                   <li
                     key={item}
-                    className="flex gap-4 rounded-xl border border-line/10 bg-surface2 p-4 text-body-sm text-muted"
+                    className="flex gap-4 border-b border-line/10 py-4 text-base leading-relaxed text-fg/80"
                   >
-                    <span className="font-display text-base font-semibold leading-snug text-accent">
+                    <span className="font-mono text-base font-semibold leading-relaxed text-accent">
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     <span>{withInlineCode(item)}</span>
@@ -342,7 +349,7 @@ const CaseStudyPage = () => {
             )}
 
             <Section {...sectionMeta.result}>
-              <p className="text-body text-muted">{t(study.result)}</p>
+              <p className="text-base leading-8 text-fg/80">{t(study.result)}</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {study.resultTags.map((tag) => (
                   <span key={t(tag)} className={TAG_CHIP}>
@@ -356,7 +363,9 @@ const CaseStudyPage = () => {
           </div>
 
           <aside className="min-w-0 space-y-5 lg:sticky lg:top-28">
-            <PageToc sections={sectionList} t={t} />
+            <div className="hidden lg:block">
+              <PageToc sections={sectionList} t={t} />
+            </div>
             <OtherProjectsNav currentId={project.id} t={t} />
           </aside>
         </div>

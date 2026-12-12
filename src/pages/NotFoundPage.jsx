@@ -15,7 +15,9 @@ const NotFoundPage = () => {
 
   return (
     <SpecialtyPageLayout routePath="/404" centered hideBackButton>
-      <p className="font-display text-[7rem] font-semibold leading-none text-accent sm:text-[9rem]">404</p>
+      <p className="error-code text-[7rem] font-black tracking-tighter leading-none text-accent sm:text-[9rem]">
+        404
+      </p>
 
       <h1 className="mb-4 mt-2 text-h2 text-fg">{isTurkish ? 'Sayfa bulunamadı' : 'Page not found'}</h1>
       <p className="mb-8 text-body text-muted">
@@ -44,7 +46,7 @@ const NotFoundPage = () => {
             <Link
               key={quick.to}
               to={quick.to}
-              className="rounded-full border border-line/12 bg-surface px-4 py-2 text-sm font-medium text-muted transition-colors hover:border-line/25 hover:text-fg"
+              className="rounded-lg border border-line/12 bg-surface px-4 py-2 text-sm font-medium text-muted transition-colors hover:border-line/25 hover:text-fg"
             >
               {quick.label}
             </Link>

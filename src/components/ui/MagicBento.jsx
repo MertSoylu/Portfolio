@@ -1,6 +1,6 @@
 import { useRef, useEffect } from 'react';
 
-const DEFAULT_GLOW_COLOR = '194, 86, 47';
+const DEFAULT_GLOW_COLOR = '255, 103, 28';
 
 const BentoCard = ({ children, className = '', glowColor = DEFAULT_GLOW_COLOR }) => {
   const cardRef = useRef(null);

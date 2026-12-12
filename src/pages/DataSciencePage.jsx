@@ -153,7 +153,7 @@ const SkillMeter = ({ pct, levelLabel, label, reduce, delay = 0 }) => (
       <span className="text-[11px] font-semibold uppercase tracking-wide text-muted">{levelLabel}</span>
     </div>
     <div
-      className="h-2 overflow-hidden rounded-full bg-surface2"
+      className="h-2 overflow-hidden rounded-sm bg-surface2"
       role="meter"
       aria-valuenow={pct}
       aria-valuemin={0}
@@ -161,7 +161,7 @@ const SkillMeter = ({ pct, levelLabel, label, reduce, delay = 0 }) => (
       aria-label={label}
     >
       <motion.div
-        className="h-full origin-left rounded-full bg-accent"
+        className="h-full origin-left bg-accent"
         style={{ width: `${pct}%` }}
         initial={reduce ? false : { scaleX: 0 }}
         whileInView={{ scaleX: 1 }}
@@ -182,7 +182,7 @@ const DataSciencePage = () => {
       routePath="/data-science"
       eyebrow={t({ tr: 'Yapay zeka ve veri bilimi', en: 'AI & Data Science' })}
       eyebrowIcon={<HiAcademicCap className="h-4 w-4" aria-hidden="true" />}
-      title={t({ tr: 'Temelini attığım alan', en: 'A field where I am building fundamentals' })}
+      title={t({ tr: 'Veri bilimi notlarım', en: 'Data science notes' })}
       subtitle={t({
         tr: 'Bu alanda henüz yayınladığım büyük bir ürün yok. Şu an öğrenme notları, küçük deneyler ve temel projelerle ilerliyorum.',
         en: 'I do not have a major published product in this area yet. For now I am progressing through study notes, small experiments and fundamentals-first projects.',
@@ -197,12 +197,12 @@ const DataSciencePage = () => {
       }
     >
       <section aria-labelledby="status-heading">
-        <Reveal className="card-prominent p-6 sm:p-8">
+        <Reveal className="card-prominent feature-panel p-6 sm:p-8">
           <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <p className="eyebrow mb-2 text-accent">{t({ tr: 'Durum', en: 'Status' })}</p>
               <h2 id="status-heading" className="text-h2 text-fg">
-                {t({ tr: 'Aktif öğrenme, abartısız vitrin.', en: 'Active learning, honest presentation.' })}
+                {t({ tr: 'Nasıl çalışıyorum?', en: 'How I study' })}
               </h2>
             </div>
             <span className="self-start rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-semibold text-accent">
@@ -211,8 +211,8 @@ const DataSciencePage = () => {
           </div>
           <p className="max-w-3xl text-body-lg text-muted">
             {t({
-              tr: 'Amacım bu alanı olduğundan büyük göstermek değil. Temel kavramları düzenli biçimde çalışıyor ve öğrendiklerimi okunabilir, küçük projelerle paylaşıyorum.',
-              en: 'The goal is not to make this field look bigger than it is. I study the core concepts consistently and share what I learn through small, readable projects.',
+              tr: 'Temel kavramları düzenli biçimde çalışıyor ve öğrendiklerimi okunabilir, küçük projelerle paylaşıyorum.',
+              en: 'I study the core concepts consistently and share what I learn through small, readable projects.',
             })}
           </p>
         </Reveal>
@@ -229,8 +229,8 @@ const DataSciencePage = () => {
             const level = t(area.level);
             return (
               <Reveal key={area.title.en} delay={index * 0.08} className="h-full">
-                <div className="card card-hover flex h-full flex-col p-6">
-                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-surface2 text-accent">
+                <div className="card feature-tile flex h-full flex-col p-6">
+                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent/10 text-accent">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <h3 className="mb-2 text-h4 text-fg">{title}</h3>
@@ -256,7 +256,7 @@ const DataSciencePage = () => {
           {t({ tr: 'Sıradaki küçük çıktılar', en: 'Next small outputs' })}
         </Reveal>
         <Reveal delay={0.05}>
-          <ol className="grid gap-2 md:grid-cols-2">
+          <ol className="roadmap grid gap-3 md:grid-cols-2">
             {NEXT_OUTPUTS.map((item, index) => (
               <li
                 key={item.en}
