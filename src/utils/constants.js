@@ -249,30 +249,3 @@ export const SEO_META = {
     ogImage: DEFAULT_OG_IMAGE,
   },
 };
-
-export const FALLBACK_PROJECTS = [
-  {
-    id: 'fallback-1',
-    name: 'Portfolio Website',
-    description: 'Personal portfolio built with React, Vite, Tailwind CSS, and Framer Motion.',
-    html_url: 'https://github.com/MertSoylu',
-    language: 'JavaScript',
-    stargazers_count: 0,
-  },
-  {
-    id: 'fallback-2',
-    name: 'Android App Projects',
-    description: 'Mobile projects built with Kotlin and Jetpack Compose on Android Studio.',
-    html_url: 'https://github.com/MertSoylu',
-    language: 'Kotlin',
-    stargazers_count: 0,
-  },
-  {
-    id: 'fallback-3',
-    name: 'Cybersecurity Labs',
-    description: 'Hands-on security labs and learning projects on Linux and web security basics.',
-    html_url: 'https://github.com/MertSoylu',
-    language: 'Python',
-    stargazers_count: 0,
-  },
-];

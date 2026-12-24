@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { local } from '../utils/storage';
 
 const LanguageContext = createContext();
 
@@ -10,19 +11,15 @@ export const useLanguage = () => {
 
 export const LanguageProvider = ({ children }) => {
   const [language, setLanguage] = useState(() => {
-    try {
-      const saved = localStorage.getItem('language');
-      if (saved === 'tr' || saved === 'en') return saved;
-      return navigator.language?.toLowerCase().startsWith('tr') ? 'tr' : 'en';
-    } catch {
-      return 'en';
-    }
+    const saved = local.get('language');
+    if (saved === 'tr' || saved === 'en') return saved;
+    return navigator.language?.toLowerCase().startsWith('tr') ? 'tr' : 'en';
   });
 
   const previousLanguage = useRef(language);
 
   useEffect(() => {
-    localStorage.setItem('language', language);
+    local.set('language', language);
     document.documentElement.lang = language === 'tr' ? 'tr' : 'en';
     document.documentElement.setAttribute('data-lang', language);
 

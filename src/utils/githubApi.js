@@ -1,6 +1,9 @@
+import { local, session } from './storage';
+
 const GITHUB_API_BASE = 'https://api.github.com';
 const GITHUB_USERNAME = import.meta.env.VITE_GITHUB_USERNAME || 'MertSoylu';
 const GITHUB_TOKEN = import.meta.env.VITE_GITHUB_TOKEN;
+const REPOS_PATH = `/users/${GITHUB_USERNAME}/repos?sort=updated&direction=desc&per_page=100&type=public`;
 
 // Cache configuration
 const CACHE_KEY = 'github_repos_cache';
@@ -48,17 +51,17 @@ const apiFetch = async (path) => {
  */
 const getCachedData = (key) => {
   try {
-    const cached = sessionStorage.getItem(key);
+    const cached = session.get(key);
     if (!cached) return null;
 
     const { data, timestamp } = JSON.parse(cached);
     if (Date.now() - timestamp > CACHE_TTL) {
-      sessionStorage.removeItem(key);
+      session.remove(key);
       return null;
     }
     return { data, timestamp };
   } catch {
-    sessionStorage.removeItem(key);
+    session.remove(key);
     return null;
   }
 };
@@ -67,16 +70,12 @@ const getCachedData = (key) => {
  * Save data to sessionStorage cache
  */
 const setCachedData = (key, data) => {
-  try {
-    sessionStorage.setItem(key, JSON.stringify({ data, timestamp: Date.now() }));
-  } catch (e) {
-    console.warn('Failed to cache data:', e);
-  }
+  session.set(key, JSON.stringify({ data, timestamp: Date.now() }));
 };
 
 const getRateLimitState = () => {
   try {
-    const raw = localStorage.getItem(RATE_LIMIT_KEY);
+    const raw = local.get(RATE_LIMIT_KEY);
     if (!raw) {
       return { windowStart: Date.now(), requestCount: 0, blockedUntil: 0 };
     }
@@ -88,17 +87,13 @@ const getRateLimitState = () => {
       blockedUntil: Number(parsed.blockedUntil) || 0,
     };
   } catch {
-    localStorage.removeItem(RATE_LIMIT_KEY);
+    local.remove(RATE_LIMIT_KEY);
     return { windowStart: Date.now(), requestCount: 0, blockedUntil: 0 };
   }
 };
 
 const setRateLimitState = (state) => {
-  try {
-    localStorage.setItem(RATE_LIMIT_KEY, JSON.stringify(state));
-  } catch (e) {
-    console.warn('Failed to save rate limit state:', e);
-  }
+  local.set(RATE_LIMIT_KEY, JSON.stringify(state));
 };
 
 const reserveRateLimitSlot = () => {
@@ -286,7 +281,7 @@ const normalizeRepos = (rawRepos) =>
 
 export const getGitHubUsername = () => GITHUB_USERNAME;
 export const getGitHubProfileUrl = () => `https://github.com/${GITHUB_USERNAME}`;
-export const clearRateLimitState = () => localStorage.removeItem(RATE_LIMIT_KEY);
+export const clearRateLimitState = () => local.remove(RATE_LIMIT_KEY);
 
 export const resolveGitHubRepoReference = (repoReference) => {
   if (!repoReference) return null;
@@ -389,21 +384,30 @@ export const onReposUpdate = (callback) => {
   return () => reposUpdateListeners.delete(callback);
 };
 
+const storeRepos = (repos) => {
+  reposMemoryCache = repos;
+  reposMemoryCacheTimestamp = Date.now();
+  setCachedData(CACHE_KEY, repos);
+};
+
 /**
  * Background revalidation — fetches fresh data silently
  */
 const revalidateRepos = () => {
-  apiFetch(`/users/${GITHUB_USERNAME}/repos?sort=updated&direction=desc&per_page=100&type=public`)
-    .then((response) => {
-      const freshRepos = normalizeRepos(response.data);
-      const staleIds = (reposMemoryCache || []).map((r) => r.id).join(',');
-      const freshIds = freshRepos.map((r) => r.id).join(',');
+  try {
+    reserveRateLimitSlot();
+  } catch {
+    return; // GitHub bekleme süresinde: eldeki liste gösterilmeye devam eder
+  }
 
-      // Only notify if data actually changed
-      if (staleIds !== freshIds) {
-        reposMemoryCache = freshRepos;
-        reposMemoryCacheTimestamp = Date.now();
-        setCachedData(CACHE_KEY, freshRepos);
+  apiFetch(REPOS_PATH)
+    .then((response) => {
+      const staleRepos = JSON.stringify(reposMemoryCache);
+      const freshRepos = normalizeRepos(response.data);
+      storeRepos(freshRepos);
+
+      // Only notify if data actually changed (stars and descriptions count too)
+      if (staleRepos !== JSON.stringify(freshRepos)) {
         reposUpdateListeners.forEach((cb) => cb(freshRepos));
       }
     })
@@ -442,14 +446,10 @@ export const fetchGitHubRepos = async () => {
 
   reserveRateLimitSlot();
 
-  reposInFlightRequest = apiFetch(
-    `/users/${GITHUB_USERNAME}/repos?sort=updated&direction=desc&per_page=100&type=public`,
-  )
+  reposInFlightRequest = apiFetch(REPOS_PATH)
     .then((response) => {
       const repos = normalizeRepos(response.data);
-      reposMemoryCache = repos;
-      reposMemoryCacheTimestamp = Date.now();
-      setCachedData(CACHE_KEY, repos);
+      storeRepos(repos);
       return repos;
     })
     .catch((error) => {
@@ -554,7 +554,7 @@ export const fetchGitHubUser = async () => {
 // Son release, ziyaretler arasında da saklanır: istek başarısız olursa eldeki sürüm gösterilir.
 const readReleaseCache = (key) => {
   try {
-    const cached = JSON.parse(localStorage.getItem(key));
+    const cached = JSON.parse(local.get(key));
     return cached?.version ? cached : null;
   } catch {
     return null;
@@ -572,11 +572,7 @@ const requestLatestReleaseVersion = async (repo) => {
     const version = /^v?(\d+\.\d+\.\d+\S*)$/.exec(data?.tag_name || '')?.[1];
     if (!version) return cached?.version ?? null;
 
-    try {
-      localStorage.setItem(key, JSON.stringify({ version, timestamp: Date.now() }));
-    } catch {
-      /* ignore */
-    }
+    local.set(key, JSON.stringify({ version, timestamp: Date.now() }));
     return version;
   } catch (error) {
     applyServerRateLimitCooldown(error);
