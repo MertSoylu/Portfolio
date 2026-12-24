@@ -35,15 +35,13 @@ test.describe('Case study pages', () => {
     );
   });
 
-  test('prev/next navigation moves between case studies', async ({ page }) => {
+  test('other projects navigation moves between project pages', async ({ page }) => {
     await page.goto('/case-study/noble');
-    // Listede noble'dan sonra gelen proje walkkittie (PROJECTS dizisindeki sıradaki öğe).
-    await page
-      .getByRole('navigation', { name: /Proje gezinme|Project navigation/ })
-      .getByRole('link')
-      .last()
-      .click();
+    const others = page.getByRole('navigation', { name: /Diğer projeler|Other projects/ });
+    await expect(others.getByRole('link')).toHaveCount(6);
+    await others.getByRole('link', { name: /WalkKittie/ }).click();
     await expect(page).toHaveURL(/\/case-study\/walkkittie$/);
+    await expect(page.locator('h1')).toHaveText('WalkKittie');
   });
 
   test('case study has no horizontal scroll at 360px', async ({ page }) => {

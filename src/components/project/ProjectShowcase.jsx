@@ -3,16 +3,12 @@ import { HiArrowRight, HiExternalLink } from 'react-icons/hi';
 import Reveal from '../ui/Reveal';
 import { ProjectPreview } from '../ui/DevicePreview';
 import { useLanguage } from '../../context/LanguageContext';
-import { CATEGORY_LABELS, UI_COPY, caseStudyPath, pick } from '../../data/projects';
+import { UI_COPY, caseStudyPath, pick } from '../../data/projects';
 import ProjectStatus from './ProjectStatus';
-
-const HEADING_CLASS = { h2: 'text-h2', h3: 'text-h3' };
 
 // Etiket metinleri string ya da { tr, en } olabilir; pick ikisini de tek yoldan okur.
 export const TagList = ({ tags = [] }) => {
   const { isTurkish } = useLanguage();
-
-  if (!tags.length) return null;
 
   return (
     <ul className="flex flex-wrap gap-1.5">
@@ -28,111 +24,67 @@ export const TagList = ({ tags = [] }) => {
   );
 };
 
-// Vaka incelemesi ana eylemdir; canlı site ve kaynak kodu ikincil bağlantılardır.
-// Harici bağlantılar yeni sekmede açılır, ekran okuyucu için bunu belirten bir not taşır.
-export const ProjectActions = ({ project, showCaseStudy = true, size = 'sm' }) => {
+/**
+ * Projenin bağlantıları; ilki ana düğme olur. Kartlarda ilk sırada proje detayı,
+ * detay sayfasında canlı site (yoksa kaynak kodu) durur.
+ */
+export const ProjectActions = ({ project, showDetails = true, extraLinks = [] }) => {
   const { isTurkish } = useLanguage();
   const t = (value) => pick(value, isTurkish);
-  const sizeClass = size === 'sm' ? 'px-4 py-2 text-sm' : 'px-6 py-3 text-base';
-  const newTabNote = t({ tr: '(yeni sekmede açılır)', en: '(opens in a new tab)' });
+  const links = [
+    showDetails && { to: caseStudyPath(project.id), label: UI_COPY.projectDetails },
+    project.liveUrl && { href: project.liveUrl, label: project.liveLabel || UI_COPY.liveSite },
+    project.githubUrl && { href: project.githubUrl, label: UI_COPY.sourceCode },
+    ...extraLinks,
+  ].filter(Boolean);
 
   return (
     <div className="flex flex-wrap items-center gap-2.5">
-      {showCaseStudy && (
-        <Link to={caseStudyPath(project.id)} className={`btn-primary ${sizeClass}`}>
-          {t(UI_COPY.caseStudy)}
-          <HiArrowRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
-      )}
-      {project.liveUrl && (
-        <a
-          href={project.liveUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`btn-secondary ${sizeClass}`}
-        >
-          {t(project.liveLabel || UI_COPY.liveSite)}
-          <HiExternalLink className="h-4 w-4" aria-hidden="true" />
-          <span className="sr-only">{newTabNote}</span>
-        </a>
-      )}
-      {project.githubUrl && (
-        <a
-          href={project.githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`btn-secondary ${sizeClass}`}
-        >
-          {t(UI_COPY.sourceCode)}
-          <HiExternalLink className="h-4 w-4" aria-hidden="true" />
-          <span className="sr-only">{newTabNote}</span>
-        </a>
-      )}
+      {links.map(({ to, href, label }, index) => {
+        const className = index === 0 ? 'btn-primary' : 'btn-secondary';
+        return to ? (
+          <Link key={to} to={to} className={className}>
+            {t(label)}
+            <HiArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        ) : (
+          <a key={href} href={href} target="_blank" rel="noopener noreferrer" className={className}>
+            {t(label)}
+            <HiExternalLink className="h-4 w-4" aria-hidden="true" />
+            <span className="sr-only">{t(UI_COPY.newTab)}</span>
+          </a>
+        );
+      })}
     </div>
   );
 };
 
-// Tek bir projenin vitrin bloğu: önizleme + metin. lg'de iki sütun; `flip` yalnızca lg'de
-// sütunların yerini değiştirir, mobilde önizleme her zaman üstte kalır.
-const ProjectShowcase = ({ project, index = 0, flip = false, headingLevel = 'h2' }) => {
+/** Uzmanlık sayfalarındaki geniş proje kartı: önizleme + metin, lg'de iki sütun. */
+const ProjectShowcase = ({ project, eager = false }) => {
   const { isTurkish } = useLanguage();
   const t = (value) => pick(value, isTurkish);
-  const Heading = headingLevel;
-  const headingClass = HEADING_CLASS[headingLevel] ?? HEADING_CLASS.h2;
-  const number = String(index + 1).padStart(2, '0');
 
   return (
-    <article
+    <Reveal
+      as="article"
       id={project.id}
-      className="card showcase grid scroll-mt-28 items-center gap-7 p-4 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-10"
+      className="card feature-panel grid scroll-mt-24 items-center gap-6 p-4 sm:p-7 lg:grid-cols-2 lg:gap-12 lg:p-8"
     >
-      <Reveal className={`min-w-0 ${flip ? 'lg:order-2' : 'lg:order-1'}`}>
-        <ProjectPreview
-          project={project}
-          alt={`${project.title} ${t(UI_COPY.preview)}`}
-          eager={index === 0}
-        />
-      </Reveal>
+      <ProjectPreview project={project} alt={`${project.title} ${t(UI_COPY.preview)}`} eager={eager} />
 
-      <Reveal delay={0.08} className={`flex min-w-0 flex-col ${flip ? 'lg:order-1' : 'lg:order-2'}`}>
-        <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
-          <span className="eyebrow text-accent">
-            {number} · {t(CATEGORY_LABELS[project.category])}
-          </span>
-          <span className="rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-accent">
-            <ProjectStatus project={project} />
-          </span>
-        </div>
-
-        <Heading className={`${headingClass} text-fg`}>{project.title}</Heading>
-        <p className="mt-3 text-body-lg text-muted">{t(project.summary)}</p>
-
-        {project.focus && (
-          <p className="mt-5 rounded-r-lg border-l-2 border-accent bg-accent/5 p-4 text-sm leading-relaxed text-fg/80">
-            {t(project.focus)}
-          </p>
-        )}
-
-        {project.highlights && (
-          <dl className="mt-6 grid grid-cols-3 gap-3 border-y border-line/10 py-4">
-            {project.highlights.map((item) => (
-              <div key={item.value} className="flex flex-col-reverse">
-                <dt className="text-xs text-muted">{t(item.label)}</dt>
-                <dd className="font-display text-2xl font-bold tracking-tight text-accent">{item.value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-
-        <div className="mt-6">
+      <div className="min-w-0">
+        <p className="text-sm font-semibold text-accent">
+          <ProjectStatus project={project} />
+        </p>
+        <h2 className="mt-1.5 text-h2 text-fg">{project.title}</h2>
+        <p className="mt-3 text-body-lg text-fg/80">{t(project.summary)}</p>
+        <p className="mt-4 border-l-2 border-accent pl-4 text-body-sm text-muted">{t(project.focus)}</p>
+        <div className="mb-6 mt-5">
           <TagList tags={project.tags} />
         </div>
-
-        <div className="mt-7">
-          <ProjectActions project={project} />
-        </div>
-      </Reveal>
-    </article>
+        <ProjectActions project={project} />
+      </div>
+    </Reveal>
   );
 };
 

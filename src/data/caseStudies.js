@@ -1,4 +1,4 @@
-// Case study içerikleri. Kart düzeyindeki bilgiler (başlık, linkler, önizleme)
+// Proje detayı sayfalarının içerikleri. Kart düzeyindeki bilgiler (başlık, linkler, önizleme)
 // projects.js'te; burada yalnızca detay sayfasının metinleri durur.
 
 const DECISIONS = {
@@ -95,6 +95,8 @@ export const CASE_STUDIES = {
     gallery: [
       {
         src: '/previews/noble/home.webp',
+        width: 1600,
+        height: 999,
         caption: {
           tr: 'Home: projeler, son commit’ler, AI kullanımı ve sistem sensörleri',
           en: 'Home: projects, recent commits, AI usage and system sensors',
@@ -102,6 +104,8 @@ export const CASE_STUDIES = {
       },
       {
         src: '/previews/noble/terminals.webp',
+        width: 1600,
+        height: 999,
         caption: {
           tr: 'Claude Code ve Codex, yan yana bölmelerde',
           en: 'Claude Code and Codex side by side in splits',
@@ -109,6 +113,8 @@ export const CASE_STUDIES = {
       },
       {
         src: '/previews/noble/system.webp',
+        width: 1600,
+        height: 999,
         caption: {
           tr: 'Sistem: CPU, çekirdekler, bellek, ağ, disk ve süreçler',
           en: 'System: CPU, cores, memory, network, disks and processes',
@@ -116,6 +122,8 @@ export const CASE_STUDIES = {
       },
       {
         src: '/previews/noble/palette.webp',
+        width: 1600,
+        height: 1019,
         caption: {
           tr: 'Komut paleti: her eylem, proje, sekme ve tema tek yerde',
           en: 'Command palette: every action, project, tab and theme in one place',
@@ -123,6 +131,8 @@ export const CASE_STUDIES = {
       },
       {
         src: '/previews/noble/themes.webp',
+        width: 1600,
+        height: 717,
         caption: { tr: '22 temadan altısı', en: 'Six of the 22 themes' },
         wide: true,
       },
@@ -141,7 +151,7 @@ export const CASE_STUDIES = {
     },
     facts: [
       {
-        label: { tr: 'Yüzey', en: 'Surface' },
+        label: { tr: 'Tür', en: 'Type' },
         value: { tr: 'Canlı WPM uygulaması', en: 'Live WPM application' },
       },
       { label: { tr: 'Odak', en: 'Focus' }, value: { tr: 'Doğruluk + ritim', en: 'Accuracy + rhythm' } },
@@ -175,7 +185,12 @@ export const CASE_STUDIES = {
       tr: 'TypeSprint, küçük bir web aracında bile ölçüm mantığı, kullanıcı psikolojisi ve arayüz ritminin birlikte tasarlanması gerektiğini gösteriyor.',
       en: 'TypeSprint shows that even a small web tool needs measurement logic, user psychology and interface rhythm designed together.',
     },
-    resultTags: ['JavaScript', 'WPM', 'Multilingual', 'Leaderboard'],
+    resultTags: [
+      'JavaScript',
+      'WPM',
+      { tr: 'Çok dilli', en: 'Multilingual' },
+      { tr: 'Sıralama tablosu', en: 'Leaderboard' },
+    ],
   },
 
   harita: {
@@ -185,10 +200,10 @@ export const CASE_STUDIES = {
     },
     facts: [
       {
-        label: { tr: 'Yüzey', en: 'Surface' },
+        label: { tr: 'Tür', en: 'Type' },
         value: { tr: 'Etkileşimli harita platformu', en: 'Interactive map platform' },
       },
-      { label: { tr: 'Yığın', en: 'Stack' }, value: 'Next.js 16, Supabase, d3-geo' },
+      { label: { tr: 'Teknolojiler', en: 'Stack' }, value: 'Next.js 16, Supabase, d3-geo' },
       { label: { tr: 'Doğrulama', en: 'Validation' }, value: 'zod + Cloudflare Turnstile' },
     ],
     problem: {
@@ -228,10 +243,10 @@ export const CASE_STUDIES = {
     },
     facts: [
       {
-        label: { tr: 'Yüzey', en: 'Surface' },
+        label: { tr: 'Tür', en: 'Type' },
         value: { tr: 'Kurumsal topluluk sitesi', en: 'Community organization site' },
       },
-      { label: { tr: 'Yığın', en: 'Stack' }, value: 'Next.js + MDX, Tailwind v4' },
+      { label: { tr: 'Teknolojiler', en: 'Stack' }, value: 'Next.js + MDX, Tailwind v4' },
       {
         label: { tr: 'İçerik', en: 'Content' },
         value: { tr: 'Build sırasında statik üretim', en: 'Statically generated at build' },
@@ -272,7 +287,7 @@ export const CASE_STUDIES = {
     },
     facts: [
       { label: { tr: 'Platform', en: 'Platform' }, value: 'Google Play' },
-      { label: { tr: 'Yığın', en: 'Stack' }, value: 'Kotlin + Jetpack Compose' },
+      { label: { tr: 'Teknolojiler', en: 'Stack' }, value: 'Kotlin + Jetpack Compose' },
       {
         label: { tr: 'Odak', en: 'Focus' },
         value: { tr: 'Sağlık takibini oyunlaştırma', en: 'Gamified health tracking' },
@@ -314,7 +329,7 @@ export const CASE_STUDIES = {
     facts: [
       { label: { tr: 'Dil', en: 'Language' }, value: 'Rust 2024' },
       {
-        label: { tr: 'Yüzey', en: 'Surface' },
+        label: { tr: 'Tür', en: 'Type' },
         value: { tr: 'CLI + canlı TUI', en: 'CLI + live TUI' },
       },
       { label: { tr: 'Çıktı', en: 'Output' }, value: 'JSON · SARIF · Markdown' },

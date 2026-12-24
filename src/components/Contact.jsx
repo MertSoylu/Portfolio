@@ -255,7 +255,7 @@ const ChannelRow = ({ item }) => {
         {item.icon}
       </span>
       <div className="min-w-0 flex-1">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">{item.label}</p>
+        <p className="text-xs font-medium text-muted">{item.label}</p>
         <p className="break-all text-sm font-semibold text-fg">{item.value}</p>
       </div>
       {item.href && (

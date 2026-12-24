@@ -1,127 +1,65 @@
-import { HiBeaker, HiDeviceMobile, HiHeart, HiTrendingUp } from 'react-icons/hi';
 import { useLanguage } from '../context/LanguageContext';
-import SpecialtyPageLayout from '../components/SpecialtyPageLayout';
-import Reveal from '../components/ui/Reveal';
+import SpecialtyPageLayout, { DetailSection } from '../components/SpecialtyPageLayout';
+import InfoGrid from '../components/InfoGrid';
 import ProjectShowcase from '../components/project/ProjectShowcase';
-import { pick, projectsByCategory } from '../data/projects';
+import { projectsByCategory } from '../data/projects';
 
-const StatsStrip = ({ isTurkish }) => {
-  const stats = isTurkish
-    ? [
-        { value: 1, label: 'piksel pet', sub: 'adımlarınla beslenen animasyonlu pet' },
-        { value: 3, label: 'bakım döngüsü', sub: 'adım, su tüketimi, pet bakımı' },
-        { value: 'Kotlin', label: 'native Android', sub: 'Jetpack Compose + Material 3' },
-        { value: 1, label: 'mağaza yayını', sub: 'Google Play’de canlı' },
-      ]
-    : [
-        { value: 1, label: 'pixel pet', sub: 'an animated pet fed by your steps' },
-        { value: 3, label: 'care loops', sub: 'steps, water intake, pet care' },
-        { value: 'Kotlin', label: 'native Android', sub: 'Jetpack Compose + Material 3' },
-        { value: 1, label: 'store release', sub: 'live on Google Play' },
-      ];
-
-  return (
-    <div className="card feature-panel grid grid-cols-2 gap-x-4 gap-y-8 p-6 sm:p-8 lg:grid-cols-4">
-      {stats.map((stat) => (
-        <div key={stat.label} className="text-center">
-          <p className="mb-1">
-            <span className="text-4xl font-bold tracking-tight text-accent">{stat.value}</span>
-          </p>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-fg">{stat.label}</p>
-          <p className="mt-1 text-xs text-muted">{stat.sub}</p>
-        </div>
-      ))}
-    </div>
-  );
-};
+const CORE_LOOPS = [
+  {
+    title: { tr: 'Adım takibi', en: 'Step tracking' },
+    desc: {
+      tr: 'Günlük yürüyüşü oyun içinde görünen bir ilerlemeye dönüştürür.',
+      en: 'Turns daily walking into visible progress inside the game.',
+    },
+  },
+  {
+    title: { tr: 'Su takibi', en: 'Water tracking' },
+    desc: {
+      tr: 'Su içme alışkanlığını evcil hayvanın bakım döngüsüne bağlar.',
+      en: 'Ties the habit of drinking water to the pet care loop.',
+    },
+  },
+  {
+    title: { tr: 'Piksel kedi', en: 'Pixel cat' },
+    desc: {
+      tr: 'Adımlarla beslenen, kullanıcı hareket ettikçe büyüyen animasyonlu evcil hayvan.',
+      en: 'An animated pet that is fed by steps and grows as the user moves.',
+    },
+  },
+];
 
 const AndroidPage = () => {
   const { isTurkish } = useLanguage();
-  const t = (value) => pick(value, isTurkish);
-
   const projects = projectsByCategory('Android');
-
-  const features = [
-    {
-      icon: <HiTrendingUp className="h-5 w-5" aria-hidden="true" />,
-      title: { tr: 'Adım takibi', en: 'Step tracking' },
-      desc: {
-        tr: 'Günlük yürüyüşünü ve attığın adımları oyun içinde canlı bir ilerlemeye dönüştürür.',
-        en: 'Turns your daily walking into visible progress inside the app.',
-      },
-    },
-    {
-      icon: <HiBeaker className="h-5 w-5" aria-hidden="true" />,
-      title: { tr: 'Su takibi', en: 'Water tracking' },
-      desc: {
-        tr: 'Su içme alışkanlığını sevimli evcil hayvanının bakım döngüsüyle birleştirir.',
-        en: 'Water intake becomes part of the pet care loop, inside the same daily routine.',
-      },
-    },
-    {
-      icon: <HiHeart className="h-5 w-5" aria-hidden="true" />,
-      title: { tr: 'Piksel pet', en: 'Pixel pet' },
-      desc: {
-        tr: 'Sen hareket ettikçe neşelenen, adımlarınla beslenen ve büyüyen piksel evcil hayvan.',
-        en: 'An animated pet built from the supplied sprite; the game loop moves forward as you move.',
-      },
-    },
-  ];
 
   return (
     <SpecialtyPageLayout
       routePath="/android"
-      eyebrow={isTurkish ? 'Android geliştirme' : 'Android development'}
-      eyebrowIcon={<HiDeviceMobile className="h-4 w-4" />}
-      title={isTurkish ? 'WalkKittie ile günlük takip' : 'Daily tracking with WalkKittie'}
+      kicker="~/android"
+      title={isTurkish ? 'Android geliştirme' : 'Android development'}
       subtitle={
         isTurkish
-          ? 'Kotlin ve Jetpack Compose ile native olarak geliştirdiğim WalkKittie, adım ve su takibini piksel pet bakımıyla birleştiriyor.'
-          : 'WalkKittie, built natively with Kotlin and Jetpack Compose, pairs step and water tracking with pixel-pet care.'
+          ? 'Kotlin ve Jetpack Compose ile native uygulama geliştiriyorum. WalkKittie, Google Play’de yayında.'
+          : 'I build native apps with Kotlin and Jetpack Compose. WalkKittie is live on Google Play.'
       }
     >
-      <div className="space-y-20 sm:space-y-24">
+      <div className="space-y-6">
         {projects.map((project, index) => (
-          <ProjectShowcase key={project.id} project={project} index={index} />
+          <ProjectShowcase key={project.id} project={project} eager={index === 0} />
         ))}
       </div>
 
-      <section aria-labelledby="android-features-heading" className="mt-20 sm:mt-24">
-        <Reveal className="mb-8 max-w-2xl sm:mb-10">
-          <p className="eyebrow mb-3 text-accent">{isTurkish ? 'Ürün' : 'Product'}</p>
-          <h2 id="android-features-heading" className="text-h2 text-fg">
-            {isTurkish ? 'Üç temel akış' : 'Three core loops'}
-          </h2>
-          <p className="mt-3 text-body text-muted">
-            {isTurkish
-              ? 'Uygulama adım takibi, su tüketimi ve piksel pet bakımını tek bir günlük rutinde birleştiriyor. Amaç, sağlık takibini soğuk bir sayaç olmaktan çıkarıp motive edici bir alışkanlığa dönüştürmek.'
-              : 'The app joins step tracking, water intake and pixel-pet care in one daily routine. The goal is to turn health tracking from a cold counter into a habit that feels motivating.'}
-          </p>
-        </Reveal>
-
-        <div className="grid gap-4 sm:grid-cols-3">
-          {features.map((feature, index) => (
-            <Reveal key={feature.title.en} delay={index * 0.06} className="h-full">
-              <div className="card feature-tile h-full p-6">
-                <span className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent/10 text-accent">
-                  {feature.icon}
-                </span>
-                <h3 className="mb-2 text-h4 text-fg">{t(feature.title)}</h3>
-                <p className="text-body-sm text-muted">{t(feature.desc)}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <section aria-labelledby="android-stats-heading" className="mt-20 sm:mt-24">
-        <Reveal className="mb-8 sm:mb-10">
-          <h2 id="android-stats-heading" className="text-h2 text-fg">
-            {isTurkish ? 'Bir bakışta' : 'At a glance'}
-          </h2>
-        </Reveal>
-        <StatsStrip isTurkish={isTurkish} />
-      </section>
+      <DetailSection
+        id="android-features"
+        title={isTurkish ? 'WalkKittie nasıl çalışıyor?' : 'How WalkKittie works'}
+        lead={
+          isTurkish
+            ? 'Üç akış tek bir günlük rutinde birleşiyor.'
+            : 'Three loops come together in one daily routine.'
+        }
+      >
+        <InfoGrid items={CORE_LOOPS} />
+      </DetailSection>
     </SpecialtyPageLayout>
   );
 };

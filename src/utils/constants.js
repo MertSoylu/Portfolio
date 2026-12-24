@@ -135,6 +135,14 @@ export const SKILLS_DESCRIPTIONS = {
   },
 };
 
+// Uzmanlık sayfaları arasındaki gezinme (iç sayfaların üstü ve 404).
+export const SPECIALTIES = [
+  { to: '/web', label: 'Web' },
+  { to: '/android', label: 'Android' },
+  { to: '/cybersecurity', label: { tr: 'Siber güvenlik', en: 'Cybersecurity' } },
+  { to: '/data-science', label: { tr: 'Veri bilimi', en: 'Data science' } },
+];
+
 export const CERTIFICATES = [
   {
     id: 'intro-cybersecurity',
@@ -168,11 +176,11 @@ export const SEO_META = {
   '/web': {
     tr: {
       title: 'Web Geliştirme | Mert Soylu',
-      description: 'React, Tailwind CSS ve Vite ile yapılan hızlı, erişilebilir web projeleri.',
+      description: 'JavaScript ve Next.js ile geliştirilen, yayında olan web projeleri.',
     },
     en: {
       title: 'Web Development | Mert Soylu',
-      description: 'Fast, accessible web projects built with React, Tailwind CSS, and Vite.',
+      description: 'Live web projects built with JavaScript and Next.js.',
     },
     canonical: `${SITE_URL}/web`,
     ogImage: DEFAULT_OG_IMAGE,
@@ -180,11 +188,12 @@ export const SEO_META = {
   '/android': {
     tr: {
       title: 'Android Geliştirme | Mert Soylu',
-      description: 'Kotlin ve temiz mimari ile yapılan Android uygulamaları.',
+      description:
+        'Kotlin ve Jetpack Compose ile geliştirilen, Google Play’de yayında olan Android uygulaması.',
     },
     en: {
       title: 'Android Development | Mert Soylu',
-      description: 'Android apps built with Kotlin and clean architecture.',
+      description: 'An Android app built with Kotlin and Jetpack Compose, live on Google Play.',
     },
     canonical: `${SITE_URL}/android`,
     ogImage: DEFAULT_OG_IMAGE,
@@ -192,23 +201,23 @@ export const SEO_META = {
   '/cybersecurity': {
     tr: {
       title: 'Siber Güvenlik | Mert Soylu',
-      description: 'Güvenli kod yazma, ağ güvenliği ve savunma odaklı çalışmalar.',
+      description: 'Rust ile yazılmış web güvenlik tarayıcısı msscan ve web güvenliği çalışmaları.',
     },
     en: {
       title: 'Cybersecurity | Mert Soylu',
-      description: 'Secure coding, network security, and defense-oriented projects.',
+      description: 'msscan, a web security scanner written in Rust, and web security work.',
     },
     canonical: `${SITE_URL}/cybersecurity`,
     ogImage: DEFAULT_OG_IMAGE,
   },
   '/data-science': {
     tr: {
-      title: 'AI & Veri Bilimi | Mert Soylu',
-      description: 'Yapay zeka, derin öğrenme ve veri bilimi öğrenme yolculuğu.',
+      title: 'Veri Bilimi | Mert Soylu',
+      description: 'Veri analizi, makine öğrenmesi ve derin öğrenmede nerede olduğum ve sıradaki çalışmalar.',
     },
     en: {
-      title: 'AI & Data Science | Mert Soylu',
-      description: 'AI, deep learning, and data science learning journey.',
+      title: 'Data Science | Mert Soylu',
+      description: 'Where I am in data analysis, machine learning and deep learning, and what comes next.',
     },
     canonical: `${SITE_URL}/data-science`,
     ogImage: DEFAULT_OG_IMAGE,
@@ -219,8 +228,8 @@ export const SEO_META = {
       return [
         route,
         {
-          tr: { title: `${project.title} Case Study | Mert Soylu`, description: project.summary.tr },
-          en: { title: `${project.title} Case Study | Mert Soylu`, description: project.summary.en },
+          tr: { title: `${project.title} proje detayı | Mert Soylu`, description: project.summary.tr },
+          en: { title: `${project.title} project details | Mert Soylu`, description: project.summary.en },
           canonical: `${SITE_URL}${route}`,
           ogImage: DEFAULT_OG_IMAGE,
         },
