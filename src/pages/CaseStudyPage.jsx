@@ -18,6 +18,7 @@ import Reveal from '../components/ui/Reveal';
 import { ProjectPreview } from '../components/ui/DevicePreview';
 import { ProjectActions } from '../components/project/ProjectShowcase';
 import NotFoundPage from './NotFoundPage';
+import ProjectStatus from '../components/project/ProjectStatus';
 
 // Sayfadaki sabit arayüz metinleri. İçerik metinleri (sorun, çözüm, özellikler...) caseStudies.js'ten gelir.
 const COPY = {
@@ -218,7 +219,9 @@ const CaseStudyPage = () => {
           <div className="min-w-0">
             <Reveal as="div" className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
               <span className="eyebrow text-accent">{`${category} · ${t(UI_COPY.caseStudy)}`}</span>
-              <span className={STATUS_CHIP}>{t(project.status)}</span>
+              <span className={STATUS_CHIP}>
+                <ProjectStatus project={project} />
+              </span>
             </Reveal>
             <Reveal as="h1" delay={0.05} className="text-h1 text-fg">
               {project.title}

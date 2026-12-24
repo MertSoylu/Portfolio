@@ -7,6 +7,8 @@ const CACHE_KEY = 'github_repos_cache';
 const CACHE_TTL = 15 * 60 * 1000; // 15 minutes — shorter for fresher data
 const RATE_LIMIT_KEY = 'github_api_rate_limit';
 const README_CACHE_PREFIX = 'github_readme_cache';
+const RELEASE_CACHE_PREFIX = 'github_release_cache';
+const RELEASE_CACHE_TTL = 60 * 60 * 1000;
 const README_NOT_FOUND_SENTINEL = '__README_NOT_FOUND__';
 const MAX_REQUESTS_PER_MINUTE = 10;
 const RATE_LIMIT_WINDOW_MS = 60 * 1000;
@@ -15,6 +17,7 @@ let reposInFlightRequest = null;
 let reposMemoryCacheTimestamp = 0;
 const readmeMemoryCache = new Map();
 const readmeInFlightRequests = new Map();
+const releaseRequests = new Map();
 
 const defaultHeaders = {
   Accept: 'application/vnd.github.v3+json',
@@ -546,4 +549,53 @@ export const fetchGitHubUser = async () => {
     console.error('Error fetching GitHub user profile:', error);
     throw new Error(getGitHubErrorMessage(error));
   }
+};
+
+// Son release, ziyaretler arasında da saklanır: istek başarısız olursa eldeki sürüm gösterilir.
+const readReleaseCache = (key) => {
+  try {
+    const cached = JSON.parse(localStorage.getItem(key));
+    return cached?.version ? cached : null;
+  } catch {
+    return null;
+  }
+};
+
+const requestLatestReleaseVersion = async (repo) => {
+  const key = `${RELEASE_CACHE_PREFIX}_${repo.toLowerCase()}`;
+  const cached = readReleaseCache(key);
+  if (cached && Date.now() - cached.timestamp <= RELEASE_CACHE_TTL) return cached.version;
+
+  try {
+    reserveRateLimitSlot();
+    const { data } = await apiFetch(`/repos/${GITHUB_USERNAME}/${repo}/releases/latest`);
+    const version = /^v?(\d+\.\d+\.\d+\S*)$/.exec(data?.tag_name || '')?.[1];
+    if (!version) return cached?.version ?? null;
+
+    try {
+      localStorage.setItem(key, JSON.stringify({ version, timestamp: Date.now() }));
+    } catch {
+      /* ignore */
+    }
+    return version;
+  } catch (error) {
+    applyServerRateLimitCooldown(error);
+    return cached?.version ?? null;
+  }
+};
+
+/**
+ * Latest published release version of one of the user's repos, without the leading "v".
+ * Never rejects: falls back to the last known version, or null.
+ */
+export const fetchLatestReleaseVersion = (repo) => {
+  if (!releaseRequests.has(repo)) {
+    const request = requestLatestReleaseVersion(repo).then((version) => {
+      // Sonuç yoksa bir sonraki görüntülemede yeniden denensin.
+      if (!version) releaseRequests.delete(repo);
+      return version;
+    });
+    releaseRequests.set(repo, request);
+  }
+  return releaseRequests.get(repo);
 };

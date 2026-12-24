@@ -11,6 +11,7 @@ import { CATEGORY_LABELS, PROJECTS, UI_COPY, caseStudyPath, pick } from '../data
 import SectionHeader from './home/SectionHeader';
 import Reveal from './ui/Reveal';
 import { TerminalPreview } from './ui/DevicePreview';
+import ProjectStatus from './project/ProjectStatus';
 
 const chipClass = 'tech-tag';
 const categories = [...new Set(PROJECTS.map((project) => project.category))];
@@ -208,7 +209,7 @@ const ProjectCard = ({ project, isTurkish, index }) => (
             </Link>
           </h3>
           <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.12em] text-accent">
-            {pick(project.status, isTurkish)}
+            <ProjectStatus project={project} />
           </span>
         </div>
         <p className="line-clamp-3 text-sm leading-relaxed text-muted">{pick(project.summary, isTurkish)}</p>
@@ -247,7 +248,7 @@ const FeaturedProject = ({ project, isTurkish }) => (
             {isTurkish ? 'Öne çıkan' : 'Featured'}
           </span>
           <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
-            {pick(CATEGORY_LABELS[project.category], isTurkish)} · {pick(project.status, isTurkish)}
+            {pick(CATEGORY_LABELS[project.category], isTurkish)} · <ProjectStatus project={project} />
           </span>
         </div>
 
