@@ -32,7 +32,8 @@ const SHOTS = [
     src: '/previews/walkkittie.webp',
     width: 414,
     height: 851,
-    label: { tr: 'WalkKittie · Android', en: 'WalkKittie · Android' },
+    label: { tr: 'Android', en: 'Android' },
+    alt: 'WalkKittie · Android',
   },
 ];
 
@@ -88,7 +89,7 @@ export default function Hero() {
                 sizes={shot.sizes}
                 width={shot.width}
                 height={shot.height}
-                alt={pick(shot.label, tr)}
+                alt={shot.alt || pick(shot.label, tr)}
                 decoding="async"
                 // React 18 bu özniteliği yalnızca küçük harfle DOM'a aktarıyor.
                 // eslint-disable-next-line react/no-unknown-property
