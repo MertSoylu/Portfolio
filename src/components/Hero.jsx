@@ -90,6 +90,8 @@ export default function Hero() {
                 height={shot.height}
                 alt={pick(shot.label, tr)}
                 decoding="async"
+                // React 18 bu özniteliği yalnızca küçük harfle DOM'a aktarıyor.
+                // eslint-disable-next-line react/no-unknown-property
                 fetchpriority={shot.eager ? 'high' : 'auto'}
               />
               <span aria-hidden="true">{pick(shot.label, tr)}</span>
