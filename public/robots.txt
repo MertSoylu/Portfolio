@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mertsoylu.dev/sitemap.xml
+Sitemap: https://www.mertsoylu.dev/sitemap.xml

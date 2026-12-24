@@ -50,7 +50,7 @@ describe('SEO_META', () => {
 
   it('every case study canonical matches its own route', () => {
     CASE_STUDY_ROUTES.forEach((route) => {
-      expect(SEO_META[route].canonical).toBe(`https://mertsoylu.dev${route}`);
+      expect(SEO_META[route].canonical).toBe(`https://www.mertsoylu.dev${route}`);
     });
   });
 
@@ -67,6 +67,14 @@ describe('SEO_META', () => {
       .filter((meta) => !meta.robots)
       .map((meta) => meta.canonical);
     expect(listed.sort()).toEqual(indexable.sort());
+  });
+
+  it('index.html and robots.txt use the same host as the canonical URLs', () => {
+    const { origin } = new URL(SEO_META['/'].canonical);
+    ['index.html', 'public/robots.txt'].forEach((file) => {
+      const hosts = readFileSync(file, 'utf8').match(/https:\/\/(www\.)?mertsoylu\.dev/g);
+      expect([...new Set(hosts)], file).toEqual([origin]);
+    });
   });
 });
 

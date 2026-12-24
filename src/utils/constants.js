@@ -154,7 +154,8 @@ export const CERTIFICATES = [
   },
 ];
 
-const SITE_URL = 'https://mertsoylu.dev';
+// Vercel çıplak alan adını www'ye yönlendiriyor; canonical yönlenmeyen adres olmalı.
+const SITE_URL = 'https://www.mertsoylu.dev';
 export const FOREST_SITE_URL = 'https://orman.mertsoylu.dev';
 const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
 
