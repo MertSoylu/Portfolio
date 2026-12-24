@@ -80,6 +80,8 @@ export default defineConfig(({ mode }) => ({
           if (/[\\/]node_modules[\\/]ogl[\\/]/.test(id)) return 'vendor-ogl';
           if (/[\\/]node_modules[\\/](three|@react-three)[\\/]/.test(id)) return 'vendor-three';
           if (/[\\/]node_modules[\\/]@vercel[\\/]/.test(id)) return 'vendor-vercel';
+          // Girişte yüklenen vendor-common'a karışmamalı (bkz. Contact.jsx, loadEmailjs).
+          if (/[\\/]node_modules[\\/]@emailjs[\\/]/.test(id)) return 'vendor-emailjs';
           if (
             /[\\/]node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler|@remix-run|use-sync-external-store)[\\/]/.test(
               id,
