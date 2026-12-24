@@ -64,7 +64,8 @@ const HomePage = () => (
   <>
     <PageMeta route="/" />
     <Hero />
-    <Suspense fallback={null}>
+    {/* Bölümler yüklenene kadar yer ayır; yoksa footer önce görünüp aşağı itiliyor (CLS). */}
+    <Suspense fallback={<div className="min-h-screen" />}>
       <Projects />
       <SectionDivider />
       <About />
