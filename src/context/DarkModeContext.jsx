@@ -27,6 +27,9 @@ export const DarkModeProvider = ({ children }) => {
     } else {
       root.classList.remove('dark');
     }
+    // Tarayıcı çubuğu işletim sisteminin değil, sitenin seçili temasını izler.
+    const canvas = getComputedStyle(root).getPropertyValue('--canvas').trim();
+    if (canvas) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', `rgb(${canvas})`);
     local.set('darkMode', JSON.stringify(isDark));
   }, [isDark]);
 

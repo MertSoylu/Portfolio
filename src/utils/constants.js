@@ -247,5 +247,7 @@ export const SEO_META = {
     },
     canonical: `${SITE_URL}/404`,
     ogImage: DEFAULT_OG_IMAGE,
+    // Sunucu bilinmeyen adreslere de 200 döndürür; arama motoruna "dizine ekleme" demek gerekir.
+    robots: 'noindex',
   },
 };

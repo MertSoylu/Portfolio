@@ -28,17 +28,20 @@
   --accent-soft: 246 221 208;
 }
 
-html.dark {
-  color-scheme: dark;
-  --canvas: 9 9 10;
-  --surface: 18 18 20;
-  --surface-2: 27 27 29;
-  --fg: 248 248 248;
-  --muted: 165 165 172;
-  --line: 248 248 248;
-  --accent: 255 103 28;
-  --accent-strong: 255 144 74;
-  --accent-soft: 58 36 26;
+/* Kâğıda her zaman açık palet basılır; koyu temanın açık renkli yazısı beyazda okunmuyor. */
+@media screen {
+  html.dark {
+    color-scheme: dark;
+    --canvas: 9 9 10;
+    --surface: 18 18 20;
+    --surface-2: 27 27 29;
+    --fg: 248 248 248;
+    --muted: 165 165 172;
+    --line: 248 248 248;
+    --accent: 255 103 28;
+    --accent-strong: 255 144 74;
+    --accent-soft: 58 36 26;
+  }
 }
 
 @layer base {
@@ -401,8 +404,10 @@ html.dark {
     color: #111111 !important;
   }
 
+  /* Yalnızca site başlığı; sayfaların kendi <header>'ında başlık metni var. */
+  .portfolio-shell > header,
+  .portfolio-shell::before,
   nav,
-  header,
   footer,
   [role='dialog'],
   canvas,
@@ -425,6 +430,11 @@ html.dark {
   a[href^='http']::after {
     content: ' (' attr(href) ')';
     font-size: 90%;
+  }
+
+  /* Üst üste duran görseller sayfa sınırında bölünüp alttaki metni örtmesin. */
+  .shots {
+    break-inside: avoid;
   }
 
   @page {
