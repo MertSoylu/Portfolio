@@ -1,13 +1,14 @@
-import React, { useEffect, useState, lazy, Suspense } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { useEffect, useLayoutEffect, useRef, useState, lazy, Suspense } from 'react';
+import { Routes, Route, useLocation, useNavigationType } from 'react-router-dom';
 import { DarkModeProvider, useDarkMode } from './context/DarkModeContext';
-import { LanguageProvider } from './context/LanguageContext';
+import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Footer from './components/Footer';
 import LoadingSpinner from './components/LoadingSpinner';
 import ErrorBoundary from './components/ErrorBoundary';
 import PageMeta from './components/PageMeta';
+import { session } from './utils/storage';
 import './portfolio.css';
 import { Toaster } from 'react-hot-toast';
 
@@ -15,18 +16,13 @@ const lazyWithRetry = (importer, cacheKey) =>
   lazy(async () => {
     try {
       const module = await importer();
-      if (typeof window !== 'undefined') {
-        window.sessionStorage.removeItem(cacheKey);
-      }
+      session.remove(cacheKey);
       return module;
     } catch (error) {
-      if (typeof window !== 'undefined') {
-        const hasRetried = window.sessionStorage.getItem(cacheKey) === '1';
-        if (!hasRetried) {
-          window.sessionStorage.setItem(cacheKey, '1');
-          window.location.reload();
-          return { default: () => null };
-        }
+      // İşaret yazılamıyorsa yenilemeyiz; her açılışta yeniden yenileyip döngüye girerdi.
+      if (session.get(cacheKey) !== '1' && session.set(cacheKey, '1')) {
+        window.location.reload();
+        return { default: () => null };
       }
       throw error;
     }
@@ -88,60 +84,82 @@ const getHashTargetId = (hash) => {
   }
 };
 
-const scrollToHashTarget = (hash, behavior = 'smooth', attempts = 10) => {
-  const targetId = getHashTargetId(hash);
-  if (!targetId) return undefined;
-
-  let frameId = 0;
-  let timeoutId = 0;
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const scrollBehavior = prefersReducedMotion ? 'auto' : behavior;
-
-  const run = (remaining) => {
+/**
+ * Bölüme kaydırır. Bölümün kodu henüz inmediyse sayfaya eklenmesini bekler; ziyaretçi bu arada
+ * kendisi kaydırmaya başlarsa vazgeçer. Beklemeyi iptal eden fonksiyonu döner.
+ */
+const scrollToHashTarget = (targetId, behavior) => {
+  const scrollIfPresent = () => {
     const target = document.getElementById(targetId);
-    if (target) {
-      target.scrollIntoView({ behavior: scrollBehavior, block: 'start' });
-      return;
-    }
-
-    if (remaining <= 0) return;
-    timeoutId = window.setTimeout(() => {
-      frameId = window.requestAnimationFrame(() => run(remaining - 1));
-    }, 70);
+    target?.scrollIntoView({ behavior, block: 'start' });
+    return Boolean(target);
   };
+  if (scrollIfPresent()) return undefined;
 
-  frameId = window.requestAnimationFrame(() => run(attempts));
-
-  return () => {
-    window.cancelAnimationFrame(frameId);
-    window.clearTimeout(timeoutId);
+  const userEvents = ['wheel', 'touchmove', 'keydown'];
+  const observer = new MutationObserver(() => {
+    if (scrollIfPresent()) stop();
+  });
+  const stop = () => {
+    observer.disconnect();
+    userEvents.forEach((type) => window.removeEventListener(type, stop));
   };
+  observer.observe(document.body, { childList: true, subtree: true });
+  userEvents.forEach((type) => window.addEventListener(type, stop, { passive: true }));
+  return stop;
 };
 
-const ScrollToTop = () => {
-  const { pathname, hash, key: locationKey } = useLocation();
-  const isInitialMount = React.useRef(true);
+// Geri/ileri tuşu sayfayı bırakıldığı yerde açsın diye: geçmiş kaydı → kaydırma konumu.
+// Bellekte durur; sayfa yenilenince site yine en üstten açılır (bkz. main.jsx).
+const scrollPositions = new Map();
 
-  useEffect(() => {
-    const isFirstRender = isInitialMount.current;
-    isInitialMount.current = false;
+const ScrollManager = () => {
+  const { pathname, hash, key } = useLocation();
+  const navigationType = useNavigationType();
+  const previousPathname = useRef(null);
 
-    if (hash) {
-      return scrollToHashTarget(hash, isFirstRender ? 'auto' : 'smooth', isFirstRender ? 16 : 10);
+  useLayoutEffect(() => {
+    const samePage = previousPathname.current === pathname;
+    previousPathname.current = pathname;
+
+    // Düz <a href="#..."> tıklaması da POP + "default" gelir; geri tuşundan ayırt edilemediği
+    // için o kayıtlarda konum tutulmaz, bölüme gidilir.
+    const entry = key === 'default' && hash ? null : key;
+    const saved = navigationType === 'POP' ? scrollPositions.get(entry) : undefined;
+    const savePosition = () => scrollPositions.set(entry, window.scrollY);
+    if (entry) window.addEventListener('scroll', savePosition, { passive: true });
+
+    const targetId = getHashTargetId(hash);
+    let cancelScroll;
+    if (saved !== undefined) {
+      window.scrollTo({ top: saved, behavior: 'instant' });
+    } else if (targetId) {
+      const smooth = samePage && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!samePage) {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        // Sayfa giriş animasyonu sürerken ölçülen bölüm konumu 14px şaşar; animasyonu bitir.
+        document
+          .querySelector('.page-enter')
+          ?.getAnimations()
+          .forEach((animation) => animation.finish());
+      }
+      cancelScroll = scrollToHashTarget(targetId, smooth ? 'smooth' : 'instant');
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
-    if (isFirstRender) {
-      window.scrollTo(0, 0);
-      return;
-    }
+    return () => {
+      window.removeEventListener('scroll', savePosition);
+      cancelScroll?.();
+    };
+  }, [pathname, hash, key, navigationType]);
 
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [pathname, hash, locationKey]);
   return null;
 };
 
 const AppContent = () => {
   const { isDark } = useDarkMode();
+  const { isTurkish } = useLanguage();
   const location = useLocation();
 
   return (
@@ -150,10 +168,10 @@ const AppContent = () => {
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[9999] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-white focus:shadow-lift"
       >
-        Skip to main content
+        {isTurkish ? 'Ana içeriğe geç' : 'Skip to main content'}
       </a>
       <Navbar />
-      <ScrollToTop />
+      <ScrollManager />
       <main id="main">
         <div key={location.pathname} className="page-enter">
           <Routes location={location}>
