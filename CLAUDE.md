@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-React 18 SPA portfolio. React Router v6, Tailwind CSS v3, Framer Motion v10. `@` → `src/`.
+React 18 SPA portfolio. React Router v6, Tailwind CSS v3. `@` → `src/`.
 
 ## Commands
 
@@ -27,14 +27,15 @@ Pre-commit: husky + lint-staged runs eslint --fix + prettier on staged. commitli
 
 **Routing**: Lazy pages via `lazyWithRetry()` — catches chunk load failures, does one-time sessionStorage-guarded page reload. `HomePage` (`/`) = `Hero` + lazy `About`/`Certificates`/`Projects`/`Contact` stacked with `SectionDivider`. Other routes live in the `LAZY_ROUTES` table in `src/App.jsx`: `/web`, `/android`, `/cybersecurity`, `/data-science`, `/case-study/:id`, `*`.
 
-**Per-route transitions**: `src/App.jsx` — `<PageTransition>` motion wrapper with fade+slide. Collapses to plain opacity fade when `prefersReducedMotion`. No ROUTE_DIRECTIONS/ROUTE_OVERLAYS/ROUTE_PARTICLES (removed in ReactBits migration).
+**Inner pages**: `/web`, `/android`, `/cybersecurity`, `/data-science` share `SpecialtyPageLayout` + `DetailSection`; lists use `InfoGrid` / `NumberedList`; every inner page ends with `InternshipCta`. Same language as the home page: mono `~/kicker`, title with accent dot, hairlines instead of nested cards. The route fallback (`LoadingSpinner`) must fill the screen, otherwise the footer shifts (CLS).
 
 **Homepage sections** (order): Hero (real product screenshots + facts strip) → Projects (featured wide card + 3-col grid) → About (education, skills, area links) → OpenSource (contribution chart + repo list) → Certificates → Contact. Facts, education and skills in `src/utils/constants.js` come from the CV (`public/cv.pdf`).
 
-**Motion**: CSS only. `Reveal` and `.page-enter` move content but never hide it (see `index.css`). Framer Motion is only imported by the data science route; keep it out of the initial bundle.
+**Motion**: CSS only. `Reveal` and `.page-enter` move content but never hide it (see `index.css`). No route imports Framer Motion; only unused components in `src/components/ui/` still reference it, so it is not in the build.
 
-## Projects & case studies
+## Projects & project details
 
+- UI name is **“Proje detayı” / “Project details”** (`UI_COPY.projectDetails`), never “vaka incelemesi” / “case study”. The route stays `/case-study/:id` so existing links keep working.
 - `src/data/projects.js` — single source for every project: card data, links, `preview` (`browser` | `phone` | `window` | `terminal`), `featured` flag. Feeds home Projects, `/web`, case study nav, SEO_META and tests. Bilingual fields are `{ tr, en }`, read via `pick(value, isTurkish)`.
 - `src/data/caseStudies.js` — detail text keyed by project id (facts, problem/solution, decisions, optional `features`, `gallery`, `video`). Only imported by the case study chunk.
 - `src/pages/CaseStudyPage.jsx` — one generic page for `/case-study/:id`; unknown id renders `NotFoundPage`.

@@ -22,7 +22,7 @@ const ProjectStatus = ({ project }) => {
   }, [releaseRepo]);
 
   const label = pick(project.status, isTurkish);
-  // Vaka sayfaları arasında geçerken önceki projenin sürümü görünmesin.
+  // Proje detayları arasında geçerken önceki projenin sürümü görünmesin.
   return release && release.repo === releaseRepo ? `${label} · v${release.version}` : label;
 };
 

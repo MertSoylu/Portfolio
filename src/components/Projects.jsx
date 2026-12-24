@@ -16,7 +16,7 @@ const CardLinks = ({ project, isTurkish }) => (
   <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-line/10 pt-4">
     <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
       <HiBookOpen className="h-3.5 w-3.5" />
-      {pick(UI_COPY.caseStudy, isTurkish)}
+      {pick(UI_COPY.projectDetails, isTurkish)}
     </span>
     {(project.liveUrl || project.githubUrl) && (
       <a
@@ -57,14 +57,14 @@ const CardThumb = ({ project, isTurkish }) => {
   );
 };
 
-// Kartın tamamı case study'ye gider (başlıktaki linkin ::after'ı kartı kaplar);
+// Kartın tamamı proje detayına gider (başlıktaki linkin ::after'ı kartı kaplar);
 // harici link z-10 ile bunun üstünde kalır.
 const ProjectCard = ({ project, isTurkish, index }) => (
   <Reveal delay={(index % 3) * 0.06} className="h-full">
     <article className="card card-hover group relative flex h-full flex-col overflow-hidden">
       <div className="relative m-3 mb-0 aspect-[16/10] overflow-hidden rounded-xl bg-surface2">
         <CardThumb project={project} isTurkish={isTurkish} />
-        <span className="absolute bottom-3 left-3 rounded-md bg-canvas/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-fg backdrop-blur-sm">
+        <span className="absolute bottom-3 left-3 rounded-md bg-canvas/95 px-2.5 py-1 text-xs font-semibold text-fg backdrop-blur-sm">
           {pick(CATEGORY_LABELS[project.category], isTurkish)}
         </span>
       </div>
@@ -79,7 +79,7 @@ const ProjectCard = ({ project, isTurkish, index }) => (
               {project.title}
             </Link>
           </h3>
-          <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.12em] text-accent">
+          <span className="shrink-0 text-xs font-semibold text-accent">
             <ProjectStatus project={project} />
           </span>
         </div>
@@ -114,11 +114,11 @@ const FeaturedProject = ({ project, isTurkish }) => (
 
       <div className="flex flex-col p-5 sm:p-7 lg:p-8">
         <div className="mb-3 flex flex-wrap items-center gap-2 sm:mb-4">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-accent">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-1 text-xs font-semibold text-accent">
             <HiSparkles className="h-3 w-3" />
             {isTurkish ? 'Öne çıkan' : 'Featured'}
           </span>
-          <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
+          <span className="text-xs font-semibold text-muted">
             {pick(CATEGORY_LABELS[project.category], isTurkish)} · <ProjectStatus project={project} />
           </span>
         </div>
@@ -132,9 +132,7 @@ const FeaturedProject = ({ project, isTurkish }) => (
           <dl className="mt-4 grid grid-cols-3 gap-3 border-y border-line/10 py-3 sm:mt-5 sm:py-4">
             {project.highlights.map((item) => (
               <div key={item.value} className="flex flex-col">
-                <dt className="order-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
-                  {pick(item.label, isTurkish)}
-                </dt>
+                <dt className="order-2 text-xs font-medium text-muted">{pick(item.label, isTurkish)}</dt>
                 <dd className="order-1 font-display text-lg font-semibold text-fg sm:text-xl lg:text-2xl">
                   {item.value}
                 </dd>
@@ -154,7 +152,7 @@ const FeaturedProject = ({ project, isTurkish }) => (
         <div className="mt-auto flex flex-wrap gap-2.5 pt-5 sm:gap-3 sm:pt-6">
           <Link to={caseStudyPath(project.id)} className="btn-primary px-4 py-2 text-sm">
             <HiBookOpen className="h-4 w-4" />
-            {pick(UI_COPY.caseStudy, isTurkish)}
+            {pick(UI_COPY.projectDetails, isTurkish)}
           </Link>
           {project.liveUrl && (
             <a
@@ -198,8 +196,8 @@ const Projects = () => {
         title={isTurkish ? 'Projeler' : 'Projects'}
         lead={
           isTurkish
-            ? 'Her kartta sorunu, çözümü ve teknik kararları anlatan bir vaka incelemesi var.'
-            : 'Every card opens a case study: the problem, the solution and the technical decisions.'
+            ? 'Sorunu, çözümü ve teknik kararları proje detaylarında anlattım.'
+            : 'The project details explain the problem, the solution and the technical decisions.'
         }
         aside={
           <div

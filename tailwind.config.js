@@ -134,6 +134,10 @@ export default {
           900: '#1c1815',
         },
       },
+      /* v3 ölçeğinde 12 yok; eklenmezse `border-line/12` hiç CSS üretmez ve kenarlık beyaz kalır. */
+      opacity: {
+        12: '0.12',
+      },
       borderRadius: {
         '4xl': '2rem',
       },

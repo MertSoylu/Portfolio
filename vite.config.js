@@ -71,6 +71,8 @@ export default defineConfig(({ mode }) => ({
     sourcemap: false,
     rollupOptions: {
       output: {
+        // İç sayfaların paylaştığı birkaç yüz baytlık parçaları birleştirir (daha az istek).
+        experimentalMinChunkSize: 8_000,
         manualChunks: (id) => {
           if (!id.includes('node_modules')) return;
           if (/[\\/]node_modules[\\/]react-icons[\\/]/.test(id)) return 'vendor-icons';

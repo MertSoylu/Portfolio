@@ -26,6 +26,29 @@ test.describe('Portfolio smoke', () => {
     }
   });
 
+  test('inner pages end with the internship contact line', async ({ page }) => {
+    for (const route of ['/web', '/data-science', '/case-study/harita']) {
+      await page.goto(route);
+      const cta = page.getByRole('complementary', { name: /^(Staj|Internship)$/ });
+      await expect(cta.getByRole('link').first()).toHaveAttribute('href', '/#contact');
+    }
+  });
+
+  test('footer is not visible while an inner page loads', async ({ page }) => {
+    // Sayfa parçasını beklet: yükleme ekranı ekranı doldurmazsa footer görünüp aşağı itilir (CLS).
+    let release;
+    const held = new Promise((resolve) => (release = resolve));
+    await page.route(/\/assets\/(?!index-|vendor-).*\.js/, async (route) => {
+      await held;
+      await route.continue();
+    });
+    await page.goto('/web', { waitUntil: 'commit' });
+    await expect(page.locator('main [role="status"]')).toBeVisible();
+    await expect(page.locator('footer')).not.toBeInViewport();
+    release();
+    await expect(page.locator('h1')).toBeVisible();
+  });
+
   test('404 page renders quick links', async ({ page }) => {
     await page.goto('/this-route-does-not-exist');
     await expect(page.getByRole('main').getByRole('link', { name: /web/i })).toBeVisible();

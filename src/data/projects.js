@@ -1,6 +1,6 @@
-// Projelerin tek kaynağı: ana sayfa kartları, uzmanlık sayfaları, case study
-// navigasyonu, SEO kayıtları ve sitemap buradan beslenir. Uzun case study metinleri
-// ayrı dosyada (caseStudies.js) durur; böylece yalnızca case study chunk'ına girer.
+// Projelerin tek kaynağı: ana sayfa kartları, uzmanlık sayfaları, proje detayı
+// navigasyonu, SEO kayıtları ve sitemap buradan beslenir. Uzun detay metinleri
+// ayrı dosyada (caseStudies.js) durur; böylece yalnızca o sayfanın chunk'ına girer.
 //
 // Çift dilli alanlar { tr, en } nesnesidir; `pick(value, isTurkish)` ile okunur.
 
@@ -32,7 +32,11 @@ export const PROJECTS = [
     liveUrl: 'https://noble.mertsoylu.dev',
     githubUrl: 'https://github.com/MertSoylu/noble',
     // Görsel pencere çerçevesini zaten içeriyor; tarayıcı çerçevesine sarılmaz.
-    preview: { kind: 'window', src: '/previews/noble-live.webp' },
+    preview: {
+      kind: 'window',
+      src: '/previews/noble-live.webp',
+      srcSet: '/previews/noble-live-720.webp 720w, /previews/noble-live.webp 1200w',
+    },
     summary: {
       tr: 'Rust ile yazılmış terminal çalışma alanı: gerçek kabuklar, git projeleri, sistem sensörleri ve AI kotaları tek ekranda.',
       en: 'A Rust terminal workspace where real shells, git projects, system sensors and AI quotas share one screen.',
@@ -99,7 +103,12 @@ export const PROJECTS = [
       tr: 'Odak: Yanlış girişte akışı durdurarak skoru daha dürüst ve gerçekçi kılmak.',
       en: 'Focus: stop progress on wrong input so the score reflects real typing.',
     },
-    tags: ['JavaScript', 'WPM', { tr: 'Çok dilli', en: 'Multilingual' }, 'Leaderboard'],
+    tags: [
+      'JavaScript',
+      'WPM',
+      { tr: 'Çok dilli', en: 'Multilingual' },
+      { tr: 'Sıralama tablosu', en: 'Leaderboard' },
+    ],
   },
   {
     id: 'msscan',
@@ -175,10 +184,11 @@ export const categoryPath = (category) => CATEGORY_ROUTES[category] ?? '/#projec
 
 // Proje sayfalarında ve bileşenlerde kullanılan ortak arayüz metinleri.
 export const UI_COPY = {
-  caseStudy: { tr: 'Vaka incelemesi', en: 'Case study' },
+  projectDetails: { tr: 'Proje detayı', en: 'Project details' },
   liveSite: { tr: 'Canlı site', en: 'Live site' },
   sourceCode: { tr: 'Kaynak kodu', en: 'Source code' },
   preview: { tr: 'önizleme', en: 'preview' },
+  newTab: { tr: '(yeni sekmede açılır)', en: '(opens in a new tab)' },
   backHome: { tr: 'Ana sayfaya dön', en: 'Back to home' },
   backToProjects: { tr: 'Projelere dön', en: 'Back to projects' },
 };

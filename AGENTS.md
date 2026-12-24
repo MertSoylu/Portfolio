@@ -20,18 +20,19 @@ Pre-commit: husky + lint-staged runs eslint --fix + prettier on staged files. Co
 
 ## Architecture
 
-**Stack**: React 18 SPA, React Router v6, Tailwind CSS v3, Framer Motion. `@` → `src/`.
+**Stack**: React 18 SPA, React Router v6, Tailwind CSS v3. `@` → `src/`.
 
 **Provider stack** (`src/App.jsx`, outer→inner): `ErrorBoundary` > `MotionConfig` > `DarkModeProvider` > `LanguageProvider` > `AppContent`. `Toaster` + deferred Vercel Analytics/SpeedInsights siblings.
 
 **Routing**: Lazy pages via `lazyWithRetry()` — catches chunk load failures, does one-time sessionStorage-guarded page reload. `HomePage` (`/`) = `Hero` + lazy `About`/`Certificates`/`Projects`/`Contact` stacked with `SectionDivider`. Other routes live in the `LAZY_ROUTES` table in `src/App.jsx`: `/web`, `/android`, `/cybersecurity`, `/data-science`, `/case-study/:id`, `*`.
 
-**Per-route transitions**: `src/App.jsx` — `<PageTransition>` motion wrapper with fade+slide. Collapses to plain opacity fade when `prefersReducedMotion`. **No more** `ROUTE_DIRECTIONS`/`ROUTE_OVERLAYS`/`ROUTE_PARTICLES` objects (removed in ReactBits migration).
+**Page transitions**: CSS only (`.page-enter` in `src/index.css`).
 
 **i18n** (`src/utils/constants.js`): Turkish/English via `LanguageContext`. Add keys to both language objects.
 
-## Projects & case studies
+## Projects & project details
 
+- UI name is **“Proje detayı” / “Project details”** (`UI_COPY.projectDetails`), never “vaka incelemesi” / “case study”. The route stays `/case-study/:id` so existing links keep working.
 - `src/data/projects.js` — single source for every project: card data, links, `preview` (`browser` | `phone` | `window` | `terminal`), `featured` flag. Feeds home Projects, `/web`, case study nav, SEO_META and tests. Bilingual fields are `{ tr, en }`, read via `pick(value, isTurkish)`.
 - `src/data/caseStudies.js` — detail text keyed by project id (facts, problem/solution, decisions, optional `features`, `gallery`, `video`). Only imported by the case study chunk.
 - `src/pages/CaseStudyPage.jsx` — one generic page for `/case-study/:id`; unknown id renders `NotFoundPage`.
@@ -64,4 +65,4 @@ These are copy-pasted from [reactbits.dev](https://reactbits.dev) (not npm).
 - Changing `vercel.json` CSP requires syncing `netlify.toml` security headers.
 - Vite chunk splitting in `vite.config.js` hardcodes vendor bundles. `chunkSizeWarningLimit: 600` kB.
 - GSAP files remain bundled (`vendor-gsap` chunk) but no components currently use it.
-- Route transition edits affect only `src/App.jsx` `<PageTransition>` now.
+- Route transition edits: `.page-enter` in `src/index.css`.

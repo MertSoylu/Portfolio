@@ -54,21 +54,21 @@ class ErrorBoundary extends React.Component {
             <span className="inline-block text-7xl text-accent font-bold">!</span>
           </div>
           <h1 className="text-2xl font-bold mb-3">
-            {isTurkish ? 'Bir Şey Ters Gitti' : 'Something Went Wrong'}
+            {isTurkish ? 'Bir şey ters gitti' : 'Something went wrong'}
           </h1>
           <p className="text-muted mb-6">
             {isTurkish
-              ? 'Beklenmedik bir hata oluştu. Sayfayı yenilemeyi dene veya ana sayfaya dön.'
+              ? 'Beklenmedik bir hata oluştu. Sayfayı yenileyin ya da ana sayfaya dönün.'
               : 'An unexpected error occurred. Try refreshing the page or returning home.'}
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <button type="button" onClick={this.handleReload} className="btn-primary">
               <HiRefresh className="w-5 h-5" />
-              {isTurkish ? 'Sayfayı Yenile' : 'Reload Page'}
+              {isTurkish ? 'Sayfayı yenile' : 'Reload page'}
             </button>
             <button type="button" onClick={this.handleHome} className="btn-secondary">
               <HiHome className="w-5 h-5" />
-              {isTurkish ? 'Ana Sayfa' : 'Go Home'}
+              {isTurkish ? 'Ana sayfa' : 'Go home'}
             </button>
           </div>
         </div>

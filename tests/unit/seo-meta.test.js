@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { SEO_META } from '../../src/utils/constants';
-import { PROJECTS, caseStudyPath } from '../../src/data/projects';
+import { PROJECTS, UI_COPY, caseStudyPath } from '../../src/data/projects';
 import { CASE_STUDIES } from '../../src/data/caseStudies';
 
 const CASE_STUDY_ROUTES = PROJECTS.map((project) => caseStudyPath(project.id));
@@ -64,6 +64,14 @@ describe('project data', () => {
         expect(study[field].en, `${project.id}.${field}.en`).toBeTruthy();
       });
       expect(study.decisions.tr.length).toBe(study.decisions.en.length);
+    });
+  });
+
+  it('project pages are called "proje detayı" / "project details"', () => {
+    expect(UI_COPY.projectDetails).toEqual({ tr: 'Proje detayı', en: 'Project details' });
+    CASE_STUDY_ROUTES.forEach((route) => {
+      expect(SEO_META[route].tr.title).toContain('proje detayı');
+      expect(SEO_META[route].en.title).toContain('project details');
     });
   });
 

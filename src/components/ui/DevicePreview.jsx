@@ -8,13 +8,18 @@ const Dots = () => (
   </span>
 );
 
-const Shot = ({ src, alt, title, eager = false }) =>
+const Shot = ({ src, srcSet, alt, title, eager = false }) =>
   src ? (
     <img
       src={src}
+      srcSet={srcSet}
+      sizes={srcSet && '(max-width: 1023px) 92vw, 600px'}
       alt={alt}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
+      // React 18 bu özniteliği yalnızca küçük harfle DOM'a aktarıyor.
+      // eslint-disable-next-line react/no-unknown-property
+      fetchpriority={eager ? 'high' : 'auto'}
       className="h-full w-full object-cover object-top"
     />
   ) : (
@@ -45,21 +50,17 @@ export const PhoneFrame = ({ src, alt = '', title = '', className = '', eager })
   <div
     className={`mx-auto w-[230px] max-w-full rounded-[2.3rem] border border-line/15 bg-ink-900 p-2.5 shadow-lift ${className}`}
   >
-    <div className="relative aspect-[9/19] overflow-hidden rounded-[1.8rem] bg-ink-800">
-      <span
-        aria-hidden="true"
-        className="absolute left-1/2 top-2 z-10 h-4 w-20 -translate-x-1/2 rounded-full bg-black/80"
-      />
+    <div className="aspect-[414/851] overflow-hidden rounded-[1.8rem] bg-ink-800">
       <Shot src={src} alt={alt} title={title} eager={eager} />
     </div>
   </div>
 );
 
 /** Kendi pencere çerçevesini içeren görsel (ör. NOBLE ekran görüntüleri): yalnızca köşe ve gölge. */
-export const WindowShot = ({ src, alt = '', className = '', eager }) => (
+export const WindowShot = ({ src, srcSet, alt = '', className = '', eager }) => (
   <div className={`overflow-hidden rounded-2xl border border-line/12 bg-[#0c0a07] shadow-lift ${className}`}>
     <div className="aspect-[16/10]">
-      <Shot src={src} alt={alt} eager={eager} />
+      <Shot src={src} srcSet={srcSet} alt={alt} eager={eager} />
     </div>
   </div>
 );
@@ -113,15 +114,13 @@ export const ProjectPreview = ({ project, alt, eager, className = '' }) => {
     );
   }
   if (preview.kind === 'window') {
-    return <WindowShot src={preview.src} alt={alt} eager={eager} className={className} />;
+    return (
+      <WindowShot src={preview.src} srcSet={preview.srcSet} alt={alt} eager={eager} className={className} />
+    );
   }
   if (preview.kind === 'terminal') {
     return (
-      <TerminalPreview
-        title={preview.title || project.title}
-        lines={preview.lines}
-        className={`aspect-[16/10] ${className}`}
-      />
+      <TerminalPreview title={preview.title || project.title} lines={preview.lines} className={className} />
     );
   }
   return (

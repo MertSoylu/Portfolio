@@ -5,7 +5,7 @@ import { PERSONAL_INFO, CV_LABEL, CV_PATH, HERO_FACTS } from '../utils/constants
 import { pick, caseStudyPath } from '../data/projects';
 import './hero.css';
 
-// Ekranın sağındaki gerçek ürün görüntüleri; her biri kendi vaka incelemesine gider.
+// Ekranın sağındaki gerçek ürün görüntüleri; her biri kendi proje detayına gider.
 const SHOTS = [
   {
     id: 'noble',
