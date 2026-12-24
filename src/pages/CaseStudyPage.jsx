@@ -301,7 +301,7 @@ const CaseStudyPage = () => {
                   {study.features.map((feature) => (
                     <li key={t(feature.title)} className="rounded-xl border border-line/10 bg-surface2 p-4">
                       <h3 className="mb-1.5 font-sans text-sm font-semibold text-fg">{t(feature.title)}</h3>
-                      <p className="text-body-sm text-muted">{t(feature.desc)}</p>
+                      <p className="text-body-sm text-muted">{withInlineCode(t(feature.desc))}</p>
                     </li>
                   ))}
                 </ul>
