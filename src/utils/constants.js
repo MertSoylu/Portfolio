@@ -148,7 +148,7 @@ export const CERTIFICATES = [
     id: 'intro-cybersecurity',
     title: { tr: 'Siber Güvenliğe Giriş', en: 'Introduction to Cybersecurity' },
     issuer: 'Cisco Networking Academy',
-    date: '2024',
+    date: '2026',
     fileUrl: '/certificates/Introduction_to_Cybersecurity_certificate.pdf',
     skills: ['Network Security', 'Threat Analysis', 'Cyber Defense'],
   },

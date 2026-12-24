@@ -6,14 +6,19 @@ const dir = 'public/previews';
 const MAX_WIDTH = 1600;
 const QUALITY = 82;
 
-const files = readdirSync(dir).filter((f) => statSync(join(dir, f)).isFile());
+// .webp'ler zaten işlenmiş; onlarda kaynak ve çıktı aynı dosya olur ve sharp hata verir.
+const files = readdirSync(dir).filter((f) => /\.(png|jpe?g)$/i.test(f));
+if (files.length === 0) {
+  console.log(`No png/jpg files in ${dir}, nothing to do.`);
+  process.exit(0);
+}
 
 let beforeTotal = 0;
 let afterTotal = 0;
 
 for (const file of files) {
   const src = join(dir, file);
-  const out = src.replace(/\.(png|jpe?g|webp)$/i, '.webp');
+  const out = src.replace(/\.(png|jpe?g)$/i, '.webp');
 
   const before = statSync(src).size;
   const metadata = await sharp(src).metadata();

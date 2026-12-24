@@ -15,7 +15,11 @@ const Footer = () => {
       icon: <FiLinkedin className="h-5 w-5" />,
       href: 'https://www.linkedin.com/in/mertsoylu/',
     },
-    { name: 'Email', icon: <HiMail className="h-5 w-5" />, href: `mailto:${PERSONAL_INFO.email}` },
+    {
+      name: isTurkish ? 'E-posta' : 'Email',
+      icon: <HiMail className="h-5 w-5" />,
+      href: `mailto:${PERSONAL_INFO.email}`,
+    },
   ];
 
   return (
@@ -29,14 +33,14 @@ const Footer = () => {
             <p className="max-w-sm text-sm leading-relaxed text-muted">
               {isTurkish
                 ? 'İzmir, Türkiye · Bilgisayar Programcılığı öğrencisi'
-                : 'İzmir, Türkiye · Computer Programming student'}
+                : `${PERSONAL_INFO.location} · Computer Programming student`}
             </p>
           </div>
 
           <div>
-            <h4 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-muted">
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-muted">
               {isTurkish ? 'Sayfalar' : 'Pages'}
-            </h4>
+            </h2>
             <ul className="space-y-2.5">
               {[
                 { name: isTurkish ? 'Projeler' : 'Projects', href: '/#projects' },
@@ -57,9 +61,9 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-muted">
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-muted">
               {isTurkish ? 'Alanlar' : 'Areas'}
-            </h4>
+            </h2>
             <ul className="space-y-2.5">
               {[
                 { name: 'Web', to: '/web' },
@@ -80,9 +84,9 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-muted">
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-muted">
               {isTurkish ? 'Bağlantılar' : 'Connect'}
-            </h4>
+            </h2>
             <div className="flex gap-3">
               {socialLinks.map((link) => (
                 <a

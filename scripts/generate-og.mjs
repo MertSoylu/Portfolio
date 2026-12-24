@@ -154,7 +154,7 @@ const textWidth = (text, scale) => text.length * 6 * scale - scale;
 fillRect(0, 0, W, 6, ACCENT);
 
 const title = 'MERT SOYLU';
-const subtitle = 'JUNIOR FULL-STACK DEVELOPER';
+const subtitle = 'COMPUTER PROGRAMMING STUDENT';
 const titleScale = 12;
 const subScale = 4;
 const titleW = textWidth(title, titleScale);
