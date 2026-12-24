@@ -31,7 +31,7 @@ test.describe('Case study pages', () => {
     await page.goto('/case-study/harita');
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',
-      'https://mertsoylu.dev/case-study/harita',
+      'https://www.mertsoylu.dev/case-study/harita',
     );
   });
 

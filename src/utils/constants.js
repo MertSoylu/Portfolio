@@ -148,13 +148,14 @@ export const CERTIFICATES = [
     id: 'intro-cybersecurity',
     title: { tr: 'Siber Güvenliğe Giriş', en: 'Introduction to Cybersecurity' },
     issuer: 'Cisco Networking Academy',
-    date: '2024',
+    date: '2026',
     fileUrl: '/certificates/Introduction_to_Cybersecurity_certificate.pdf',
     skills: ['Network Security', 'Threat Analysis', 'Cyber Defense'],
   },
 ];
 
-const SITE_URL = 'https://mertsoylu.dev';
+// Vercel çıplak alan adını www'ye yönlendiriyor; canonical yönlenmeyen adres olmalı.
+const SITE_URL = 'https://www.mertsoylu.dev';
 export const FOREST_SITE_URL = 'https://orman.mertsoylu.dev';
 const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
 
@@ -247,32 +248,7 @@ export const SEO_META = {
     },
     canonical: `${SITE_URL}/404`,
     ogImage: DEFAULT_OG_IMAGE,
+    // Sunucu bilinmeyen adreslere de 200 döndürür; arama motoruna "dizine ekleme" demek gerekir.
+    robots: 'noindex',
   },
 };
-
-export const FALLBACK_PROJECTS = [
-  {
-    id: 'fallback-1',
-    name: 'Portfolio Website',
-    description: 'Personal portfolio built with React, Vite, Tailwind CSS, and Framer Motion.',
-    html_url: 'https://github.com/MertSoylu',
-    language: 'JavaScript',
-    stargazers_count: 0,
-  },
-  {
-    id: 'fallback-2',
-    name: 'Android App Projects',
-    description: 'Mobile projects built with Kotlin and Jetpack Compose on Android Studio.',
-    html_url: 'https://github.com/MertSoylu',
-    language: 'Kotlin',
-    stargazers_count: 0,
-  },
-  {
-    id: 'fallback-3',
-    name: 'Cybersecurity Labs',
-    description: 'Hands-on security labs and learning projects on Linux and web security basics.',
-    html_url: 'https://github.com/MertSoylu',
-    language: 'Python',
-    stargazers_count: 0,
-  },
-];

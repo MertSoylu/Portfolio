@@ -64,7 +64,12 @@ const ProjectCard = ({ project, isTurkish, index }) => (
     <article className="card card-hover group relative flex h-full flex-col overflow-hidden">
       <div className="relative m-3 mb-0 aspect-[16/10] overflow-hidden rounded-xl bg-surface2">
         <CardThumb project={project} isTurkish={isTurkish} />
-        <span className="absolute bottom-3 left-3 rounded-md bg-canvas/95 px-2.5 py-1 text-xs font-semibold text-fg backdrop-blur-sm">
+        {/* Terminal önizlemesinde alt köşe çıktı metnine denk gelir; etiket başlık çubuğunda durur. */}
+        <span
+          className={`absolute rounded-md bg-canvas/95 px-2.5 py-1 text-xs font-semibold text-fg backdrop-blur-sm ${
+            project.preview.kind === 'terminal' ? 'right-3 top-1.5' : 'bottom-3 left-3'
+          }`}
+        >
           {pick(CATEGORY_LABELS[project.category], isTurkish)}
         </span>
       </div>
@@ -143,8 +148,8 @@ const FeaturedProject = ({ project, isTurkish }) => (
 
         <div className="mt-4 flex flex-wrap gap-1.5 sm:mt-5">
           {project.tags.slice(0, 4).map((tag) => (
-            <span key={tag} className={chipClass}>
-              {tag}
+            <span key={pick(tag, isTurkish)} className={chipClass}>
+              {pick(tag, isTurkish)}
             </span>
           ))}
         </div>

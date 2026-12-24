@@ -1,13 +1,24 @@
 import { useCallback, useEffect, useState } from 'react';
 import { HiExternalLink, HiSparkles, HiStar } from 'react-icons/hi';
-import { clearRateLimitState, fetchGitHubRepos, getGitHubProfileUrl } from '../utils/githubApi';
-import { FALLBACK_PROJECTS, FOREST_SITE_URL, PERSONAL_INFO } from '../utils/constants';
+import {
+  clearRateLimitState,
+  fetchGitHubRepos,
+  getGitHubProfileUrl,
+  onReposUpdate,
+} from '../utils/githubApi';
+import { FOREST_SITE_URL, PERSONAL_INFO } from '../utils/constants';
 import { useLanguage } from '../context/LanguageContext';
 import { PROJECTS, pick } from '../data/projects';
 import SectionHeader from './home/SectionHeader';
 import Reveal from './ui/Reveal';
 
 const PREVIEW_COUNT = 3;
+
+// GitHub'a ulaşılamazsa sitede anlatılan gerçek repolar listelenir (açıklamaları summaryFor'dan gelir).
+const PROJECT_REPOS = PROJECTS.filter((project) => project.githubUrl).map((project) => ({
+  name: project.githubUrl.split('/').pop(),
+  html_url: project.githubUrl,
+}));
 
 // Projesi sitede anlatılan repolarda GitHub açıklaması yerine sitedeki güncel özet gösterilir.
 const summaryFor = (repo, isTurkish) => {
@@ -37,7 +48,7 @@ const RepoRow = ({ repo, isTurkish }) => (
 
 const OpenSource = () => {
   const { isTurkish } = useLanguage();
-  const [repos, setRepos] = useState([]);
+  const [fetchedRepos, setFetchedRepos] = useState([]);
   const [status, setStatus] = useState('loading');
   const [expanded, setExpanded] = useState(false);
   const [chartFailed, setChartFailed] = useState(false);
@@ -45,18 +56,21 @@ const OpenSource = () => {
   const load = useCallback(async () => {
     setStatus('loading');
     try {
-      const next = await fetchGitHubRepos();
-      setRepos(next.length ? next : FALLBACK_PROJECTS);
+      setFetchedRepos(await fetchGitHubRepos());
       setStatus('success');
     } catch {
-      setRepos(FALLBACK_PROJECTS);
       setStatus('error');
     }
   }, []);
 
   useEffect(() => {
+    // Önbellekteki liste hemen gösterilir; arka planda gelen yenisi buradan ekrana yansır.
+    const unsubscribe = onReposUpdate(setFetchedRepos);
     load();
+    return unsubscribe;
   }, [load]);
+
+  const repos = fetchedRepos.length ? fetchedRepos : PROJECT_REPOS;
 
   return (
     <section id="open-source" className="home-section container-wide">

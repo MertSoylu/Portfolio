@@ -18,16 +18,10 @@ export default defineConfig(({ mode }) => ({
         // Yalnızca case study'de görünen galeri/video görselleri her ziyaretçiye önbelleğe alınmasın.
         globIgnores: ['**/previews/noble/**', '**/media/**'],
         navigateFallback: '/index.html',
-        navigateFallbackDenylist: [/^\/api\//, /^\/cv\.pdf$/, /^\/certificates\//, /^\/og-image\.png$/],
+        // Uzantılı adresler gerçek dosyadır (galeri görseli, PDF, sitemap); index.html'e düşerse
+        // yeni sekmede açılan görsel yerine sitenin 404 sayfası çıkar.
+        navigateFallbackDenylist: [/^\/api\//, /\/[^/?]+\.[^/]+$/],
         runtimeCaching: [
-          {
-            urlPattern: ({ url }) => url.origin === 'https://res.cloudinary.com',
-            handler: 'StaleWhileRevalidate',
-            options: {
-              cacheName: 'cloudinary-images',
-              expiration: { maxEntries: 60, maxAgeSeconds: 60 * 60 * 24 * 30 },
-            },
-          },
           {
             urlPattern: ({ url }) => url.origin === 'https://api.github.com',
             handler: 'NetworkFirst',
@@ -35,15 +29,6 @@ export default defineConfig(({ mode }) => ({
               cacheName: 'github-api',
               networkTimeoutSeconds: 6,
               expiration: { maxEntries: 30, maxAgeSeconds: 60 * 60 },
-            },
-          },
-          {
-            urlPattern: ({ url }) =>
-              url.origin === 'https://fonts.googleapis.com' || url.origin === 'https://fonts.gstatic.com',
-            handler: 'StaleWhileRevalidate',
-            options: {
-              cacheName: 'google-fonts',
-              expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 365 },
             },
           },
         ],
@@ -80,6 +65,8 @@ export default defineConfig(({ mode }) => ({
           if (/[\\/]node_modules[\\/]ogl[\\/]/.test(id)) return 'vendor-ogl';
           if (/[\\/]node_modules[\\/](three|@react-three)[\\/]/.test(id)) return 'vendor-three';
           if (/[\\/]node_modules[\\/]@vercel[\\/]/.test(id)) return 'vendor-vercel';
+          // Girişte yüklenen vendor-common'a karışmamalı (bkz. Contact.jsx, loadEmailjs).
+          if (/[\\/]node_modules[\\/]@emailjs[\\/]/.test(id)) return 'vendor-emailjs';
           if (
             /[\\/]node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler|@remix-run|use-sync-external-store)[\\/]/.test(
               id,

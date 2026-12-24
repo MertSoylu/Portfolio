@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react';
+import { local } from '../utils/storage';
 
 const DarkModeContext = createContext();
 
@@ -11,7 +12,7 @@ export const useDarkMode = () => {
 export const DarkModeProvider = ({ children }) => {
   const [isDark, setIsDark] = useState(() => {
     try {
-      const saved = localStorage.getItem('darkMode');
+      const saved = local.get('darkMode');
       if (saved !== null) return JSON.parse(saved);
       return true; // default to dark theme
     } catch {
@@ -26,7 +27,10 @@ export const DarkModeProvider = ({ children }) => {
     } else {
       root.classList.remove('dark');
     }
-    localStorage.setItem('darkMode', JSON.stringify(isDark));
+    // Tarayıcı çubuğu işletim sisteminin değil, sitenin seçili temasını izler.
+    const canvas = getComputedStyle(root).getPropertyValue('--canvas').trim();
+    if (canvas) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', `rgb(${canvas})`);
+    local.set('darkMode', JSON.stringify(isDark));
   }, [isDark]);
 
   const toggleDarkMode = () => setIsDark((prev) => !prev);

@@ -6,13 +6,14 @@ const PageMeta = ({ route }) => {
   const { isTurkish } = useLanguage();
   const meta = SEO_META[route] || SEO_META['/'];
   const lang = isTurkish ? meta.tr : meta.en;
-  const locale = isTurkish ? 'tr_TR' : 'en_US';
+  const [locale, otherLocale] = isTurkish ? ['tr_TR', 'en_US'] : ['en_US', 'tr_TR'];
 
   return (
     <Helmet>
       <html lang={isTurkish ? 'tr' : 'en'} />
       <title>{lang.title}</title>
       <meta name="description" content={lang.description} />
+      <meta name="robots" content={meta.robots ?? 'index, follow'} />
       <link rel="canonical" href={meta.canonical} />
       <meta property="og:type" content="website" />
       <meta property="og:url" content={meta.canonical} />
@@ -20,6 +21,7 @@ const PageMeta = ({ route }) => {
       <meta property="og:description" content={lang.description} />
       <meta property="og:image" content={meta.ogImage} />
       <meta property="og:locale" content={locale} />
+      <meta property="og:locale:alternate" content={otherLocale} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={lang.title} />
       <meta name="twitter:description" content={lang.description} />

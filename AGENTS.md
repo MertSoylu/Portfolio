@@ -36,7 +36,7 @@ Pre-commit: husky + lint-staged runs eslint --fix + prettier on staged files. Co
 - `src/data/projects.js` — single source for every project: card data, links, `preview` (`browser` | `phone` | `window` | `terminal`), `featured` flag. Feeds home Projects, `/web`, case study nav, SEO_META and tests. Bilingual fields are `{ tr, en }`, read via `pick(value, isTurkish)`.
 - `src/data/caseStudies.js` — detail text keyed by project id (facts, problem/solution, decisions, optional `features`, `gallery`, `video`). Only imported by the case study chunk.
 - `src/pages/CaseStudyPage.jsx` — one generic page for `/case-study/:id`; unknown id renders `NotFoundPage`.
-- Add a project: entry in `projects.js` + entry in `caseStudies.js` + `<loc>` in `public/sitemap.xml`. SEO meta is generated automatically; `tests/unit/seo-meta.test.js` checks both files stay in sync.
+- Add a project: entry in `projects.js` + entry in `caseStudies.js` + `<loc>` in `public/sitemap.xml`. SEO meta is generated automatically; `tests/unit/seo-meta.test.js` checks that both files and the sitemap stay in sync.
 - Assets: `public/previews/*.webp` (cards), `public/previews/noble/` + `public/media/` (case-study only; excluded from PWA precache in `vite.config.js`).
 
 ## ReactBits Components
@@ -62,7 +62,9 @@ These are copy-pasted from [reactbits.dev](https://reactbits.dev) (not npm).
 ## Pitfalls
 
 - `DarkModeContext` toggles `dark` class on root div. Affects Tailwind `dark:` selectors.
-- Changing `vercel.json` CSP requires syncing `netlify.toml` security headers.
+- Security headers live only in `vercel.json`. A new external origin (script, image, API) must be allowed in its CSP.
+- `overflow-x: hidden` belongs on `body` only. On `html` or `#root` it creates extra scroll containers and breaks `position: sticky`, the mobile menu scroll lock and `view()` animations.
+- Read and write browser storage through `src/utils/storage.js`; direct access throws when the visitor blocks site data. `@emailjs/browser` touches storage while loading, so it is imported dynamically and kept out of `vendor-common`.
 - Vite chunk splitting in `vite.config.js` hardcodes vendor bundles. `chunkSizeWarningLimit: 600` kB.
 - GSAP files remain bundled (`vendor-gsap` chunk) but no components currently use it.
 - Route transition edits: `.page-enter` in `src/index.css`.

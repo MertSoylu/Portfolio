@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { SEO_META } from '../../src/utils/constants';
 import { PROJECTS, UI_COPY, caseStudyPath } from '../../src/data/projects';
@@ -49,7 +50,30 @@ describe('SEO_META', () => {
 
   it('every case study canonical matches its own route', () => {
     CASE_STUDY_ROUTES.forEach((route) => {
-      expect(SEO_META[route].canonical).toBe(`https://mertsoylu.dev${route}`);
+      expect(SEO_META[route].canonical).toBe(`https://www.mertsoylu.dev${route}`);
+    });
+  });
+
+  it('only the 404 page is kept out of search results', () => {
+    const hidden = Object.keys(SEO_META).filter((route) => SEO_META[route].robots);
+    expect(hidden).toEqual(['/404']);
+    expect(SEO_META['/404'].robots).toBe('noindex');
+  });
+
+  it('sitemap lists exactly the indexable routes', () => {
+    const sitemap = readFileSync('public/sitemap.xml', 'utf8');
+    const listed = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
+    const indexable = Object.values(SEO_META)
+      .filter((meta) => !meta.robots)
+      .map((meta) => meta.canonical);
+    expect(listed.sort()).toEqual(indexable.sort());
+  });
+
+  it('index.html and robots.txt use the same host as the canonical URLs', () => {
+    const { origin } = new URL(SEO_META['/'].canonical);
+    ['index.html', 'public/robots.txt'].forEach((file) => {
+      const hosts = readFileSync(file, 'utf8').match(/https:\/\/(www\.)?mertsoylu\.dev/g);
+      expect([...new Set(hosts)], file).toEqual([origin]);
     });
   });
 });

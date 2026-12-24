@@ -1,43 +1,49 @@
-import { useRef, useState } from 'react';
-import emailjs from '@emailjs/browser';
+import { useEffect, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
 import { HiArrowRight, HiCheckCircle, HiDownload, HiMail, HiXCircle } from 'react-icons/hi';
 import { FiGithub, FiLinkedin, FiMapPin } from 'react-icons/fi';
 import { useLanguage } from '../context/LanguageContext';
 import { CV_LABEL, CV_PATH, PERSONAL_INFO } from '../utils/constants';
+import { pick } from '../data/projects';
 import SectionHeader from './home/SectionHeader';
 import Reveal from './ui/Reveal';
+
+// EmailJS, site verisi engellenmiş tarayıcıda daha yüklenirken hata verir. Statik import edilirse
+// bütün siteyi açılmaz hale getirir; böyle yalnızca form gönderilemez ve hata mesajı görünür.
+const loadEmailjs = () => import('@emailjs/browser');
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MIN_NAME_LENGTH = 2;
 const MIN_SUBJECT_LENGTH = 3;
 const MIN_MESSAGE_LENGTH = 10;
+const FIELDS = ['from_name', 'from_email', 'subject', 'message'];
 
-const validateField = (name, value, isTurkish) => {
+// Hata metni { tr, en } olarak saklanır; dil değişince ekrandaki hata da çevrilir.
+const validateField = (name, value) => {
   const trimmed = (value ?? '').trim();
   switch (name) {
     case 'from_name':
-      if (!trimmed) return isTurkish ? 'Lütfen adını yaz.' : 'Name is required.';
+      if (!trimmed) return { tr: 'Lütfen adını yaz.', en: 'Name is required.' };
       if (trimmed.length < MIN_NAME_LENGTH)
-        return isTurkish ? 'En az 2 karakter olmalı.' : 'Must be at least 2 characters.';
-      return '';
+        return { tr: 'En az 2 karakter olmalı.', en: 'Must be at least 2 characters.' };
+      return null;
     case 'from_email':
-      if (!trimmed) return isTurkish ? 'E-posta adresini yazmalısın.' : 'Email is required.';
+      if (!trimmed) return { tr: 'E-posta adresini yazmalısın.', en: 'Email is required.' };
       if (!EMAIL_REGEX.test(trimmed))
-        return isTurkish ? 'Geçerli bir e-posta adresi yazmalısın.' : 'Enter a valid email.';
-      return '';
+        return { tr: 'Geçerli bir e-posta adresi yazmalısın.', en: 'Enter a valid email.' };
+      return null;
     case 'subject':
-      if (!trimmed) return isTurkish ? 'Lütfen bir konu belirt.' : 'Subject is required.';
+      if (!trimmed) return { tr: 'Lütfen bir konu belirt.', en: 'Subject is required.' };
       if (trimmed.length < MIN_SUBJECT_LENGTH)
-        return isTurkish ? 'En az 3 karakter olmalı.' : 'Must be at least 3 characters.';
-      return '';
+        return { tr: 'En az 3 karakter olmalı.', en: 'Must be at least 3 characters.' };
+      return null;
     case 'message':
-      if (!trimmed) return isTurkish ? 'Mesajını yazmayı unuttun :)' : 'Message is required.';
+      if (!trimmed) return { tr: 'Mesajını yazmayı unuttun :)', en: 'Message is required.' };
       if (trimmed.length < MIN_MESSAGE_LENGTH)
-        return isTurkish ? 'En az 10 karakter olmalı.' : 'Must be at least 10 characters.';
-      return '';
+        return { tr: 'En az 10 karakter olmalı.', en: 'Must be at least 10 characters.' };
+      return null;
     default:
-      return '';
+      return null;
   }
 };
 
@@ -47,29 +53,34 @@ const ContactForm = ({ isTurkish }) => {
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
 
+  useEffect(() => {
+    // Gönder'e basıldığında beklenmesin diye önden indirilir; hata olursa gönderimde ele alınır.
+    loadEmailjs().catch(() => {});
+  }, []);
+
   const handleBlur = (event) => {
     const { name, value } = event.target;
     setTouched((prev) => ({ ...prev, [name]: true }));
-    setErrors((prev) => ({ ...prev, [name]: validateField(name, value, isTurkish) }));
+    setErrors((prev) => ({ ...prev, [name]: validateField(name, value) }));
   };
 
   const handleChange = (event) => {
     const { name, value } = event.target;
     if (!touched[name]) return;
-    setErrors((prev) => ({ ...prev, [name]: validateField(name, value, isTurkish) }));
+    setErrors((prev) => ({ ...prev, [name]: validateField(name, value) }));
   };
 
   const validateAll = () => {
     if (!formRef.current) return false;
     const data = new FormData(formRef.current);
-    const nextErrors = {};
-    ['from_name', 'from_email', 'subject', 'message'].forEach((field) => {
-      const error = validateField(field, data.get(field), isTurkish);
-      if (error) nextErrors[field] = error;
-    });
+    const nextErrors = Object.fromEntries(
+      FIELDS.map((field) => [field, validateField(field, data.get(field))]),
+    );
     setErrors(nextErrors);
-    setTouched({ from_name: true, from_email: true, subject: true, message: true });
-    return Object.keys(nextErrors).length === 0;
+    setTouched(Object.fromEntries(FIELDS.map((field) => [field, true])));
+    const firstInvalid = FIELDS.find((field) => nextErrors[field]);
+    if (firstInvalid) formRef.current.elements.namedItem(firstInvalid).focus();
+    return !firstInvalid;
   };
 
   const handleSubmit = async (event) => {
@@ -82,9 +93,13 @@ const ContactForm = ({ isTurkish }) => {
       setTouched({});
       return;
     }
-    if (!validateAll()) return;
+    if (!validateAll()) {
+      setStatus('idle');
+      return;
+    }
     setStatus('sending');
     try {
+      const { default: emailjs } = await loadEmailjs();
       await emailjs.sendForm(
         import.meta.env.VITE_EMAILJS_SERVICE_ID,
         import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
@@ -104,15 +119,18 @@ const ContactForm = ({ isTurkish }) => {
 
   const baseInput =
     'w-full rounded-xl border bg-canvas px-4 py-3 text-sm text-fg placeholder-muted outline-none transition-colors';
-  const inputClass = (field) => {
-    const showError = touched[field] && errors[field];
-    return `${baseInput} ${showError ? 'border-red-400 focus:border-red-500' : 'border-line/12 focus:border-accent'}`;
-  };
+  const hasError = (field) => Boolean(touched[field] && errors[field]);
+  const inputClass = (field) =>
+    `${baseInput} ${hasError(field) ? 'border-red-400 focus:border-red-500' : 'border-line/12 focus:border-accent'}`;
+  const errorProps = (field) => ({
+    'aria-invalid': hasError(field),
+    'aria-describedby': hasError(field) ? `${field}-error` : undefined,
+  });
   const labelClass = 'mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-muted';
   const renderError = (field) =>
-    touched[field] && errors[field] ? (
-      <p className="mt-1 text-xs font-medium text-red-500" role="alert">
-        {errors[field]}
+    hasError(field) ? (
+      <p id={`${field}-error`} className="mt-1 text-xs font-medium text-red-500" role="alert">
+        {pick(errors[field], isTurkish)}
       </p>
     ) : null;
 
@@ -121,6 +139,7 @@ const ContactForm = ({ isTurkish }) => {
       <form
         ref={formRef}
         onSubmit={handleSubmit}
+        noValidate // Tarayıcının kendi uyarısı yerine sitenin dilindeki hata metinleri gösterilir.
         className="card message-form space-y-3 sm:space-y-4 p-5 sm:p-6 lg:p-8"
       >
         <input
@@ -149,7 +168,7 @@ const ContactForm = ({ isTurkish }) => {
               className={inputClass('from_name')}
               onBlur={handleBlur}
               onChange={handleChange}
-              aria-invalid={Boolean(touched.from_name && errors.from_name)}
+              {...errorProps('from_name')}
             />
             {renderError('from_name')}
           </div>
@@ -166,7 +185,7 @@ const ContactForm = ({ isTurkish }) => {
               className={inputClass('from_email')}
               onBlur={handleBlur}
               onChange={handleChange}
-              aria-invalid={Boolean(touched.from_email && errors.from_email)}
+              {...errorProps('from_email')}
             />
             {renderError('from_email')}
           </div>
@@ -185,7 +204,7 @@ const ContactForm = ({ isTurkish }) => {
             className={inputClass('subject')}
             onBlur={handleBlur}
             onChange={handleChange}
-            aria-invalid={Boolean(touched.subject && errors.subject)}
+            {...errorProps('subject')}
           />
           {renderError('subject')}
         </div>
@@ -203,7 +222,7 @@ const ContactForm = ({ isTurkish }) => {
             className={`${inputClass('message')} resize-y min-h-32`}
             onBlur={handleBlur}
             onChange={handleChange}
-            aria-invalid={Boolean(touched.message && errors.message)}
+            {...errorProps('message')}
           />
           {renderError('message')}
         </div>
