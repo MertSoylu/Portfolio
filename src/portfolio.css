@@ -126,13 +126,11 @@
   display: block;
   margin-bottom: 1rem;
   padding: 1rem 1.25rem;
-  overflow-x: auto;
 }
 
 .contrib img {
   display: block;
   width: 100%;
-  min-width: 34rem;
   height: auto;
 }
 

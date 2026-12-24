@@ -325,7 +325,7 @@ const Contact = () => {
           <SectionHeader
             className="!mb-0"
             kicker={isTurkish ? '~/iletişim' : '~/contact'}
-            title={isTurkish ? 'Stajyer arıyor musunuz?' : 'Hiring an intern?'}
+            title={isTurkish ? 'Stajyer arıyorsanız yazın' : 'Hiring an intern? Let’s talk'}
             lead={
               isTurkish
                 ? '1 aylık zorunlu stajım için bir ekip arıyorum. Formdan ya da e-postayla yazabilirsiniz.'
