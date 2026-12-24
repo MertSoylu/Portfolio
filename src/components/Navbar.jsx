@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { HiMenu, HiX } from 'react-icons/hi';
 import { FiGithub, FiLinkedin, FiGlobe, FiSun, FiMoon } from 'react-icons/fi';
 import { useNavigate } from 'react-router-dom';
@@ -65,8 +64,8 @@ const Navbar = () => {
   }, [open]);
 
   const links = [
-    { label: isTurkish ? 'Hakkımda' : 'About', id: 'about' },
     { label: isTurkish ? 'Projeler' : 'Projects', id: 'projects' },
+    { label: isTurkish ? 'Hakkımda' : 'About', id: 'about' },
     { label: isTurkish ? 'Sertifikalar' : 'Certificates', id: 'certificates' },
     { label: isTurkish ? 'İletişim' : 'Contact', id: 'contact' },
   ];
@@ -126,29 +125,11 @@ const Navbar = () => {
                   : 'Switch to dark mode'
             }
           >
-            <AnimatePresence mode="wait" initial={false}>
-              {isDark ? (
-                <motion.span
-                  key="sun"
-                  initial={{ rotate: -90, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: 90, opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <FiSun className="h-4 w-4" />
-                </motion.span>
-              ) : (
-                <motion.span
-                  key="moon"
-                  initial={{ rotate: 90, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: -90, opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <FiMoon className="h-4 w-4" />
-                </motion.span>
-              )}
-            </AnimatePresence>
+            {isDark ? (
+              <FiSun className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <FiMoon className="h-4 w-4" aria-hidden="true" />
+            )}
           </IconToggle>
 
           <span className="h-5 w-px bg-line/20" />
@@ -172,45 +153,37 @@ const Navbar = () => {
         </div>
       </nav>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-line/10 bg-canvas/95 backdrop-blur-md lg:hidden"
-          >
-            <div className="container-wide flex max-h-[calc(100dvh-76px)] flex-col gap-1 overflow-y-auto py-4">
-              {links.map((link) => (
-                <button
-                  key={link.id}
-                  type="button"
-                  onClick={() => goToSection(link.id)}
-                  className="rounded-xl px-3 py-3 text-left font-display text-xl font-semibold text-fg transition-colors hover:bg-surface2"
-                >
-                  {link.label}
-                </button>
-              ))}
+      {open && (
+        <div className="menu-enter overflow-hidden border-t border-line/10 bg-canvas/95 backdrop-blur-md lg:hidden">
+          <div className="container-wide flex max-h-[calc(100dvh-76px)] flex-col gap-1 overflow-y-auto py-4">
+            {links.map((link) => (
+              <button
+                key={link.id}
+                type="button"
+                onClick={() => goToSection(link.id)}
+                className="rounded-xl px-3 py-3 text-left font-display text-xl font-semibold text-fg transition-colors hover:bg-surface2"
+              >
+                {link.label}
+              </button>
+            ))}
 
-              <div className="mt-3 flex items-center gap-3 border-t border-line/10 pt-4">
-                {SOCIALS.map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.label}
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line/12 bg-surface text-fg transition-colors hover:border-line/25 hover:bg-surface2"
-                  >
-                    {social.icon}
-                  </a>
-                ))}
-              </div>
+            <div className="mt-3 flex items-center gap-3 border-t border-line/10 pt-4">
+              {SOCIALS.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line/12 bg-surface text-fg transition-colors hover:border-line/25 hover:bg-surface2"
+                >
+                  {social.icon}
+                </a>
+              ))}
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+        </div>
+      )}
     </header>
   );
 };

@@ -28,8 +28,8 @@ const Footer = () => {
             </Link>
             <p className="max-w-sm text-sm leading-relaxed text-muted">
               {isTurkish
-                ? 'İzmir, Türkiye · Full-Stack Geliştirici'
-                : 'İzmir, Türkiye · Full-Stack Developer'}
+                ? 'İzmir, Türkiye · Bilgisayar Programcılığı öğrencisi'
+                : 'İzmir, Türkiye · Computer Programming student'}
             </p>
           </div>
 
@@ -39,8 +39,8 @@ const Footer = () => {
             </h4>
             <ul className="space-y-2.5">
               {[
-                { name: isTurkish ? 'Hakkımda' : 'About', href: '/#about' },
                 { name: isTurkish ? 'Projeler' : 'Projects', href: '/#projects' },
+                { name: isTurkish ? 'Hakkımda' : 'About', href: '/#about' },
                 { name: isTurkish ? 'Sertifikalar' : 'Certificates', href: '/#certificates' },
                 { name: isTurkish ? 'İletişim' : 'Contact', href: '/#contact' },
               ].map((link) => (

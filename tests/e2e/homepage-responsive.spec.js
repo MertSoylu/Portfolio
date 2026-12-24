@@ -50,6 +50,7 @@ test.describe('Homepage projects', () => {
       'Biz Topluluğu',
       'WalkKittie',
       'msscan',
+      'aislopfixer',
     ]) {
       await expect(page.locator('#projects h3').filter({ hasText: title }).first()).toBeVisible();
     }

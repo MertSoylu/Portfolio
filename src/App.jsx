@@ -1,6 +1,5 @@
 import React, { useEffect, useState, lazy, Suspense } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion, MotionConfig, useReducedMotion } from 'framer-motion';
 import { DarkModeProvider, useDarkMode } from './context/DarkModeContext';
 import { LanguageProvider } from './context/LanguageContext';
 import Navbar from './components/Navbar';
@@ -37,6 +36,7 @@ const WebDevPage = lazyWithRetry(() => import('./pages/WebDevPage'), 'lazy-retry
 const AndroidPage = lazyWithRetry(() => import('./pages/AndroidPage'), 'lazy-retry-android');
 const CyberSecurityPage = lazyWithRetry(() => import('./pages/CyberSecurityPage'), 'lazy-retry-cyber');
 const DataSciencePage = lazyWithRetry(() => import('./pages/DataSciencePage'), 'lazy-retry-data');
+const OpenSource = lazyWithRetry(() => import('./components/OpenSource'), 'lazy-retry-open-source');
 const About = lazyWithRetry(() => import('./components/About'), 'lazy-retry-about');
 const Certificates = lazyWithRetry(() => import('./components/Certificates'), 'lazy-retry-certificates');
 const Projects = lazyWithRetry(() => import('./components/Projects'), 'lazy-retry-projects');
@@ -65,9 +65,11 @@ const HomePage = () => (
     <PageMeta route="/" />
     <Hero />
     <Suspense fallback={null}>
+      <Projects />
+      <SectionDivider />
       <About />
       <SectionDivider />
-      <Projects />
+      <OpenSource />
       <SectionDivider />
       <Certificates />
       <SectionDivider />
@@ -75,35 +77,6 @@ const HomePage = () => (
     </Suspense>
   </>
 );
-
-const EASE = [0.22, 1, 0.36, 1];
-
-const PageTransition = ({ children }) => {
-  const prefersReducedMotion = useReducedMotion();
-
-  if (prefersReducedMotion) {
-    return (
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.15 }}
-      >
-        {children}
-      </motion.div>
-    );
-  }
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE } }}
-      exit={{ opacity: 0, y: -10, transition: { duration: 0.25, ease: EASE } }}
-    >
-      {children}
-    </motion.div>
-  );
-};
 
 const getHashTargetId = (hash) => {
   if (!hash || hash === '#') return '';
@@ -181,31 +154,22 @@ const AppContent = () => {
       <Navbar />
       <ScrollToTop />
       <main id="main">
-        <AnimatePresence mode="wait">
-          <Routes location={location} key={location.pathname}>
-            <Route
-              path="/"
-              element={
-                <PageTransition>
-                  <HomePage />
-                </PageTransition>
-              }
-            />
+        <div key={location.pathname} className="page-enter">
+          <Routes location={location}>
+            <Route path="/" element={<HomePage />} />
             {LAZY_ROUTES.map(({ path, Component }) => (
               <Route
                 key={path}
                 path={path}
                 element={
                   <Suspense fallback={<LoadingSpinner />}>
-                    <PageTransition>
-                      <Component />
-                    </PageTransition>
+                    <Component />
                   </Suspense>
                 }
               />
             ))}
           </Routes>
-        </AnimatePresence>
+        </div>
       </main>
       <Footer />
     </div>
@@ -278,29 +242,27 @@ const loadSpeedInsights = () => import('@vercel/speed-insights/react').then((mod
 function App() {
   return (
     <ErrorBoundary>
-      <MotionConfig reducedMotion="user">
-        <DarkModeProvider>
-          <LanguageProvider>
-            <AppContent />
-            <Toaster
-              position="top-center"
-              toastOptions={{
-                duration: 3000,
-                style: {
-                  background: 'rgb(var(--surface))',
-                  color: 'rgb(var(--fg))',
-                  border: '1px solid rgb(var(--line) / 0.16)',
-                  borderRadius: '0.85rem',
-                  fontSize: '0.875rem',
-                  boxShadow: '0 18px 48px -22px rgba(20,16,12,0.28)',
-                },
-              }}
-            />
-            <DeferredVercelComponent load={loadAnalytics} label="Vercel Analytics" />
-            <DeferredVercelComponent load={loadSpeedInsights} label="Vercel Speed Insights" />
-          </LanguageProvider>
-        </DarkModeProvider>
-      </MotionConfig>
+      <DarkModeProvider>
+        <LanguageProvider>
+          <AppContent />
+          <Toaster
+            position="top-center"
+            toastOptions={{
+              duration: 3000,
+              style: {
+                background: 'rgb(var(--surface))',
+                color: 'rgb(var(--fg))',
+                border: '1px solid rgb(var(--line) / 0.16)',
+                borderRadius: '0.85rem',
+                fontSize: '0.875rem',
+                boxShadow: '0 18px 48px -22px rgba(20,16,12,0.28)',
+              },
+            }}
+          />
+          <DeferredVercelComponent load={loadAnalytics} label="Vercel Analytics" />
+          <DeferredVercelComponent load={loadSpeedInsights} label="Vercel Speed Insights" />
+        </LanguageProvider>
+      </DarkModeProvider>
     </ErrorBoundary>
   );
 }

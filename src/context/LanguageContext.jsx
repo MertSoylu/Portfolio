@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
 
 const LanguageContext = createContext();
 
@@ -19,11 +19,15 @@ export const LanguageProvider = ({ children }) => {
     }
   });
 
+  const previousLanguage = useRef(language);
+
   useEffect(() => {
     localStorage.setItem('language', language);
     document.documentElement.lang = language === 'tr' ? 'tr' : 'en';
     document.documentElement.setAttribute('data-lang', language);
 
+    if (previousLanguage.current === language) return undefined;
+    previousLanguage.current = language;
     document.body.classList.add('lang-switching');
     const timeout = setTimeout(() => {
       document.body.classList.remove('lang-switching');

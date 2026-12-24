@@ -378,4 +378,48 @@ export const CASE_STUDIES = {
     },
     resultTags: ['Rust', 'tokio', 'ratatui', 'chromiumoxide', 'SARIF'],
   },
+  aislopfixer: {
+    subtitle: {
+      tr: 'Bir web sayfasında kaç gerçek tasarım kararı olduğunu ölçen, sonra o projeye özel bir tasarım sistemi türetip uygulayan komut satırı aracı.',
+      en: 'A command-line tool that counts how many real design decisions a web page holds, then derives a design system for that project and applies it.',
+    },
+    facts: [
+      { label: { tr: 'Dil', en: 'Language' }, value: 'Python 3.11+ · Textual' },
+      { label: { tr: 'Arayüz', en: 'Interface' }, value: 'CLI · TUI · GitHub Action' },
+      {
+        label: { tr: 'Çalışma şekli', en: 'Runs' },
+        value: { tr: 'Çevrimdışı, API anahtarı yok', en: 'Offline, no API keys' },
+      },
+    ],
+    problem: {
+      tr: 'Modern kodlama modelleri temiz ve erişilebilir arayüz kodu yazıyor, ama sonuçlar birbirine benziyor. Hiçbir sınıf tek başına yanlış olmadığı için linter bir şey söylemiyor; sorun tek tek sınıflarda değil, dağılımda: her bölümde aynı boşluk, aynı kap genişliği, aynı kart.',
+      en: 'Current coding models write clean, accessible interface code, yet the results look alike. No single class is wrong, so a linter has nothing to say; the problem is in the distribution: the same spacing on every band, the same container, the same card.',
+    },
+    solution: {
+      tr: 'aislopfixer her sınıfı ve CSS bildirimini okuyup "çatı mı seçti, yoksa biri mi karar verdi" diye ayırıyor, tekrar oranıyla birlikte bir şablon puanı çıkarıyor. İstenirse projeye özel bir tasarım sistemi türetiyor ve yalnızca sınıf listelerini yeniden yazıyor; önce önizleme, sonra onayla yazma ve geri alma var.',
+      en: 'aislopfixer reads every class and CSS declaration, separates what the framework chose from what someone decided, and combines that with repetition into a template score. On request it derives a design system for the project and rewrites only the class lists: preview first, write on confirmation, undo afterwards.',
+    },
+    decisionsTitle: DECISIONS.technical,
+    decisions: {
+      tr: [
+        'Yalnızca sınıf listeleri değişir: etiket eklenmez, silinmez ya da taşınmaz; sınıf özniteliği dışındaki her şeyin bayt bayt aynı kaldığı doğrulanır.',
+        'Uygulamadan önce gösterilen puan tahmin değil: değişiklik bellekte uygulanır ve proje yeniden taranır.',
+        'HTML, JSX/TSX, Vue, Svelte, Astro ve MDX okunur; bileşenler onları kullanan sayfaya açılır.',
+        'CI testleri Linux, macOS ve Windows’ta, Python 3.11 ve 3.13 ile çalıştırır.',
+        'Puan hiçbir zaman derlemeyi düşürmez: tasarım puanına eşik koymak ölçümü kandırmayı ödüllendirirdi.',
+      ],
+      en: [
+        'Only class lists change: no tag is added, removed or moved, and everything outside the class attribute is checked byte for byte.',
+        'The score shown before applying is measured, not estimated: the rewrite runs in memory and the project is scanned again.',
+        'Reads HTML, JSX/TSX, Vue, Svelte, Astro and MDX; components are expanded into the page that renders them.',
+        'CI runs the tests on Linux, macOS and Windows with Python 3.11 and 3.13.',
+        'The score never fails a build: a threshold on a design score would reward gaming the measurement.',
+      ],
+    },
+    result: {
+      tr: 'Bu işle ilgisi olmayan 15 herkese açık repoda denendi; karar verebildiği 13 reponun hepsini doğru tarafa koydu. 1.0 sürümü GitHub’da main dalında. Yapay zekâ kodlama ajanlarıyla birlikte geliştirdim.',
+      en: 'Tried on 15 public repositories that were not written for it; all 13 it could judge landed on the right side. Version 1.0 is on the main branch on GitHub. I built it together with AI coding agents.',
+    },
+    resultTags: ['Python', 'Textual', 'Tailwind', 'GitHub Action'],
+  },
 };
