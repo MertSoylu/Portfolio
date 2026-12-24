@@ -37,13 +37,13 @@ test.describe('Case study pages', () => {
 
   test('prev/next navigation moves between case studies', async ({ page }) => {
     await page.goto('/case-study/noble');
-    // Listede noble'dan sonra gelen proje typesprint (PROJECTS dizisindeki sıradaki öğe).
+    // Listede noble'dan sonra gelen proje walkkittie (PROJECTS dizisindeki sıradaki öğe).
     await page
       .getByRole('navigation', { name: /Proje gezinme|Project navigation/ })
       .getByRole('link')
       .last()
       .click();
-    await expect(page).toHaveURL(/\/case-study\/typesprint$/);
+    await expect(page).toHaveURL(/\/case-study\/walkkittie$/);
   });
 
   test('case study has no horizontal scroll at 360px', async ({ page }) => {

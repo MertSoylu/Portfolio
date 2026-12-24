@@ -51,6 +51,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://mertsoylu.dev/case-study/aislopfixer</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mertsoylu.dev/case-study/msscan</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

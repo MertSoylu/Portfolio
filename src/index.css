@@ -316,6 +316,36 @@ html.dark {
   }
 }
 
+/* Motion never hides content: only position moves, so nothing is ever blank. */
+@media (prefers-reduced-motion: no-preference) {
+  .page-enter {
+    animation: rise-in 0.25s ease-out;
+  }
+  .menu-enter {
+    animation: menu-in 0.2s ease-out;
+  }
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 180px;
+    }
+  }
+}
+
+@keyframes rise-in {
+  from {
+    translate: 0 14px;
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+
 /* Language-switch micro fade */
 .lang-switching h1,
 .lang-switching h2,
