@@ -308,47 +308,74 @@ export const CASE_STUDIES = {
 
   msscan: {
     subtitle: {
-      tr: 'XSS, SQLi, CSRF, SSRF, open redirect, header ve subdomain kontrolleri için yazılmış, async çalışan Python CLI aracı.',
-      en: 'An async Python CLI tool for XSS, SQLi, CSRF, SSRF, open redirect, header and subdomain checks.',
+      tr: 'Yalnızca kanıtlayabildiğini söyleyen web güvenlik tarayıcısı: Rust ile baştan yazılan 2.0, her bulguyu zararsız biçimde tetikleyip doğrular.',
+      en: 'The web scanner that only tells you what it can prove: rewritten in Rust for 2.0, it harmlessly triggers and verifies every finding.',
     },
     facts: [
-      { label: { tr: 'Dil', en: 'Language' }, value: 'Python 3.10+' },
+      { label: { tr: 'Dil', en: 'Language' }, value: 'Rust 2024' },
       {
         label: { tr: 'Yüzey', en: 'Surface' },
-        value: { tr: 'Etkileşimli terminal', en: 'Interactive terminal' },
+        value: { tr: 'CLI + canlı TUI', en: 'CLI + live TUI' },
       },
-      {
-        label: { tr: 'Çıktı', en: 'Output' },
-        value: { tr: 'Konsol + HTML rapor', en: 'Console + HTML report' },
-      },
+      { label: { tr: 'Çıktı', en: 'Output' }, value: 'JSON · SARIF · Markdown' },
     ],
     problem: {
-      tr: 'Web güvenliği öğrenirken aynı kontrolleri elle tekrar etmek hem yavaş hem hataya açık. Küçük, okunabilir ve yapılandırılabilir bir CLI aracı pratiği hızlandırır.',
-      en: 'Repeating the same web-security checks by hand is slow and error-prone. A small, readable, configurable CLI tool speeds up practice.',
+      tr: 'Çoğu tarayıcı uzun bir "olası açık" listesi verir ve asıl zor işi, hangilerinin gerçek olduğunu bulmayı kullanıcıya bırakır.',
+      en: 'Most scanners hand you a long list of "possible" issues and leave the hard part, figuring out which ones are real, to you.',
     },
     solution: {
-      tr: 'msscan, farklı güvenlik kontrollerini async çalışan modüller hâlinde bir araya getirir. Terminal çıktısı ve HTML rapor, bulguları daha okunur kılar.',
-      en: 'msscan groups different security checks into async modules. Console output and the HTML report make findings easier to read.',
+      tr: 'msscan bir bulguyu ancak doğruladıktan sonra kanıtlanmış sayar: XSS gerçek bir tarayıcıda çalışmalı, SQL injection iki bağımsız teknikle yanıt vermeli, sızan anahtarı sağlayıcısı kabul etmeli. Kanıtlanamayanlar ayrı listelenir.',
+      en: 'msscan lists a finding as proven only after confirming it: the XSS has to run in a real browser, the SQL injection has to answer to two independent techniques, a leaked key has to be accepted by its provider. Anything unproven is listed separately.',
     },
+    features: [
+      {
+        title: { tr: 'Kanıtlanan XSS', en: 'Proven XSS' },
+        desc: {
+          tr: 'Yansımanın bağlamını bulur, payload’u headless Chrome’da çalıştırır ve yalnızca `alert` gerçekten çağrılırsa onaylar.',
+          en: 'Finds the reflection context, replays the payload in headless Chrome and confirms it only if `alert` was actually called.',
+        },
+      },
+      {
+        title: { tr: 'SQL injection ve open redirect', en: 'SQL injection and open redirect' },
+        desc: {
+          tr: 'SQLi iki teknik aynı sonucu verirse onaylanır; open redirect, yönlendirme zinciri harici bir adreste bitiyorsa.',
+          en: 'SQLi is confirmed when two techniques agree; an open redirect when the redirect chain ends at an external host.',
+        },
+      },
+      {
+        title: { tr: 'Vibe-coded uygulama kontrolleri', en: 'Checks for vibe-coded apps' },
+        desc: {
+          tr: 'RLS’siz Supabase tabloları, test modunda kalmış Firebase ve JavaScript paketine sızmış API anahtarları, salt okunur isteklerle doğrulanır.',
+          en: 'Supabase tables without RLS, Firebase left in test mode and API keys shipped in the JavaScript bundle, verified with read-only requests.',
+        },
+      },
+      {
+        title: { tr: 'Açıkta kalan dosyalar ve header’lar', en: 'Exposed files and headers' },
+        desc: {
+          tr: '`.git` ve `.env` içerik imzalarıyla kontrol edilir; CSP, HSTS ve çerez bayrakları sertleştirme notu olarak ayrı listelenir.',
+          en: '`.git` and `.env` are matched by content signatures; CSP, HSTS and cookie flags are listed separately as hardening notes.',
+        },
+      },
+    ],
     decisionsTitle: DECISIONS.technical,
     decisions: {
       tr: [
-        'Tarama modülleri ayrı tutuldu; yeni bir kontrol eklemek kolaylaştı.',
-        'Rate limiting ve timeout seçenekleri, hedef sistemi gereksiz yere zorlamadan test yapmaya yardımcı olur.',
-        'SSRF ve SQLi için baseline karşılaştırması yanlış pozitifleri azaltır.',
-        'HTML rapor, terminal çıktısını paylaşılabilir ve okunabilir bir forma taşır.',
+        'Yıkıcı payload yok: yazma işlemi yapılmaz, anahtar sağlayıcılarında durum değiştiren çağrı kullanılmaz.',
+        'Varsayılanlar nazik: saniyede ~10 istek ve hedefin host’una kilitli kapsam.',
+        'Her bulguya sabit bir kimlik ve terminale yapıştırılabilen bir `curl` komutu eklenir; anahtarlar ve çerezler maskelenir.',
+        'Entegrasyon testleri internete çıkmaz: her kontrol, depodaki bilerek açık bırakılmış uygulamada açığı bulur ve düzeltilmiş ikizinde sessiz kalır.',
       ],
       en: [
-        'Scan modules are kept separate, which makes new checks easier to add.',
-        'Rate limiting and timeout options help you test without overloading the target.',
-        'Baseline comparison for SSRF and SQLi reduces false positives.',
-        'The HTML report turns terminal output into a readable, shareable document.',
+        'No destructive payloads: no writes, and no state-changing calls to key providers.',
+        'Polite defaults: about 10 requests per second and a scope locked to the target’s host.',
+        'Every finding gets a stable id and a `curl` command you can paste into a terminal; keys and cookies are masked.',
+        'Integration tests never touch the internet: each check finds the bug in the deliberately vulnerable in-repo app and stays silent on its fixed twin.',
       ],
     },
     result: {
-      tr: 'msscan, güvenlik öğrenimini bir ürüne dönüştürüyor: yalnızca teorik bir açık listesi değil, terminalden çalıştırılabilen ve rapor üreten bir pratik alanı.',
-      en: 'msscan turns security learning into a product: not just a theoretical list of vulnerabilities, but a practice space you run from the terminal and that produces a report.',
+      tr: 'msscan 2.0, Python ile yazılan 1.x sürümünün Rust ile baştan yazımı. Kaynak kodu GitHub’da açık; raporları SARIF ile GitHub code scanning’e yüklenebilir. Yalnızca sahibi olduğunuz ya da test izni aldığınız sistemlerde kullanılmalı.',
+      en: 'msscan 2.0 is a ground-up Rust rewrite of the Python 1.x tool. The source is public on GitHub and its SARIF reports can feed GitHub code scanning. Use it only on systems you own or are authorized to test.',
     },
-    resultTags: ['Python', 'Async', 'Rate limiting', { tr: 'HTML rapor', en: 'HTML reports' }],
+    resultTags: ['Rust', 'tokio', 'ratatui', 'chromiumoxide', 'SARIF'],
   },
 };

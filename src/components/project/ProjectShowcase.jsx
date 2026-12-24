@@ -4,6 +4,7 @@ import Reveal from '../ui/Reveal';
 import { ProjectPreview } from '../ui/DevicePreview';
 import { useLanguage } from '../../context/LanguageContext';
 import { CATEGORY_LABELS, UI_COPY, caseStudyPath, pick } from '../../data/projects';
+import ProjectStatus from './ProjectStatus';
 
 const HEADING_CLASS = { h2: 'text-h2', h3: 'text-h3' };
 
@@ -99,7 +100,7 @@ const ProjectShowcase = ({ project, index = 0, flip = false, headingLevel = 'h2'
             {number} · {t(CATEGORY_LABELS[project.category])}
           </span>
           <span className="rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-accent">
-            {t(project.status)}
+            <ProjectStatus project={project} />
           </span>
         </div>
 

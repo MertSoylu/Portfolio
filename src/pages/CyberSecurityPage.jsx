@@ -9,11 +9,12 @@ import { pick, projectsByCategory } from '../data/projects';
 const SCAN_CHECKS = [
   { tr: 'XSS', en: 'XSS' },
   { tr: 'SQLi', en: 'SQLi' },
-  { tr: 'CSRF', en: 'CSRF' },
-  { tr: 'SSRF', en: 'SSRF' },
   { tr: 'Açık yönlendirme', en: 'Open redirect' },
+  { tr: 'Açıkta kalan .git / .env', en: 'Exposed .git / .env' },
+  { tr: 'Supabase RLS', en: 'Supabase RLS' },
+  { tr: 'Firebase kuralları', en: 'Firebase rules' },
+  { tr: 'Sızan API anahtarları', en: 'Leaked API keys' },
   { tr: 'Güvenlik başlıkları', en: 'Security headers' },
-  { tr: 'Alt alan adları', en: 'Subdomains' },
 ];
 
 const FOCUS_AREAS = [
@@ -21,8 +22,8 @@ const FOCUS_AREAS = [
     icon: HiShieldExclamation,
     title: { tr: 'Web açıkları', en: 'Web vulnerabilities' },
     desc: {
-      tr: 'XSS, SQLi, CSRF gibi sık rastlanan açıkları ezberden değil, pratikte tespit edip anlamak.',
-      en: 'Recognizing and detecting common flaws such as XSS, SQLi, CSRF, SSRF and open redirects.',
+      tr: 'XSS, SQLi, open redirect gibi sık rastlanan açıkları ezberden değil, pratikte tespit edip anlamak.',
+      en: 'Recognizing and detecting common flaws such as XSS, SQLi and open redirects.',
     },
   },
   {

@@ -16,8 +16,8 @@ test.describe('Case study pages', () => {
 
   test('msscan shows terminal preview', async ({ page }) => {
     await page.goto('/case-study/msscan');
-    await expect(page.getByText('msscan>').first()).toBeVisible();
-    await expect(page.getByText('HTML report ready').first()).toBeVisible();
+    await expect(page.getByText('msscan http://127.0.0.1:8001/').first()).toBeVisible();
+    await expect(page.getByText('PROVEN VULNERABILITIES').first()).toBeVisible();
   });
 
   test('noble shows promo video and screen gallery', async ({ page }) => {

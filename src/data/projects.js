@@ -25,7 +25,9 @@ export const PROJECTS = [
     id: 'noble',
     title: 'NOBLE',
     category: 'Tool',
-    status: { tr: 'Yeni · v1.5', en: 'New · v1.5' },
+    status: { tr: 'Yeni', en: 'New' },
+    // Sürüm numarası GitHub'daki son release'ten okunur; elle yazılmaz.
+    releaseRepo: 'noble',
     featured: true,
     liveUrl: 'https://noble.mertsoylu.dev',
     githubUrl: 'https://github.com/MertSoylu/noble',
@@ -122,29 +124,29 @@ export const PROJECTS = [
     category: 'Security',
     status: { tr: 'Açık kaynak', en: 'Open source' },
     githubUrl: 'https://github.com/MertSoylu/msscan',
-    // Ekran görüntüsü yok; gerçek etkileşimli kabuk komutlarıyla terminal önizlemesi çizilir.
+    // README'deki yerel test laboratuvarı çıktısından kısaltılmış terminal önizlemesi.
     preview: {
       kind: 'terminal',
       title: 'msscan',
       lines: [
-        { prompt: 'msscan>', text: 'set url https://example.com' },
-        { prompt: 'msscan>', text: 'set modules xss,sqli,headers' },
-        { prompt: 'msscan>', text: 'scan' },
-        { tone: 'warn', text: '[HIGH]  XSS · reflected in html body' },
-        { tone: 'warn', text: '[MED]   Headers · CSP missing' },
-        { tone: 'ok', text: '[OK]    SQLi · no injection found' },
-        { tone: 'accent', text: 'HTML report ready → report.html' },
+        { prompt: '$', text: 'msscan http://127.0.0.1:8001/ --no-tui' },
+        { tone: 'accent', text: 'PROVEN VULNERABILITIES (28)' },
+        { tone: 'warn', text: 'CRITICAL SQL injection in `id`' },
+        { tone: 'warn', text: 'HIGH     Reflected XSS in `cb`' },
+        { tone: 'warn', text: 'MEDIUM   Open redirect via `to` parameter' },
+        { text: '…' },
+        { tone: 'ok', text: 'UNVERIFIED CANDIDATES (1) — not counted' },
       ],
     },
     summary: {
-      tr: 'XSS, SQLi, CSRF, SSRF, header ve subdomain kontrollerini async modüllerle çalıştıran Python CLI tarayıcısı.',
-      en: 'A Python CLI scanner that runs XSS, SQLi, CSRF, SSRF, header and subdomain checks as async modules.',
+      tr: 'Yalnızca kanıtlayabildiğini raporlayan, Rust ile yazılmış web güvenlik tarayıcısı: her bulgu kanıtı ve tekrar üreten curl komutuyla gelir.',
+      en: 'A web security scanner written in Rust that only reports what it can prove: every finding ships with evidence and a reproducing curl command.',
     },
     focus: {
-      tr: 'Odak: Güvenlik kontrollerini tek komutla otomatikleştirmek ve bulguları temiz bir HTML raporla okunur kılmak.',
-      en: 'Focus: keep scan modules separate so new checks are easy to add, and turn findings into a readable HTML report.',
+      tr: 'Odak: "Olası açık" listeleri yerine, zararsız biçimde tetiklenip doğrulanmış bulgular göstermek.',
+      en: 'Focus: replace lists of "possible" issues with findings that were harmlessly triggered and verified.',
     },
-    tags: ['Python', 'CLI', 'Async', { tr: 'HTML rapor', en: 'HTML reports' }],
+    tags: ['Rust', 'CLI / TUI', 'Headless Chrome', 'SARIF'],
   },
 ];
 
